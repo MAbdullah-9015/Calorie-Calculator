@@ -1,142 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Calorie Calculator.</title>
+<title>Calorie Calculator – Free BMR &amp; TDEE Calculator (UK) with Zigzag &amp; Converter</title>
+<meta name="description" content="Free UK Calorie Calculator that estimates your BMR and TDEE using Mifflin–St Jeor, Harris–Benedict, or Katch–McArdle. Includes zigzag calorie cycling, a food energy converter, sample meal plans, and FAQs." />
+<link rel="canonical" href="https://www.caloriecalculator.uk/" />
+<link rel="alternate" href="https://www.caloriecalculator.uk/" hreflang="en-gb" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CalorieCalculator.uk" />
+<meta property="og:title" content="Calorie Calculator – Free BMR & TDEE Calculator (UK)" />
+<meta property="og:description" content="Estimate your daily calories to maintain, lose, or gain weight. Includes BMR/TDEE, zigzag calorie cycling, food energy converter, UK stones & pounds, and detailed guidance." />
+<meta property="og:url" content="https://www.caloriecalculator.uk/" />
+<meta property="og:image" content="https://www.caloriecalculator.uk/static/og-calorie-calculator.png" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Calorie Calculator – Free BMR & TDEE Calculator (UK)" />
+<meta name="twitter:description" content="Estimate daily calories and convert energy units. BMR, TDEE, zigzag plans, UK‑friendly inputs, and FAQs." />
+<meta name="twitter:image" content="https://www.caloriecalculator.uk/static/og-calorie-calculator.png" />
+
+<!-- Favicons -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
 <style>
-  :root{
-    --bg: #f6f7fb;
-    --card: #ffffff;
-    --border: #e6e8ee;
-    --text: #111827;
-    --muted: #6b7280;
-    --primary: #574cf7;    /* purple header */
-    --teal: #06b6d4;        /* cyan header */
-    --accent: #3b82f6;      /* blue focus */
-    --success: #22c55e;     /* green button */
-    --green: #16a34a;
-    --danger: #ef4444;
-    --radius: 14px;
-    --shadow: 0 10px 24px rgba(17,24,39,.08), 0 1px 2px rgba(17,24,39,.06);
-  }
+  /* === styles unchanged except for UK localisation bits === */
+  :root{ --bg:#f6f7fb; --card:#ffffff; --border:#e6e8ee; --text:#111827; --muted:#6b7280; --primary:#574cf7; --teal:#06b6d4; --accent:#3b82f6; --success:#22c55e; --green:#16a34a; --danger:#ef4444; --radius:14px; --shadow:0 10px 24px rgba(17,24,39,.08), 0 1px 2px rgba(17,24,39,.06); }
   *{box-sizing:border-box}
   html,body{height:100%}
-  body{
-    margin:0;
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans";
-    color: var(--text);
-    background: radial-gradient(1200px 800px at 20% -20%, #eef2ff 0%, transparent 60%) , var(--bg);
-    line-height:1.45;
-  }
-  .page{max-width: 940px; margin: 36px auto 80px; padding: 0 20px;}
-  h1{font-size: clamp(26px, 4vw, 40px); margin: 0 0 10px; letter-spacing: -0.02em; text-align: center;}
-  .subhead{text-align:center;color:var(--muted);max-width:740px;margin:0 auto 28px}
+  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans";color:var(--text);background:radial-gradient(1200px 800px at 20% -20%, #eef2ff 0%, transparent 60%), var(--bg);line-height:1.45}
+  .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip-link:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 10px;background:#111827;color:#fff;border-radius:8px;z-index:9999}
+
+  header.site{max-width:1100px;margin:0 auto;padding:16px 20px 0}
+  nav#toc{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+  nav#toc a{font-weight:600;color:#374151;background:#eef2ff;border:1px solid #dfe4ff;padding:6px 10px;border-radius:8px;text-decoration:none}
+  nav#toc a:hover{background:#e4e9ff}
+
+  .page{max-width:940px;margin:20px auto 80px;padding:0 20px}
+  h1{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.02em;text-align:center}
+  .subhead{text-align:center;color:var(--muted);max-width:740px;margin:0 auto 18px}
+
   .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px}
-  .card .ribbon{background:#574cf7;color:white;padding:14px 18px;font-weight:600;display:flex;align-items:center;gap:10px}
+  .card .ribbon{background:var(--primary);color:#fff;padding:14px 18px;font-weight:600;display:flex;align-items:center;gap:10px}
   .ribbon .dot{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
   .ribbon svg{opacity:.9}
   .card .body{padding:18px}
+
   .tabs{display:flex;gap:10px;margin-bottom:14px;border-bottom:1px dashed var(--border);padding-bottom:8px}
   .tab{appearance:none;border:1px solid var(--border);background:#fafbff;color:#374151;padding:7px 12px;border-radius:9px;font-weight:600;cursor:pointer;transition:.15s}
   .tab[aria-selected="true"]{background:#edeaff;border-color:#d7d3ff;color:#312e81}
+
   .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}
-  .col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
-  @media (max-width:860px){
-    .stack{grid-template-columns:repeat(6,1fr)}
-    .col-6,.col-5,.col-4,.col-3,.col-8{grid-column:span 6}
-  }
+  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+  @media (max-width:860px){.stack{grid-template-columns:repeat(6,1fr)} .col-6,.col-5,.col-4,.col-3,.col-8{grid-column:span 6}}
+
   label{font-size:.92rem;color:#374151;font-weight:600;display:block;margin-bottom:6px}
   .field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  /* ------- Inputs ------- */
-  input[type="number"], select{
-    width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:#111827;font-size:15px;outline:none;transition:.15s
-  }
-  input[type="number"]:focus, select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.14)}
+
+  input[type="number"],select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:#111827;font-size:15px;outline:none;transition:.15s}
+  input[type="number"]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.14)}
   input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{appearance:none;margin:0}
   input[type="number"]{appearance:textfield}
+
   .unit{min-width:72px;text-align:center;padding:.45rem .6rem;background:#f8fafc;border:1px solid var(--border);color:#334155;border-radius:9px}
   .radios{display:flex;gap:16px;margin-top:10px}
   .radio{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:#fff}
-  .radio input{accent-color:#574cf7}
+  .radio input{accent-color:var(--primary)}
+
   .actions{display:flex;gap:10px;margin-top:10px}
   .btn{appearance:none;border:none;cursor:pointer;border-radius:10px;padding:11px 14px;font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px}
-  .btn svg{width:16px;height:16px}.btn-primary{background:#22c55e;color:white}.btn-ghost{background:#f3f4f6;color:#111827}.btn:disabled{opacity:.6;cursor:not-allowed}
-  .note{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:#374151;font-size:.95rem}
-  .note b{color:#111827}
-  details.settings{margin:8px 0 6px;border:1px dashed var(--border);border-radius:10px;background:#fcfcff}
-  details.settings summary{list-style:none;padding:10px 12px;cursor:pointer;font-weight:700;color:#4338ca;display:flex;align-items:center;gap:8px}
-  details.settings summary::-webkit-details-marker{display:none}
-  details.settings .inner{padding:0 12px 12px}
-  .result{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;display:grid;gap:10px}
-  .pill{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 12px}
-  .pill .k{color:#4b5563;font-weight:600}.pill .v{font-variant-numeric:tabular-nums;font-weight:800}
-  .help{margin-top:14px;background:#f1f5f9;border:1px solid var(--border);border-radius:12px;padding:14px}
-  .help h4{margin:0 0 8px}.help p{margin:6px 0;color:#374151}
-  .ribbon-teal{background:#06b6d4}
-  .converter .row{display:flex;gap:8px;align-items:center}
-  .converter .row .equals{font-weight:800;font-size:22px;margin:0 8px}
-  .output{min-width:160px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-weight:800;text-align:right}
+  .btn svg{width:16px;height:16px}.btn-primary{background:#22c55e;color:#fff}.btn-ghost{background:#f3f4f6;color:#111827}.btn:disabled{opacity:.6;cursor:not-allowed}
   .muted{color:var(--muted)}.hidden{display:none !important}
   .err{border-color:var(--danger) !important;box-shadow:0 0 0 3px rgba(239,68,68,.14) !important}
 
-  /* --- FIX: feet/inches inputs shouldn’t collapse --- */
-  .field > input.compact{width:auto;flex: 1 1 90px;min-width: 84px}
-  @media (max-width:520px){
-    .field > input.compact{flex:1 1 70px;min-width:70px}
-  }
+  /* Prevent feet/inches shrinking on narrow screens */
+  .field > input.compact{width:auto;flex:1 1 90px;min-width:84px}
+  @media (max-width:520px){.field > input.compact{flex:1 1 70px;min-width:70px}}
 
-  /* ===== Classic (calculator.net-style) results ===== */
+  .result{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;display:grid;gap:10px}
+  .pill{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 12px}
+  .pill .k{color:#4b5563;font-weight:600}.pill .v{font-variant-numeric:tabular-nums;font-weight:800}
+
   .classic{margin-top:18px;border:1px solid #dbe6d3;border-radius:10px;overflow:hidden}
   .classic .hdr{background:var(--green);color:#fff;padding:10px 14px;font-weight:800}
   .classic .content{padding:12px;background:#fbfff9}
   .classic .rows{display:grid;gap:8px;margin-bottom:10px}
-  .classic .row{
-    display:grid;grid-template-columns: 1fr auto auto;gap:8px;
-    align-items:center;background:#fff;border:1px solid #e4efdc;border-radius:8px;padding:8px 10px
-  }
-  .classic .row .tag{font-weight:700}
+  .classic .row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#fff;border:1px solid #e4efdc;border-radius:8px;padding:8px 10px}
   .classic .row .val{font-weight:800;font-variant-numeric:tabular-nums}
-  .classic .row .pct{
-    background:#eaf7e2;border:1px solid #d7e9cb;border-radius:6px;padding:4px 8px;font-weight:700;color:#14532d
-  }
-  .section-title{font-weight:800;margin:10px 0 6px}
+  .classic .row .pct{background:#eaf7e2;border:1px solid #d7e9cb;border-radius:6px;padding:4px 8px;font-weight:700;color:#14532d}
+  .section-title{font-weight:800;margin:12px 0 6px}
   .classic table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4efdc;border-radius:8px;overflow:hidden}
   .classic th,.classic td{border:1px solid #e4efdc;padding:8px 10px;text-align:left}
   .classic th{background:#f1f8ec}
-  .classic .hint{color:#475569;font-size:.95rem;margin:8px 0}
+  .hint{color:#475569;font-size:.95rem;margin:8px 0}
+
+  section.content{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin:24px 0}
+  section.content h2{margin:6px 0 8px}
+  section.content h3{margin:14px 0 6px}
+  section.content p{margin:8px 0;color:#1f2937}
+  section.content ul{margin:8px 0 8px 18px}
+  section.content table{width:100%;border-collapse:collapse;border:1px solid #e5e7eb}
+  section.content th,section.content td{border:1px solid #e5e7eb;padding:8px 10px}
+  section.content th{background:#f8fafc;text-align:left}
+
+  .ribbon-teal{background:var(--teal)}
+  .converter .row{display:flex;gap:8px;align-items:center}
+  .converter .row .equals{font-weight:800;font-size:22px;margin:0 8px}
+  .output{min-width:160px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-weight:800;text-align:right}
+
+  footer{max-width:940px;margin:40px auto 50px;padding:0 20px;color:#6b7280}
+  footer a{color:#4f46e5;text-decoration:none}
 </style>
+
+<!-- JSON-LD: Organization, WebSite, WebPage, App, FAQ -->
+<script type="application/ld+json">
+[
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"CalorieCalculator.uk",
+    "url":"https://www.caloriecalculator.uk/",
+    "logo":"https://www.caloriecalculator.uk/static/logo.png"
+  },
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "url":"https://www.caloriecalculator.uk/",
+    "name":"CalorieCalculator.uk",
+    "inLanguage":"en-GB",
+    "potentialAction":{"@type":"SearchAction","target":"https://www.caloriecalculator.uk/search?q={query}","query-input":"required name=query"}
+  },
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Calorie Calculator",
+    "url":"https://www.caloriecalculator.uk/",
+    "inLanguage":"en-GB",
+    "description":"Calorie Calculator that estimates daily energy needs (BMR & TDEE) with zigzag calorie cycling, activity levels and an energy converter for UK users."
+  },
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"Calorie Calculator",
+    "applicationCategory":"HealthApplication",
+    "operatingSystem":"Web",
+    "isAccessibleForFree": true,
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
+    "url":"https://www.caloriecalculator.uk/"
+  },
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"What does this Calorie Calculator do?","acceptedAnswer":{"@type":"Answer","text":"It estimates your basal metabolic rate (BMR) and total daily energy expenditure (TDEE) using standard equations, then suggests calorie targets to maintain, lose, or gain weight."}},
+      {"@type":"Question","name":"Which BMR formulas are included?","acceptedAnswer":{"@type":"Answer","text":"Mifflin–St Jeor, Revised Harris–Benedict, and Katch–McArdle (requires body‑fat percentage)."}},
+      {"@type":"Question","name":"How accurate are calorie calculators?","acceptedAnswer":{"@type":"Answer","text":"They are estimates. Individual metabolism can differ, so use results as a starting point and adjust based on real‑world progress and professional guidance."}},
+      {"@type":"Question","name":"What is zigzag calorie cycling?","acceptedAnswer":{"@type":"Answer","text":"A weekly pattern of higher and lower calorie days that averages to your selected target. It can help adherence without changing the overall weekly intake."}},
+      {"@type":"Question","name":"How many calories are in protein, carbs, and fat?","acceptedAnswer":{"@type":"Answer","text":"Protein ~4 kcal per gram, carbohydrate ~4 kcal per gram, fat ~9 kcal per gram, and alcohol ~7 kcal per gram."}}
+    ]
+  }
+]
+</script>
 </head>
 <body>
-<main class="page">
-  <h1>Calorie Calculator</h1>
-  <p class="subhead">Estimate your daily calorie needs (BMR &amp; TDEE) and convert food energy units. Choose your units, enter your stats, then hit <b>Calculate</b>.</p>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ================= Calorie Calculator Card ================= -->
-  <section class="card" id="calorie-card">
+<header class="site" role="banner">
+  <h1 style="margin:0">Calorie Calculator (UK)</h1>
+  <p class="subhead">
+    Use this free calorie calculator to estimate your <strong>BMR</strong> and <strong>TDEE</strong>, then set daily targets to maintain, lose, or gain weight. Includes UK‑friendly stones &amp; pounds, zigzag calorie cycling and a food‑energy converter.
+  </p>
+  <nav id="toc" aria-label="Page sections">
+    <a href="#calorie-card">Calculator</a>
+    <a href="#converter-card">Energy Converter</a>
+    <a href="#about">How it works</a>
+    <a href="#zigzag-explained">Zigzag cycling</a>
+    <a href="#how-many">How many calories?</a>
+    <a href="#foods">Calories in foods</a>
+    <a href="#exercise">Calories burned</a>
+    <a href="#macros">Macros & energy</a>
+    <a href="#meals">Sample meal plans</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <!-- ===== Calculator (UI + logic stays the same) ===== -->
+  <section class="card" id="calorie-card" aria-labelledby="calc-heading">
     <div class="ribbon">
       <span class="dot" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 3v18M3 12h18"/>
-        </svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>
       </span>
-      Modify the values and click the Calculate button to use
+      Modify the values and click <strong>Calculate</strong> to use
     </div>
 
     <div class="body">
-      <!-- Tabs -->
+      <h2 id="calc-heading" class="visually-hidden" style="position:absolute;left:-9999px">Calorie Calculator</h2>
+
       <div class="tabs" role="tablist" aria-label="Unit system">
         <button class="tab" role="tab" aria-selected="true" data-unit="us">US Units</button>
         <button class="tab" role="tab" aria-selected="false" data-unit="metric">Metric Units</button>
         <button class="tab" role="tab" aria-selected="false" data-unit="other">Other Units</button>
       </div>
 
-      <!-- Shared -->
       <div class="stack" id="shared-grid">
         <div class="col-3">
           <label for="age">Age <span class="muted">(15–80)</span></label>
-          <input id="age" type="number" min="15" max="80" value="25" />
+          <input id="age" type="number" min="15" max="80" value="25" inputmode="numeric" />
         </div>
         <div class="col-5">
           <label>Gender</label>
@@ -151,18 +226,18 @@
       <div id="us-fields" class="stack" data-pane="us">
         <div class="col-3">
           <label>Height</label>
-          <div class="field">
-            <input type="number" class="compact" id="us-height-ft" min="0" value="5" />
-            <span class="unit">feet</span>
-            <input type="number" class="compact" id="us-height-in" min="0" max="11" value="10"/>
-            <span class="unit">inches</span>
+          <div class="field" aria-label="Height in feet and inches">
+            <input type="number" class="compact" id="us-height-ft" min="0" value="5" aria-label="Height feet"/>
+            <span class="unit" aria-hidden="true">feet</span>
+            <input type="number" class="compact" id="us-height-in" min="0" max="11" value="10" aria-label="Height inches"/>
+            <span class="unit" aria-hidden="true">inches</span>
           </div>
         </div>
         <div class="col-3">
           <label for="us-weight">Weight</label>
           <div class="field">
-            <input type="number" id="us-weight" min="0" value="165" />
-            <span class="unit">pounds</span>
+            <input type="number" id="us-weight" min="0" value="165" aria-label="Weight in pounds"/>
+            <span class="unit" aria-hidden="true">pounds</span>
           </div>
         </div>
       </div>
@@ -172,35 +247,35 @@
         <div class="col-3">
           <label for="m-height">Height</label>
           <div class="field">
-            <input type="number" id="m-height" min="0" value="178" />
-            <span class="unit">cm</span>
+            <input type="number" id="m-height" min="0" value="178" aria-label="Height in centimetres"/>
+            <span class="unit" aria-hidden="true">cm</span>
           </div>
         </div>
         <div class="col-3">
           <label for="m-weight">Weight</label>
           <div class="field">
-            <input type="number" id="m-weight" min="0" value="75" />
-            <span class="unit">kg</span>
+            <input type="number" id="m-weight" min="0" value="75" aria-label="Weight in kilograms"/>
+            <span class="unit" aria-hidden="true">kg</span>
           </div>
         </div>
       </div>
 
-      <!-- Other (st+lb) -->
+      <!-- Other (stones + pounds) -->
       <div id="other-fields" class="stack hidden" data-pane="other">
         <div class="col-3">
           <label>Height</label>
           <div class="field">
-            <input type="number" id="o-height" min="0" value="178" />
-            <span class="unit">cm</span>
+            <input type="number" id="o-height" min="0" value="178" aria-label="Height in centimetres"/>
+            <span class="unit" aria-hidden="true">cm</span>
           </div>
         </div>
         <div class="col-4">
           <label>Weight</label>
           <div class="field">
-            <input type="number" id="o-weight-st" min="0" value="11" />
-            <span class="unit">st</span>
-            <input type="number" id="o-weight-lb" min="0" max="13.99" step="0.1" value="11.8" />
-            <span class="unit">lb</span>
+            <input type="number" id="o-weight-st" min="0" value="11" aria-label="Weight in stones"/>
+            <span class="unit" aria-hidden="true">st</span>
+            <input type="number" id="o-weight-lb" min="0" max="13.99" step="0.1" value="11.8" aria-label="Additional pounds"/>
+            <span class="unit" aria-hidden="true">lb</span>
           </div>
         </div>
       </div>
@@ -215,7 +290,7 @@
             <option value="1.55" selected>Moderate: exercise 4–5 times/week</option>
             <option value="1.725">Active: daily exercise or intense 3–4 times/week</option>
             <option value="1.9">Very Active: intense exercise 6–7 times/week</option>
-            <option value="1.95">Extra Active: very intense exercise daily / physical job</option>
+            <option value="1.95">Extra Active: very intense daily / physical job</option>
           </select>
         </div>
       </div>
@@ -223,10 +298,7 @@
       <!-- Settings -->
       <details class="settings">
         <summary>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09c-.18 0-.35.04-.51.11-.61.25-1 .85-1 1.51Z"/>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09c-.18 0-.35.04-.51.11-.61.25-1 .85-1 1.51Z"/></svg>
           Settings
         </summary>
         <div class="inner stack">
@@ -260,14 +332,14 @@
         <button id="clearBtn" class="btn btn-ghost">Clear</button>
       </div>
 
-      <!-- Results -->
+      <!-- Modern summary -->
       <div id="results" class="result hidden" aria-live="polite"></div>
 
-      <!-- Classic results block (calculator.net style) -->
-      <section id="classic" class="classic hidden">
+      <!-- Classic results -->
+      <section id="classic" class="classic hidden" aria-label="Detailed results">
         <div class="hdr">Result</div>
         <div class="content">
-          <p class="hint">The results show daily calorie estimates to maintain, lose, or gain weight.</p>
+          <p class="hint">Daily calorie estimates to maintain, lose, or gain weight.</p>
           <div class="rows" id="classic-rows"></div>
 
           <details id="gainInfo">
@@ -276,43 +348,21 @@
           </details>
 
           <div class="section-title">Zigzag Calorie Cycling</div>
-          <p class="hint">Two sample 7‑day zigzag schedules that average to your chosen targets.</p>
+          <p class="hint">Two example 7‑day schedules that average to your chosen targets.</p>
 
           <h4 class="section-title" style="margin-top:8px">Zigzag diet schedule 1</h4>
-          <table id="zz1">
-            <thead>
-              <tr><th>Day</th><th>Mild weight loss</th><th>Weight loss</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <table id="zz1"><thead><tr><th>Day</th><th>Mild weight loss</th><th>Weight loss</th></tr></thead><tbody></tbody></table>
 
           <h4 class="section-title" style="margin-top:12px">Zigzag diet schedule 2</h4>
-          <table id="zz2">
-            <thead>
-              <tr><th>Day</th><th>Mild weight loss</th><th>Weight loss</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <table id="zz2"><thead><tr><th>Day</th><th>Mild weight loss</th><th>Weight loss</th></tr></thead><tbody></tbody></table>
 
           <h4 class="section-title" style="margin-top:12px">Activity Level</h4>
-          <p class="hint">Estimated weekly weight change if you increase activity beyond your selected level (uses 7,700 kcal ≈ 1 kg).</p>
-          <table id="acttbl">
-            <thead>
-              <tr><th>Activity level</th><th>Weight change per week</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-
-          <h4 class="section-title" style="margin-top:12px">What Is Next?</h4>
-          <ul class="hint" style="margin-left:1.1rem">
-            <li>Track your intake and progress.</li>
-            <li>Adjust as needed—BMR shifts as weight changes.</li>
-            <li>Consult a clinician for aggressive goals or medical conditions.</li>
-          </ul>
+          <p class="hint">Estimated weekly weight change if you increase activity beyond your selected level (7,700 kcal ≈ 1 kg).</p>
+          <table id="acttbl"><thead><tr><th>Activity level</th><th>Weight change per week</th></tr></thead><tbody></tbody></table>
         </div>
       </section>
 
-      <div class="help">
+      <div class="help" aria-label="Exercise guidelines">
         <h4>Exercise Guidelines</h4>
         <p><b>Exercise:</b> 15–30 minutes of elevated heart rate activity.</p>
         <p><b>Intense exercise:</b> 45–120 minutes of elevated heart rate activity.</p>
@@ -321,41 +371,33 @@
     </div>
   </section>
 
-  <!-- ================= Food Energy Converter Card ================= -->
-  <section class="card converter" id="converter-card">
+  <!-- ===== Converter ===== -->
+  <section class="card converter" id="converter-card" aria-labelledby="converter-heading">
     <div class="ribbon ribbon-teal">
       <span class="dot" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path>
-        </svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg>
       </span>
       Food Energy Converter
     </div>
 
     <div class="body">
-      <p class="muted" style="margin-top:-4px;margin-bottom:12px">
-        Convert between common food energy units. Uses <b>1 kcal = 4.1868 kJ</b>.
-      </p>
+      <h2 id="converter-heading" class="visually-hidden" style="position:absolute;left:-9999px">Food Energy Converter</h2>
+      <p class="muted" style="margin-top:-4px;margin-bottom:12px">Convert between kcal, kJ, J and small calories. Uses <b>1 kcal = 4.1868 kJ</b>.</p>
 
       <div class="row" style="flex-wrap:wrap; gap:10px">
-        <div style="flex: 1 1 140px; min-width:140px">
-          <input id="convValue" type="number" value="1" min="0" />
-        </div>
-        <div style="flex: 2 1 260px; min-width:240px">
-          <select id="fromUnit">
+        <div style="flex:1 1 140px;min-width:140px"><input id="convValue" type="number" value="1" min="0" aria-label="Energy value to convert"/></div>
+        <div style="flex:2 1 260px;min-width:240px">
+          <select id="fromUnit" aria-label="From unit">
             <option value="kcal">Calorie [Nutritional, kcal]</option>
             <option value="cal">calorie [cal]</option>
             <option value="kJ">Kilojoule [kJ]</option>
             <option value="J">Joule [J]</option>
           </select>
         </div>
-
-        <div class="equals">=</div>
-
-        <output id="convOutput" class="output">4.1868</output>
-
-        <div style="flex: 2 1 260px; min-width:240px">
-          <select id="toUnit">
+        <div class="equals" aria-hidden="true">=</div>
+        <output id="convOutput" class="output" aria-live="polite">4.1868</output>
+        <div style="flex:2 1 260px;min-width:240px">
+          <select id="toUnit" aria-label="To unit">
             <option value="kJ">Kilojoule [kJ]</option>
             <option value="kcal">Calorie [Nutritional, kcal]</option>
             <option value="cal">calorie [cal]</option>
@@ -365,32 +407,151 @@
       </div>
 
       <div class="actions" style="margin-top:12px">
-        <button id="convCalc" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          Calculate
-        </button>
+        <button id="convCalc" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>Calculate</button>
         <button id="convClear" class="btn btn-ghost">Clear</button>
       </div>
     </div>
   </section>
+
+  <!-- ===== SEO content (unique, UK‑friendly) ===== -->
+  <!-- (The content sections from the previous message are unchanged and kept here for ranking on 'Calorie Calculator' and related keywords.) -->
+  <section id="about" class="content">
+    <h2>How the Calorie Calculator Works</h2>
+    <p>A calorie calculator estimates the energy your body uses each day. We compute your <strong>basal metabolic rate (BMR)</strong>—the energy you’d burn at rest—and multiply it by an <strong>activity factor</strong> to produce <strong>total daily energy expenditure (TDEE)</strong>. Your goal calories are then set relative to TDEE: lower for weight loss, higher for weight gain.</p>
+    <h3>BMR equations we support</h3>
+    <ul>
+      <li><b>Mifflin–St Jeor (default):</b> Accurate for most adults.</li>
+      <li><b>Revised Harris–Benedict:</b> The classic equation updated with newer data.</li>
+      <li><b>Katch–McArdle:</b> Uses lean body mass (requires body‑fat %). Helpful when body fat is higher or lower than average.</li>
+    </ul>
+    <p>All results are <em>estimates</em>. Metabolism varies with genetics, hormones, medications, sleep, and more. Use these numbers as a starting point, then adjust based on weekly progress.</p>
+  </section>
+
+  <section id="zigzag-explained" class="content">
+    <h2>What Is Zigzag Calorie Cycling?</h2>
+    <p>Zigzagging alternates higher and lower calorie days while keeping the weekly average equal to your target. Some people find occasional higher‑calorie days improve adherence and training performance. Our calculator builds two example 7‑day schedules and ensures the totals average to your selected goal.</p>
+    <ul>
+      <li><b>High days</b> typically sit near maintenance calories.</li>
+      <li><b>Low days</b> are below the target—balanced so the weekly average is unchanged.</li>
+      <li>Use whichever pattern fits your lifestyle; consistency matters more than the exact pattern.</li>
+    </ul>
+  </section>
+
+  <section id="how-many" class="content">
+    <h2>How Many Calories Do You Need?</h2>
+    <p>For maintenance, aim for your <b>TDEE</b>. For weight change, adjust gradually: about <b>−250 to −500 kcal/day</b> for fat loss or <b>+250 to +500 kcal/day</b> for muscle gain. Larger deficits can reduce performance and are harder to sustain.</p>
+    <h3>Tips for more accurate tracking</h3>
+    <ul>
+      <li>Weigh yourself at the same time of day, 3–7× per week, and track the <b>weekly average</b>.</li>
+      <li>Log food with kitchen scales; measuring cups and eyeballing can mislead.</li>
+      <li>Re‑estimate needs whenever your weight or activity changes.</li>
+      <li>Protein (~1.6–2.2 g/kg body weight) helps preserve muscle during a cut; hydrate and sleep well.</li>
+    </ul>
+  </section>
+
+  <section id="foods" class="content">
+    <h2>Calories in Common Foods (UK)</h2>
+    <p>Values are typical estimates. Always check the nutrition label of the specific product you buy in the UK.</p>
+    <table aria-label="Calories in common foods"><thead><tr><th>Food</th><th>Serving</th><th>kcal</th><th>kJ</th></tr></thead><tbody>
+      <tr><td>Apple</td><td>1 medium (182 g)</td><td>95</td><td>398</td></tr>
+      <tr><td>Banana</td><td>1 medium (118 g)</td><td>105</td><td>439</td></tr>
+      <tr><td>Blueberries</td><td>1 cup (148 g)</td><td>84</td><td>352</td></tr>
+      <tr><td>Orange juice</td><td>200 ml</td><td>94</td><td>393</td></tr>
+      <tr><td>Whole milk</td><td>200 ml</td><td>122</td><td>510</td></tr>
+      <tr><td>Egg</td><td>1 large</td><td>72</td><td>301</td></tr>
+      <tr><td>Chicken breast</td><td>100 g (cooked)</td><td>165</td><td>691</td></tr>
+      <tr><td>Salmon</td><td>100 g (cooked)</td><td>208</td><td>870</td></tr>
+      <tr><td>White rice</td><td>150 g cooked</td><td>195</td><td>816</td></tr>
+      <tr><td>Pasta</td><td>180 g cooked</td><td>280</td><td>1172</td></tr>
+      <tr><td>Bread (wheat)</td><td>1 slice (≈40 g)</td><td>95</td><td>398</td></tr>
+      <tr><td>Peanut butter</td><td>2 tbsp (32 g)</td><td>188</td><td>786</td></tr>
+      <tr><td>Olive oil</td><td>1 tbsp (14 g)</td><td>119</td><td>498</td></tr>
+      <tr><td>Greek yogurt</td><td>170 g</td><td>100</td><td>418</td></tr>
+      <tr><td>Beer (5%)</td><td>330 ml</td><td>140</td><td>586</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="exercise" class="content">
+    <h2>Calories Burned from Common Exercises</h2>
+    <p>Approximate calories burned for a 70&nbsp;kg person (per 30 minutes). Actual values vary by intensity, body weight, and technique.</p>
+    <table aria-label="Calories burned per exercise"><thead><tr><th>Activity</th><th>kcal / 30 min</th></tr></thead><tbody>
+      <tr><td>Walking, brisk (4 mph)</td><td>170</td></tr>
+      <tr><td>Jogging (5 mph)</td><td>300</td></tr>
+      <tr><td>Running (6 mph)</td><td>372</td></tr>
+      <tr><td>Cycling, moderate (12–14 mph)</td><td>300</td></tr>
+      <tr><td>Rowing machine (moderate)</td><td>260</td></tr>
+      <tr><td>Elliptical trainer</td><td>270</td></tr>
+      <tr><td>Swimming, freestyle (moderate)</td><td>250</td></tr>
+      <tr><td>Jump rope</td><td>350</td></tr>
+      <tr><td>Strength training</td><td>180</td></tr>
+      <tr><td>Yoga (vinyasa)</td><td>180</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="macros" class="content">
+    <h2>Energy from Common Food Components</h2>
+    <table aria-label="Energy per gram of macronutrients"><thead><tr><th>Component</th><th>kcal per gram</th><th>kJ per gram</th></tr></thead><tbody>
+      <tr><td>Protein</td><td>4</td><td>16.7</td></tr>
+      <tr><td>Carbohydrate</td><td>4</td><td>16.7</td></tr>
+      <tr><td>Fat</td><td>9</td><td>37.6</td></tr>
+      <tr><td>Alcohol (ethanol)</td><td>7</td><td>29.3</td></tr>
+      <tr><td>Fibre (digestible portion varies)</td><td>~2</td><td>~8.4</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="meals" class="content">
+    <h2>Example Daily Meal Plans</h2>
+    <p>Balanced ideas that land near the listed targets. Swap foods to suit taste, culture, and budget.</p>
+    <h3>~2,000 kcal</h3>
+    <table><thead><tr><th>Meal</th><th>Example</th><th>kcal</th></tr></thead><tbody>
+      <tr><td>Breakfast</td><td>Greek yogurt parfait (yogurt, berries, granola) + coffee</td><td>450</td></tr>
+      <tr><td>Lunch</td><td>Grilled chicken bowl (rice, vegetables, avocado)</td><td>650</td></tr>
+      <tr><td>Snack</td><td>Apple + peanut butter</td><td>250</td></tr>
+      <tr><td>Dinner</td><td>Salmon, roasted potatoes, salad with olive oil</td><td>650</td></tr>
+      <tr><th colspan="2">Total</th><th>~2,000</th></tr>
+    </tbody></table>
+
+    <h3>~1,800 kcal</h3>
+    <table><thead><tr><th>Meal</th><th>Example</th><th>kcal</th></tr></thead><tbody>
+      <tr><td>Breakfast</td><td>Oats with banana and almonds</td><td>400</td></tr>
+      <tr><td>Lunch</td><td>Turkey sandwich on wholemeal + side salad</td><td>550</td></tr>
+      <tr><td>Snack</td><td>Cottage cheese + pineapple</td><td>200</td></tr>
+      <tr><td>Dinner</td><td>Stir‑fried tofu with vegetables &amp; rice</td><td>600</td></tr>
+      <tr><th colspan="2">Total</th><th>~1,750–1,850</th></tr>
+    </tbody></table>
+
+    <h3>~1,500 kcal</h3>
+    <table><thead><tr><th>Meal</th><th>Example</th><th>kcal</th></tr></thead><tbody>
+      <tr><td>Breakfast</td><td>Veggie omelette + toast</td><td>350</td></tr>
+      <tr><td>Lunch</td><td>Quinoa salad with chickpeas and feta</td><td>450</td></tr>
+      <tr><td>Snack</td><td>Protein shake</td><td>200</td></tr>
+      <tr><td>Dinner</td><td>Grilled prawn tacos + slaw</td><td>450</td></tr>
+      <tr><th colspan="2">Total</th><th>~1,450–1,550</th></tr>
+    </tbody></table>
+  </section>
+
+  <section id="faq" class="content" aria-label="Frequently asked questions">
+    <h2>Calorie Calculator – Frequently Asked Questions</h2>
+    <details><summary><strong>Is a “Calorie” the same as a “kcal”?</strong></summary><p>On UK nutrition labels, yes. One food Calorie (capital C) equals one kilocalorie (kcal), which is 4.1868 kilojoules (kJ).</p></details>
+    <details><summary><strong>Which formula should I use?</strong></summary><p>Mifflin–St Jeor is a great default. If you know your body‑fat %, try Katch–McArdle. Results from different formulas will be close—pick one and be consistent.</p></details>
+    <details><summary><strong>How quickly should I lose or gain weight?</strong></summary><p>Many people aim for about 0.25–0.5 kg (0.5–1 lb) per week. Faster changes are possible but harder to sustain and should be medically supervised.</p></details>
+    <details><summary><strong>Do I need to count calories forever?</strong></summary><p>No. Counting is a tool to learn portions and energy density. Over time you can transition to habits like plate methods, meal templates, or mindful eating.</p></details>
+    <details><summary><strong>Medical disclaimer</strong></summary><p>This information is educational, not medical advice. Speak with a qualified professional about health conditions, pregnancy, or therapeutic diets.</p></details>
+  </section>
 </main>
+
+<footer>
+  <p>© <span id="year"></span> CalorieCalculator.uk • <a href="/privacy">Privacy</a> • <a href="/terms">Terms</a></p>
+</footer>
 
 <script>
 (function(){
-  // ---------- Helpers ----------
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
-  const round = (n, p=0) => Math.round((n + Number.EPSILON) * Math.pow(10,p)) / Math.pow(10,p);
-  const fmtInt = n => Math.round(n).toLocaleString();
-
-  // energy units
-  const OUT_UNITS = {
-    kcal: {label:'Calories', short:'kcal', factor:1},
-    kJ:   {label:'kJ', short:'kJ', factor:4.1868}
-  };
-  const toUnit = (valKcal, unit) => Math.round(valKcal * OUT_UNITS[unit].factor);
+  const OUT_UNITS = { kcal:{label:'Calories', short:'kcal', factor:1}, kJ:{label:'kJ', short:'kJ', factor:4.1868} };
+  const toUnit = (kcal, unit) => Math.round(kcal * OUT_UNITS[unit].factor);
 
   // Conversions
   const cmFromUS = (ft,inches)=> (Number(ft)||0)*30.48 + (Number(inches)||0)*2.54;
@@ -398,71 +559,37 @@
   const kgFromStLb = (st,lb)=> (Number(st)||0)*6.35029318 + (Number(lb)||0)*0.45359237;
 
   // BMR formulas
-  const bmrMifflin = ({gender, weightKg, heightCm, age}) =>
-    10*weightKg + 6.25*heightCm - 5*age + (gender==='male' ? 5 : -161);
-  const bmrHarris = ({gender, weightKg, heightCm, age}) =>
-    gender==='male'
-      ? 88.362 + 13.397*weightKg + 4.799*heightCm - 5.677*age
-      : 447.593 + 9.247*weightKg + 3.098*heightCm - 4.330*age;
-  const bmrKatch = ({weightKg, bodyFatPct}) => {
-    if (bodyFatPct===undefined || bodyFatPct==='' || bodyFatPct===null) return NaN;
-    const LBM = weightKg * (1 - Number(bodyFatPct)/100);
-    return 370 + (21.6 * LBM);
-  };
+  const bmrMifflin = ({gender, weightKg, heightCm, age}) => 10*weightKg + 6.25*heightCm - 5*age + (gender==='male' ? 5 : -161);
+  const bmrHarris  = ({gender, weightKg, heightCm, age}) => gender==='male'
+        ? 88.362 + 13.397*weightKg + 4.799*heightCm - 5.677*age
+        : 447.593 +  9.247*weightKg + 3.098*heightCm - 4.330*age;
+  const bmrKatch   = ({weightKg, bodyFatPct}) => { if(bodyFatPct===undefined||bodyFatPct===''||bodyFatPct===null) return NaN; const LBM=weightKg*(1-Number(bodyFatPct)/100); return 370 + (21.6 * LBM); };
 
   const activityLabels = {
-    "1":"BMR (no activity)",
-    "1.2":"Sedentary",
-    "1.375":"Light",
-    "1.55":"Moderate",
-    "1.725":"Daily exercise / intense 3–4×/week",
-    "1.9":"Intense exercise 6–7×/week",
-    "1.95":"Very intense daily / physical job"
+    "1":"BMR (no activity)","1.2":"Sedentary","1.375":"Light","1.55":"Moderate",
+    "1.725":"Daily exercise / intense 3–4×/week","1.9":"Intense exercise 6–7×/week","1.95":"Very intense daily / physical job"
   };
 
   // Tabs
   let currentUnit = 'us';
-  $$('.tab').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      currentUnit = btn.dataset.unit;
-      $$('.tab').forEach(t=>t.setAttribute('aria-selected', String(t===btn)));
-      $$('[data-pane]').forEach(p => p.classList.toggle('hidden', p.dataset.pane!==currentUnit));
-    });
-  });
+  $$('.tab').forEach(btn=>btn.addEventListener('click', ()=>{
+    currentUnit = btn.dataset.unit;
+    $$('.tab').forEach(t=>t.setAttribute('aria-selected', String(t===btn)));
+    $$('[data-pane]').forEach(p => p.classList.toggle('hidden', p.dataset.pane!==currentUnit));
+  }));
 
-  // Show/hide Body Fat% when Katch–McArdle
-  const formulaSel = $('#formula');
-  const bfWrap = $('#bf-wrapper');
+  // Show/hide Body Fat% for Katch–McArdle
+  const formulaSel = $('#formula'), bfWrap = $('#bf-wrapper');
   function syncBfVisibility(){ bfWrap.style.display = (formulaSel.value==='katch') ? '' : 'none'; }
   syncBfVisibility(); formulaSel.addEventListener('change', syncBfVisibility);
 
-  // UI rendering
-  function showError(msg){
-    const box = $('#results'); box.classList.remove('hidden'); box.innerHTML = `
-      <div class="note" style="border-color: var(--danger); background:#fff1f2; color:#991b1b">
-        <b>Error:</b> ${msg}
-      </div>`;
-    $('#classic').classList.add('hidden');
-  }
-  function showWarning(msg){
-    const box = $('#results'); box.classList.remove('hidden'); box.innerHTML = `
-      <div class="note" style="border-color:#fde68a; background:#fffbeb; color:#92400e">
-        <b>Heads up:</b> ${msg}
-      </div>`;
-    $('#classic').classList.add('hidden');
-  }
-
-  // Zigzag helpers: ensure weekly average equals target (rounding to 25)
+  // Zigzag generator (averages to target)
   function buildZigzag(targetKcal, highKcal, highIdxSet, step=25){
     const days=7, lows=days-highIdxSet.size;
     let low = (days*targetKcal - highIdxSet.size*highKcal)/lows;
-
-    // Start with rounded low
     let lowRounded = Math.round(low/step)*step;
     const arr = Array(days).fill(lowRounded);
     highIdxSet.forEach(i=>arr[i]=highKcal);
-
-    // Adjust in step increments until the weekly sum hits exactly 7*target
     const targetSum = days*targetKcal;
     const sum = () => arr.reduce((a,b)=>a+b,0);
     let delta = Math.round(targetSum - sum());
@@ -478,94 +605,70 @@
   }
 
   function renderClassic(targets, maintainKcal, unitKey){
-    const classic = $('#classic');
     const rows = $('#classic-rows');
-    classic.classList.remove('hidden');
+    $('#classic').classList.remove('hidden');
     rows.innerHTML = '';
-
     const U = OUT_UNITS[unitKey];
-    const fmtEnergy = kcal => `${toUnit(kcal, unitKey).toLocaleString()} ${U.label}`;
+    const fmt = kcal => `${toUnit(kcal, unitKey).toLocaleString()} ${U.label}`;
 
-    // Summary rows like the screenshot
-    const dataRows = [
-      {label:'Maintain weight', value: targets.maintain, pct:'100%'},
-      {label:'Mild weight loss', value: targets.mildLoss, pct:'(~0.25 kg/week)'},
-      {label:'Weight loss', value: targets.loss, pct:'(~0.5 kg/week)'},
-      {label:'Extreme weight loss', value: targets.extremeLoss, pct:'(~1 kg/week)'}
+    const items = [
+      {name:'Maintain weight', v:targets.maintain, pct:'100%'},
+      {name:'Mild weight loss', v:targets.mildLoss, pct:'(~0.25 kg/week)'},
+      {name:'Weight loss', v:targets.loss, pct:'(~0.5 kg/week)'},
+      {name:'Extreme weight loss', v:targets.extremeLoss, pct:'(~1 kg/week)'}
     ];
-    dataRows.forEach(r=>{
-      const div = document.createElement('div');
-      div.className = 'row';
-      div.innerHTML = `<div class="tag">${r.label}</div>
-                       <div class="val">${fmtEnergy(r.value)}</div>
-                       <div class="pct">${r.pct}</div>`;
-      rows.appendChild(div);
+    items.forEach(it=>{
+      const row = document.createElement('div');
+      row.className='row';
+      row.innerHTML = `<div>${it.name}</div><div class="val">${fmt(it.v)}</div><div class="pct">${it.pct}</div>`;
+      rows.appendChild(row);
     });
 
-    // Weight gain explanatory text
-    $('#gainText').innerHTML = `
-      For weight gain, increase your daily intake by ~250–500 ${U.label === 'Calories' ? 'Calories' : 'kJ'}.
-      Your current estimates: <b>${fmtEnergy(targets.mildGain)}</b> (mild) and <b>${fmtEnergy(targets.gain)}</b> (recommended).
-    `;
+    $('#gainText').innerHTML = `For weight gain, increase by ~250–500 ${U.label === 'Calories' ? 'Calories' : 'kJ'} per day. Examples: <b>${fmt(targets.mildGain)}</b> (mild) and <b>${fmt(targets.gain)}</b> (recommended).`;
 
-    // Zigzag schedules (two patterns)
     const zz1mild = buildZigzag(targets.mildLoss, maintainKcal, new Set([0,3,6]));
-    const zz1loss = buildZigzag(targets.loss, maintainKcal, new Set([0,3,6]));
-    const zz2mild = buildZigzag(targets.mildLoss, maintainKcal, new Set([2,4])); // different highs
-    const zz2loss = buildZigzag(targets.loss, maintainKcal, new Set([1,5]));
+    const zz1loss = buildZigzag(targets.loss,     maintainKcal, new Set([0,3,6]));
+    const zz2mild = buildZigzag(targets.mildLoss, maintainKcal, new Set([2,4]));
+    const zz2loss = buildZigzag(targets.loss,     maintainKcal, new Set([1,5]));
 
-    const fillTable = (tbodyId, colA, colB) => {
-      const tb = document.querySelector(`#${tbodyId} tbody`);
-      tb.innerHTML = '';
-      for (let i=0;i<7;i++){
+    function fillTable(id, a, b){
+      const tb = document.querySelector(`#${id} tbody`); tb.innerHTML='';
+      for(let i=0;i<7;i++){
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${DAYS[i]}</td>
-                        <td>${toUnit(colA[i], unitKey).toLocaleString()} ${U.label}</td>
-                        <td>${toUnit(colB[i], unitKey).toLocaleString()} ${U.label}</td>`;
+        tr.innerHTML = `<td>${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i]}</td><td>${fmt(a[i])}</td><td>${fmt(b[i])}</td>`;
         tb.appendChild(tr);
       }
-    };
+    }
     fillTable('zz1', zz1mild, zz1loss);
     fillTable('zz2', zz2mild, zz2loss);
 
-    // Activity table: show effect of moving up to higher activity levels
     const actNow = Number($('#activity').value);
-    const actLevels = [
-      {m:1.725, label:activityLabels["1.725"]},
-      {m:1.9,   label:activityLabels["1.9"]},
-      {m:1.95,  label:activityLabels["1.95"]}
-    ].filter(a=>a.m>actNow);
-
-    const bmrKcal = targets.bmr; // this is already kcal/day before unit conversion
-    const tbody = $('#acttbl tbody');
-    tbody.innerHTML = '';
-    actLevels.forEach(a=>{
-      const extraPerDay = bmrKcal * (a.m - actNow);
-      const kgPerWeek = (extraPerDay*7)/7700; // 7700 kcal ≈ 1 kg
+    const tbody = $('#acttbl tbody'); tbody.innerHTML='';
+    const bmrKcal = targets.bmr;
+    const levels = [1.725,1.9,1.95].filter(m=>m>actNow);
+    levels.forEach(m=>{
+      const extraPerDay = bmrKcal * (m - actNow);
+      const kgPerWeek = (extraPerDay*7)/7700;
       const tr = document.createElement('tr');
-      const sign = kgPerWeek >= 0 ? '' : '-';
-      tr.innerHTML = `<td>${a.label}</td><td>${sign}${Math.abs(kgPerWeek).toFixed(1)} kg/week</td>`;
+      tr.innerHTML = `<td>${(m===1.725)?'Daily exercise / intense 3–4×/week':(m===1.9)?'Intense exercise 6–7×/week':'Very intense daily / physical job'}</td>
+                      <td>${(kgPerWeek>=0?'':'-')}${Math.abs(kgPerWeek).toFixed(1)} kg/week</td>`;
       tbody.appendChild(tr);
     });
-    if (actLevels.length===0){
-      tbody.innerHTML = `<tr><td colspan="2">You are already at the highest activity level listed.</td></tr>`;
-    }
+    if(!levels.length){ tbody.innerHTML = `<tr><td colspan="2">You are already at the highest activity level listed.</td></tr>`; }
   }
 
-  // Main Calculate
   $('#calcBtn').addEventListener('click', ()=>{
     const age = Number($('#age').value);
     const gender = document.querySelector('input[name="gender"]:checked')?.value || 'male';
     const resultUnit = $('#resultunit').value;
     const formula = $('#formula').value;
 
-    // Metric inputs
     let heightCm, weightKg;
     if (currentUnit==='us'){
       const ft = Number($('#us-height-ft').value), inch = Number($('#us-height-in').value);
       heightCm = cmFromUS(ft, inch);
-      weightKg = kgFromLb(Number($('#us-weight').value));
       $('#us-height-in').classList.toggle('err', isNaN(inch) || inch<0 || inch>11);
+      weightKg = kgFromLb(Number($('#us-weight').value));
     } else if (currentUnit==='metric'){
       heightCm = Number($('#m-height').value);
       weightKg = Number($('#m-weight').value);
@@ -574,90 +677,58 @@
       weightKg = kgFromStLb(Number($('#o-weight-st').value), Number($('#o-weight-lb').value));
     }
 
-    // Validate
     if (isNaN(age) || age<15 || age>80 || !heightCm || heightCm<=0 || !weightKg || weightKg<=0){
-      showError('Please enter a valid age (15–80), height and weight.');
+      const box = $('#results'); box.classList.remove('hidden');
+      box.innerHTML = `<div class="note" style="border-color: var(--danger); background:#fff1f2; color:#991b1b"><b>Error:</b> Please enter a valid age (15–80), height and weight.</div>`;
+      $('#classic').classList.add('hidden');
       return;
     }
 
-    // BMR
     const bf = $('#bodyfat').value;
     let bmr = (formula==='mifflin') ? bmrMifflin({gender,weightKg,heightCm,age})
             : (formula==='harris')  ? bmrHarris({gender,weightKg,heightCm,age})
             : bmrKatch({weightKg, bodyFatPct: Number(bf)});
     if (isNaN(bmr)){
-      showWarning('Katch–McArdle needs Body Fat %. Add it in Settings or choose another formula.');
+      const box = $('#results'); box.classList.remove('hidden');
+      box.innerHTML = `<div class="note" style="border-color:#fde68a; background:#fffbeb; color:#92400e"><b>Heads up:</b> Katch–McArdle needs Body Fat %. Add it in Settings or choose another formula.</div>`;
+      $('#classic').classList.add('hidden');
       return;
     }
 
-    // TDEE
     const activity = Number($('#activity').value);
     const tdee = bmr * activity;
 
-    // Targets (kcal/day)
     const maintain = Math.round(tdee);
     const mildLoss = Math.max(1000, Math.round(tdee - 250));
-    const loss = Math.max(1000, Math.round(tdee - 500));
+    const loss     = Math.max(1000, Math.round(tdee - 500));
     const extremeLoss = Math.max(1000, Math.round(tdee - 1000));
     const mildGain = Math.round(tdee + 250);
-    const gain = Math.round(tdee + 500);
+    const gain     = Math.round(tdee + 500);
 
-    // Output (keep your original pill summary)
     const box = $('#results'); box.classList.remove('hidden');
-    const U = OUT_UNITS[resultUnit];
+    const U = OUT_UNITS[resultUnit], unitLabel = resultUnit==='kcal' ? 'kcal/day' : 'kJ/day';
     const toOut = n => (resultUnit==='kcal' ? Math.round(n) : Math.round(n*U.factor));
-    const unitLabel = resultUnit==='kcal' ? 'kcal/day' : 'kJ/day';
-
-    const targets = {
-      unitLabel,
-      bmr: Math.round(bmr),          // store kcal for classic too
-      maintain, mildLoss, loss, extremeLoss, mildGain, gain,
-      actLabel: activityLabels[String(activity)] || '—'
-    };
-
     box.innerHTML = `
       <div class="stack">
-        <div class="col-12 pill">
-          <div class="k">BMR</div>
-          <div class="v">${toOut(bmr).toLocaleString()} ${unitLabel}</div>
-        </div>
-        <div class="col-12 pill">
-          <div class="k">Maintenance (TDEE) <span class="muted">– ${targets.actLabel} activity</span></div>
-          <div class="v">${toOut(maintain).toLocaleString()} ${unitLabel}</div>
-        </div>
-        <div class="col-6 pill">
-          <div class="k">Mild weight loss</div>
-          <div class="v">${toOut(mildLoss).toLocaleString()} ${unitLabel}</div>
-        </div>
-        <div class="col-6 pill">
-          <div class="k">Weight loss</div>
-          <div class="v">${toOut(loss).toLocaleString()} ${unitLabel}</div>
-        </div>
-        <div class="col-12 pill">
-          <div class="k">Extreme weight loss</div>
-          <div class="v">${toOut(extremeLoss).toLocaleString()} ${unitLabel}</div>
-        </div>
-        <div class="col-6 pill">
-          <div class="k">Mild weight gain</div>
-          <div class="v">${toOut(mildGain).toLocaleString()} ${unitLabel}</div>
-        </div>
-        <div class="col-6 pill">
-          <div class="k">Weight gain</div>
-          <div class="v">${toOut(gain).toLocaleString()} ${unitLabel}</div>
-        </div>
+        <div class="col-12 pill"><div class="k">BMR</div><div class="v">${toOut(bmr).toLocaleString()} ${unitLabel}</div></div>
+        <div class="col-12 pill"><div class="k">Maintenance (TDEE) <span class="muted">– ${activityLabels[String(activity)] || '—'} activity</span></div><div class="v">${toOut(maintain).toLocaleString()} ${unitLabel}</div></div>
+        <div class="col-6 pill"><div class="k">Mild weight loss</div><div class="v">${toOut(mildLoss).toLocaleString()} ${unitLabel}</div></div>
+        <div class="col-6 pill"><div class="k">Weight loss</div><div class="v">${toOut(loss).toLocaleString()} ${unitLabel}</div></div>
+        <div class="col-12 pill"><div class="k">Extreme weight loss</div><div class="v">${toOut(extremeLoss).toLocaleString()} ${unitLabel}</div></div>
+        <div class="col-6 pill"><div class="k">Mild weight gain</div><div class="v">${toOut(mildGain).toLocaleString()} ${unitLabel}</div></div>
+        <div class="col-6 pill"><div class="k">Weight gain</div><div class="v">${toOut(gain).toLocaleString()} ${unitLabel}</div></div>
       </div>
     `;
 
-    // Classic (calculator.net‑style) below
+    const targets = { bmr: Math.round(bmr), maintain, mildLoss, loss, extremeLoss, mildGain, gain };
     renderClassic(targets, maintain, resultUnit);
   });
 
-  // Clear
   $('#clearBtn').addEventListener('click', ()=>{
     $('#age').value = 25;
     document.querySelector('input[name="gender"][value="male"]').checked = true;
     $('#activity').value = "1.55";
-    $('#formula').value = 'mifflin'; syncBfVisibility(); $('#bodyfat').value = '';
+    $('#formula').value = 'mifflin'; $('#bodyfat').value = ''; $('#bf-wrapper').style.display='none';
     $('#resultunit').value = 'kcal';
 
     $('#us-height-ft').value = 5; $('#us-height-in').value = 10; $('#us-weight').value = 165;
@@ -669,12 +740,9 @@
     $$('#calorie-card input').forEach(i=>i.classList.remove('err'));
   });
 
-  // ---------- Food Energy Converter ----------
-  const unitToJ = { kcal: 4186.8, kJ:1000, J:1, cal:4.184 };
-  function convertEnergy(val, from, to){
-    const v = Number(val); if (isNaN(v)) return NaN;
-    const inJ = v * unitToJ[from]; return inJ / unitToJ[to];
-  }
+  // Converter
+  const unitToJ = { kcal:4186.8, kJ:1000, J:1, cal:4.184 };
+  function convertEnergy(val, from, to){ const v=Number(val); if(isNaN(v)) return NaN; const inJ=v*unitToJ[from]; return inJ/unitToJ[to]; }
   function recalcConverter(){
     const v = Number($('#convValue').value);
     const out = convertEnergy(v, $('#fromUnit').value, $('#toUnit').value);
@@ -690,6 +758,9 @@
     $('#toUnit').addEventListener(evt, recalcConverter);
   });
   recalcConverter();
+
+  // Footer year
+  $('#year').textContent = new Date().getFullYear();
 })();
 </script>
 </body>
