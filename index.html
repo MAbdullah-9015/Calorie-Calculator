@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Calorie Calculator — Functional</title>
+<style>
+  :root{
+    --purple:#5643f2;
+    --teal:#00aab0;
+    --green:#1eb854;
+    --muted:#7b7f88;
+    --card-bg:#ffffff;
+    --page-bg:#f6f7f9;
+    --radius:12px;
+  }
+  html,body{height:100%}
+  body{
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    margin:0;
+    padding:32px 18px;
+    background:var(--page-bg);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+  }
+
+  header{
+    text-align:center;
+    margin-bottom:18px;
+  }
+  header h1{ margin:0; font-size:28px; }
+  header p{ margin:8px 0 0; color:var(--muted); font-size:14px; }
+
+  .card{
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    box-shadow:0 8px 20px rgba(15,20,30,0.06);
+    overflow:hidden;
+    margin-top:22px;
+  }
+
+  .card .top{
+    background: linear-gradient(90deg,var(--purple), #3b33d6);
+    color:white;
+    padding:14px 18px;
+    font-weight:600;
+  }
+
+  .card .content{
+    padding:18px;
+  }
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .tab{
+    background:#fff;
+    padding:8px 12px;
+    border-radius:8px;
+    border:1px solid #eceef3;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .tab.active{
+    background:#f7f5ff;
+    border-color:rgba(86,67,242,0.15);
+    color:var(--purple);
+    font-weight:700;
+  }
+
+  form .row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+
+  label.field{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+
+  input[type="number"], input[type="text"], select{
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #eceef3;
+    width:100%;
+    box-sizing:border-box;
+    font-size:14px;
+  }
+
+  .two-up { display:flex; gap:10px; }
+  .two-up > *{ flex:1; min-width:120px; }
+
+  .gender{display:flex; gap:18px; align-items:center; margin-bottom:8px; }
+  .gender label{ font-size:14px; color:#333; }
+
+  .actions{ display:flex; gap:12px; margin-top:6px; }
+  button.btn{
+    padding:10px 14px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+  }
+  button.calculate { background:var(--green); color:white; }
+  button.clear { background:#e9e9ee; color:#333; }
+
+  .guidelines{
+    margin-top:18px;
+    background:#f0f6ff;
+    padding:14px;
+    border-radius:8px;
+    font-size:13px;
+    color:#234;
+  }
+
+  .results{
+    margin-top:18px;
+    padding:12px;
+    border-radius:8px;
+    border:1px dashed #eef2ff;
+    background:#fff;
+  }
+  .results h3{ margin:0 0 6px; font-size:16px; }
+  .results .line{ font-size:15px; margin:6px 0; color:#111; }
+  .small{ font-size:13px; color:var(--muted); }
+
+  /* converter card */
+  .converter{
+    margin-top:20px;
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    box-shadow:0 8px 20px rgba(15,20,30,0.06);
+    overflow:hidden;
+  }
+  .converter .top{
+    background:linear-gradient(90deg,#00b3bb,#00a6bb);
+    color:white;
+    padding:12px 16px;
+    font-weight:700;
+  }
+  .converter .content{ padding:14px; }
+
+  /* responsive */
+  @media (max-width:640px){
+    .two-up{ flex-direction:column; }
+    .row { flex-direction:column; align-items:stretch; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Calorie Calculator</h1>
+    <p>The Calorie Calculator estimates daily calories (BMR & TDEE) and includes a kcal ↔ kJ converter.</p>
+  </header>
+
+  <section class="card" aria-label="Calorie calculator">
+    <div class="top">Modify the values and click Calculate</div>
+    <div class="content">
+      <div class="tabs" role="tablist" aria-label="Units">
+        <div class="tab active" data-tab="us">US Units</div>
+        <div class="tab" data-tab="metric">Metric Units</div>
+      </div>
+
+      <form id="calcForm" onsubmit="return false;">
+        <!-- Age + Gender -->
+        <div class="row">
+          <div style="flex:1; min-width:120px;">
+            <label class="field">Age (years)</label>
+            <input id="age" type="number" min="15" max="120" value="25" />
+            <div class="small">recommended input: 15–80 (results may be less reliable outside range)</div>
+          </div>
+
+          <div style="min-width:160px;">
+            <label class="field">Gender</label>
+            <div class="gender" role="radiogroup" aria-label="Gender">
+              <label><input type="radio" name="gender" value="male" checked /> Male</label>
+              <label><input type="radio" name="gender" value="female" /> Female</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- US units -->
+        <div id="panel-us">
+          <div class="row">
+            <div style="flex:1">
+              <label class="field">Height</label>
+              <div class="two-up">
+                <input id="us-feet" type="number" min="0" max="8" placeholder="feet" value="5" />
+                <input id="us-inches" type="number" min="0" max="11" placeholder="inches" value="10" />
+              </div>
+            </div>
+            <div style="width:140px;">
+              <label class="field">Weight (lb)</label>
+              <input id="us-weight" type="number" min="20" max="1000" value="165" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric units -->
+        <div id="panel-metric" style="display:none;">
+          <div class="row">
+            <div style="flex:1">
+              <label class="field">Height (cm)</label>
+              <input id="metric-height" type="number" min="50" max="250" placeholder="centimetres" value="178" />
+            </div>
+            <div style="width:140px;">
+              <label class="field">Weight (kg)</label>
+              <input id="metric-weight" type="number" min="20" max="500" value="75" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div style="flex:1;">
+            <label class="field">Activity Level</label>
+            <select id="activity">
+              <option value="1.2">Sedentary — little or no exercise (×1.2)</option>
+              <option value="1.375">Light — 1–3 days/week (×1.375)</option>
+              <option value="1.55" selected>Moderate — 3–5 days/week (×1.55)</option>
+              <option value="1.725">Active — 6–7 days/week (×1.725)</option>
+              <option value="1.9">Very Active — very intense/daily (×1.9)</option>
+            </select>
+            <div class="small">Activity multipliers are standard practice (used to compute TDEE = BMR × multiplier).</div>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:6px;">
+          <button id="calcBtn" class="btn calculate">Calculate ▶</button>
+          <button id="clearBtn" class="btn clear" type="reset">Clear</button>
+        </div>
+
+        <div id="output" class="results" style="display:none;" aria-live="polite">
+          <h3>Results</h3>
+          <div class="line" id="bmrLine"></div>
+          <div class="line" id="tdeeLine"></div>
+          <div class="line" id="kJLine"></div>
+          <div style="margin-top:10px;" id="goalLines"></div>
+          <div style="margin-top:10px; color:#8b1e1e; font-weight:600;" id="warnings"></div>
+        </div>
+
+        <div class="guidelines" role="note">
+          <strong>Exercise Guidelines:</strong><br>
+          <small>Exercise: 15–30 minutes of elevated heart rate. Intense: 45–120 minutes. Very intense: 2+ hours.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Converter -->
+  <section class="converter" aria-label="Energy converter">
+    <div class="top">Food Energy Converter</div>
+    <div class="content">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="convValue" type="number" value="1" style="flex:1; min-width:80px;" />
+        <select id="convFrom" style="min-width:170px;">
+          <option value="kcal">Calorie (kcal)</option>
+          <option value="kj">Kilojoule (kJ)</option>
+        </select>
+        <div style="min-width:10px; font-weight:700; text-align:center;">=</div>
+        <input id="convResult" type="text" readonly style="flex:1; min-width:80px;" />
+        <select id="convTo" style="min-width:170px;">
+          <option value="kj">Kilojoule (kJ)</option>
+          <option value="kcal">Calorie (kcal)</option>
+        </select>
+      </div>
+
+      <div style="margin-top:10px; display:flex; gap:10px;">
+        <button id="convBtn" class="btn calculate">Calculate ▶</button>
+        <button id="convClear" class="btn clear">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <footer style="text-align:center; margin-top:18px; color:var(--muted); font-size:13px;">
+    Designed by you • Implementation uses Mifflin–St Jeor & standard activity factors.
+  </footer>
+</div>
+
+<script>
+/*
+  Functional details and constants used:
+  - BMR formula (Mifflin-St Jeor):
+    Men:   BMR = 10*weight_kg + 6.25*height_cm - 5*age + 5
+    Women: BMR = 10*weight_kg + 6.25*height_cm - 5*age - 161
+  - Activity multipliers provided in the UI map to common recommended factors.
+  - Conversions:
+      1 lb = 0.45359237 kg
+      1 inch = 2.54 cm
+      1 kcal = 4.184 kJ
+*/
+
+(function(){
+  const tabs = document.querySelectorAll('.tab');
+  const panelUS = document.getElementById('panel-us');
+  const panelMetric = document.getElementById('panel-metric');
+
+  tabs.forEach(t=>{
+    t.addEventListener('click', ()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      if(t.dataset.tab === 'us'){
+        panelUS.style.display = '';
+        panelMetric.style.display = 'none';
+      } else {
+        panelUS.style.display = 'none';
+        panelMetric.style.display = '';
+      }
+    });
+  });
+
+  // Elements
+  const calcBtn = document.getElementById('calcBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const convBtn = document.getElementById('convBtn');
+  const convClear = document.getElementById('convClear');
+
+  const ageEl = document.getElementById('age');
+  const genderEls = document.getElementsByName('gender');
+
+  const usFeet = document.getElementById('us-feet');
+  const usInches = document.getElementById('us-inches');
+  const usWeight = document.getElementById('us-weight');
+
+  const metricHeight = document.getElementById('metric-height');
+  const metricWeight = document.getElementById('metric-weight');
+
+  const activity = document.getElementById('activity');
+
+  const output = document.getElementById('output');
+  const bmrLine = document.getElementById('bmrLine');
+  const tdeeLine = document.getElementById('tdeeLine');
+  const kJLine = document.getElementById('kJLine');
+  const goalLines = document.getElementById('goalLines');
+  const warnings = document.getElementById('warnings');
+
+  // Converter elements
+  const convValue = document.getElementById('convValue');
+  const convFrom = document.getElementById('convFrom');
+  const convTo = document.getElementById('convTo');
+  const convResult = document.getElementById('convResult');
+
+  // constants
+  const LB_TO_KG = 0.45359237;
+  const INCH_TO_CM = 2.54;
+  const KCAL_TO_KJ = 4.184; // widely used thermochemical conversion
+
+  function getSelectedGender(){
+    for(const g of genderEls) if(g.checked) return g.value;
+    return 'male';
+  }
+
+  function showWarning(msg){
+    warnings.textContent = msg || '';
+  }
+
+  function clearOutput(){
+    output.style.display = 'none';
+    bmrLine.textContent = '';
+    tdeeLine.textContent = '';
+    kJLine.textContent = '';
+    goalLines.innerHTML = '';
+    showWarning('');
+  }
+
+  function roundNum(v,dec=0){
+    return Number.parseFloat(v).toFixed(dec);
+  }
+
+  function validateAge(a){
+    if(isNaN(a) || a < 10 || a > 120) return false;
+    return true;
+  }
+
+  function computeBMR(weightKg, heightCm, age, gender){
+    // Mifflin-St Jeor
+    const s = gender === 'male' ? 5 : -161;
+    const bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + s;
+    return bmr;
+  }
+
+  calcBtn.addEventListener('click', ()=>{
+    // read inputs
+    const age = Number(ageEl.value);
+    if(!validateAge(age)){
+      alert('Please enter a valid age (10–120).');
+      return;
+    }
+    const gender = getSelectedGender();
+
+    let weightKg, heightCm;
+    const activeTab = document.querySelector('.tab.active').dataset.tab;
+    if(activeTab === 'us'){
+      // convert feet/inches and pounds
+      const f = Number(usFeet.value) || 0;
+      const i = Number(usInches.value) || 0;
+      const lbs = Number(usWeight.value);
+      if(!lbs || lbs <= 10){ alert('Please enter a valid weight in pounds.'); return; }
+      const totalInches = f * 12 + i;
+      heightCm = totalInches * INCH_TO_CM;
+      weightKg = lbs * LB_TO_KG;
+    } else {
+      heightCm = Number(metricHeight.value);
+      weightKg = Number(metricWeight.value);
+      if(!heightCm || heightCm < 30 || heightCm > 300){ alert('Please enter a valid height in cm.'); return; }
+      if(!weightKg || weightKg < 10 || weightKg > 600){ alert('Please enter a valid weight in kg.'); return; }
+    }
+
+    // compute
+    const bmr = computeBMR(weightKg, heightCm, age, gender);
+    const multiplier = Number(activity.value);
+    const tdee = bmr * multiplier;
+
+    // conversions
+    const bmr_kj = bmr * KCAL_TO_KJ;
+    const tdee_kj = tdee * KCAL_TO_KJ;
+
+    // show
+    output.style.display = '';
+    bmrLine.innerHTML = <strong>BMR (resting calories):</strong> ${Math.round(bmr)} kcal/day;
+    tdeeLine.innerHTML = <strong>TDEE (maintenance):</strong> ${Math.round(tdee)} kcal/day;
+    kJLine.innerHTML = <span class="small">That is ≈ ${roundNum(bmr_kj,1)} kJ (BMR) and ≈ ${roundNum(tdee_kj,1)} kJ (TDEE)</span>;
+
+    // weight change guidance (approximate)
+    // NOTE: classic approximations use ~7700 kcal per 1 kg of body fat.
+    const KCAL_PER_KG = 7700; // rough energy density of stored fat (approx.)
+    // compute daily deficits/surpluses for common goals
+    const smallDeficit = Math.round((0.25 * KCAL_PER_KG) / 7); // ~0.25 kg/week
+    const moderateDeficit = Math.round((0.5 * KCAL_PER_KG) / 7); // ~0.5 kg/week
+    const aggressiveDeficit = Math.round((1 * KCAL_PER_KG) / 7); // ~1 kg/week
+
+    const maintain = Math.round(tdee);
+    const smallLossCals = Math.max(800, maintain - smallDeficit); // keep a floor for safety
+    const moderateLossCals = Math.max(800, maintain - moderateDeficit);
+    const aggressiveLossCals = Math.max(1000, maintain - aggressiveDeficit);
+
+    const smallGain = maintain + smallDeficit;
+    const moderateGain = maintain + moderateDeficit;
+
+    goalLines.innerHTML = `
+      <div class="small"><strong>Estimated example targets (approximate):</strong></div>
+      <div class="line">Mild loss (~0.25 kg/week): <strong>${smallLossCals} kcal/day</strong> (≈ −${smallDeficit} kcal/day)</div>
+      <div class="line">Moderate loss (~0.5 kg/week): <strong>${moderateLossCals} kcal/day</strong> (≈ −${moderateDeficit} kcal/day)</div>
+      <div class="line">Aggressive loss (~1 kg/week): <strong>${aggressiveLossCals} kcal/day</strong> (≈ −${aggressiveDeficit} kcal/day)</div>
+      <div class="line">Maintenance: <strong>${maintain} kcal/day</strong></div>
+      <div class="line">Mild gain (~0.25 kg/week): <strong>${smallGain} kcal/day</strong></div>
+      <div class="line">Moderate gain (~0.5 kg/week): <strong>${moderateGain} kcal/day</strong></div>
+      <div class="small">*Energy density approximations used: 1 kg body fat ≈ ${KCAL_PER_KG} kcal (this is a simplification).</div>
+    `;
+
+    // Warnings: do not drop below typical safe minimums
+    let warn = '';
+    // conservative safety floors — these are generic and not medical advice
+    const floorFemale = 1200;
+    const floorMale = 1500;
+    const minFloor = (gender === 'female') ? floorFemale : floorMale;
+    if(moderateLossCals < minFloor){
+      warn = Warning: The suggested calorie target for aggressive loss is below the typical minimum for your sex (${minFloor} kcal). Consult a healthcare professional before dropping calories that low.;
+    } else if(maintain < 1200){
+      warn = Note: Your calculated maintenance is quite low. If you have unusual medical conditions or are an athlete, consult a professional for personalized testing.;
+    }
+    showWarning(warn);
+
+  });
+
+  clearBtn.addEventListener('click', ()=>{
+    // reset outputs but keep defaults
+    setTimeout(clearOutput, 10);
+  });
+
+  // Converter
+  function convertEnergy(value, from, to){
+    const v = Number(value);
+    if(isNaN(v)) return '';
+    if(from === to) return v;
+    if(from === 'kcal' && to === 'kj') return v * KCAL_TO_KJ;
+    if(from === 'kj' && to === 'kcal') return v / KCAL_TO_KJ;
+    return '';
+  }
+
+  convBtn.addEventListener('click', ()=>{
+    const v = Number(convValue.value);
+    if(isNaN(v)){ convResult.value = ''; return; }
+    const from = convFrom.value;
+    const to = convTo.value;
+    const out = convertEnergy(v, from, to);
+    // format nicely
+    if(to === 'kcal') convResult.value = Number.parseFloat(out).toFixed(2) + ' kcal';
+    else convResult.value = Number.parseFloat(out).toFixed(2) + ' kJ';
+  });
+
+  convClear.addEventListener('click', ()=>{
+    convResult.value = '';
+  });
+
+  // initialize with a calculation by default
+  window.addEventListener('load', ()=>{ calcBtn.click(); });
+
+})();
+</script>
+</body>
+</html>
