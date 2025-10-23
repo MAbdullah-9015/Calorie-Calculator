@@ -2,179 +2,228 @@
 <html lang="en-GB">
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ2R6HLC3W"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ2R6HLC3W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XQ2R6HLC3W');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calorie Calculator – Free BMR &amp; TDEE Calculator (UK) with Zigzag &amp; Converter</title>
+  <meta name="description" content="Free UK Calorie Calculator that estimates your BMR and TDEE using Mifflin–St Jeor, Harris–Benedict, or Katch–McArdle. Includes zigzag calorie cycling, a food energy converter, sample meal plans, and FAQs." />
+  <link rel="canonical" href="https://www.caloriecalculator.uk/" />
+  <link rel="alternate" href="https://www.caloriecalculator.uk/" hreflang="en-gb" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
 
-  gtag('config', 'G-XQ2R6HLC3W');
-</script>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Calorie Calculator – Free BMR &amp; TDEE Calculator (UK) with Zigzag &amp; Converter</title>
-<meta name="description" content="Free UK Calorie Calculator that estimates your BMR and TDEE using Mifflin–St Jeor, Harris–Benedict, or Katch–McArdle. Includes zigzag calorie cycling, a food energy converter, sample meal plans, and FAQs." />
-<link rel="canonical" href="https://www.caloriecalculator.uk/" />
-<link rel="alternate" href="https://www.caloriecalculator.uk/" hreflang="en-gb" />
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CalorieCalculator.uk" />
+  <meta property="og:title" content="Calorie Calculator – Free BMR & TDEE Calculator (UK)" />
+  <meta property="og:description" content="Estimate your daily calories to maintain, lose, or gain weight. Includes BMR/TDEE, zigzag calorie cycling, food energy converter, UK stones & pounds, and detailed guidance." />
+  <meta property="og:url" content="https://www.caloriecalculator.uk/" />
+  <meta property="og:image" content="https://www.caloriecalculator.uk/static/og-calorie-calculator.png" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calorie Calculator – Free BMR & TDEE Calculator (UK)" />
+  <meta name="twitter:description" content="Estimate daily calories and convert energy units. BMR, TDEE, zigzag plans, UK‑friendly inputs, and FAQs." />
+  <meta name="twitter:image" content="https://www.caloriecalculator.uk/static/og-calorie-calculator.png" />
 
-<!-- Open Graph / Twitter -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="CalorieCalculator.uk" />
-<meta property="og:title" content="Calorie Calculator – Free BMR & TDEE Calculator (UK)" />
-<meta property="og:description" content="Estimate your daily calories to maintain, lose, or gain weight. Includes BMR/TDEE, zigzag calorie cycling, food energy converter, UK stones & pounds, and detailed guidance." />
-<meta property="og:url" content="https://www.caloriecalculator.uk/" />
-<meta property="og:image" content="https://www.caloriecalculator.uk/static/og-calorie-calculator.png" />
-<meta property="og:locale" content="en_GB" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Calorie Calculator – Free BMR & TDEE Calculator (UK)" />
-<meta name="twitter:description" content="Estimate daily calories and convert energy units. BMR, TDEE, zigzag plans, UK‑friendly inputs, and FAQs." />
-<meta name="twitter:image" content="https://www.caloriecalculator.uk/static/og-calorie-calculator.png" />
+  <!-- Favicons -->
+   <link rel="icon" href="/caloriecalculator.uk.png" type="image/png">
 
-<!-- Favicons -->
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" href="/icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    /* === UI improvements (SEO untouched) === */
+    :root{
+      --bg:#f6f7fb; --card:#ffffff; --border:#e6e8ee; --text:#111827; --muted:#6b7280;
+      --primary:#574cf7; --teal:#06b6d4; --accent:#3b82f6; --success:#22c55e; --green:#16a34a; --danger:#ef4444;
+      --radius:14px; --shadow:0 10px 24px rgba(17,24,39,.08), 0 1px 2px rgba(17,24,39,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans";
+      color:var(--text);
+      background:radial-gradient(1200px 800px at 20% -20%, #eef2ff 0%, transparent 60%), var(--bg);
+      line-height:1.45;
+      -webkit-tap-highlight-color: rgba(0,0,0,0);
+    }
+    .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 10px;background:#111827;color:#fff;border-radius:8px;z-index:9999}
 
-<style>
-  /* === styles unchanged except for UK localisation bits === */
-  :root{ --bg:#f6f7fb; --card:#ffffff; --border:#e6e8ee; --text:#111827; --muted:#6b7280; --primary:#574cf7; --teal:#06b6d4; --accent:#3b82f6; --success:#22c55e; --green:#16a34a; --danger:#ef4444; --radius:14px; --shadow:0 10px 24px rgba(17,24,39,.08), 0 1px 2px rgba(17,24,39,.06); }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans";color:var(--text);background:radial-gradient(1200px 800px at 20% -20%, #eef2ff 0%, transparent 60%), var(--bg);line-height:1.45}
-  .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-  .skip-link:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 10px;background:#111827;color:#fff;border-radius:8px;z-index:9999}
-
-  header.site{max-width:1100px;margin:0 auto;padding:16px 20px 0}
-  nav#toc{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
-  nav#toc a{font-weight:600;color:#374151;background:#eef2ff;border:1px solid #dfe4ff;padding:6px 10px;border-radius:8px;text-decoration:none}
-  nav#toc a:hover{background:#e4e9ff}
-
-  .page{max-width:940px;margin:20px auto 80px;padding:0 20px}
-  h1{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.02em;text-align:center}
-  .subhead{text-align:center;color:var(--muted);max-width:740px;margin:0 auto 18px}
-
-  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px}
-  .card .ribbon{background:var(--primary);color:#fff;padding:14px 18px;font-weight:600;display:flex;align-items:center;gap:10px}
-  .ribbon .dot{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-  .ribbon svg{opacity:.9}
-  .card .body{padding:18px}
-
-  .tabs{display:flex;gap:10px;margin-bottom:14px;border-bottom:1px dashed var(--border);padding-bottom:8px}
-  .tab{appearance:none;border:1px solid var(--border);background:#fafbff;color:#374151;padding:7px 12px;border-radius:9px;font-weight:600;cursor:pointer;transition:.15s}
-  .tab[aria-selected="true"]{background:#edeaff;border-color:#d7d3ff;color:#312e81}
-
-  .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
-  @media (max-width:860px){.stack{grid-template-columns:repeat(6,1fr)} .col-6,.col-5,.col-4,.col-3,.col-8{grid-column:span 6}}
-
-  label{font-size:.92rem;color:#374151;font-weight:600;display:block;margin-bottom:6px}
-  .field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-
-  input[type="number"],select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:#111827;font-size:15px;outline:none;transition:.15s}
-  input[type="number"]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.14)}
-  input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{appearance:none;margin:0}
-  input[type="number"]{appearance:textfield}
-
-  .unit{min-width:72px;text-align:center;padding:.45rem .6rem;background:#f8fafc;border:1px solid var(--border);color:#334155;border-radius:9px}
-  .radios{display:flex;gap:16px;margin-top:10px}
-  .radio{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:#fff}
-  .radio input{accent-color:var(--primary)}
-
-  .actions{display:flex;gap:10px;margin-top:10px}
-  .btn{appearance:none;border:none;cursor:pointer;border-radius:10px;padding:11px 14px;font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px}
-  .btn svg{width:16px;height:16px}.btn-primary{background:#22c55e;color:#fff}.btn-ghost{background:#f3f4f6;color:#111827}.btn:disabled{opacity:.6;cursor:not-allowed}
-  .muted{color:var(--muted)}.hidden{display:none !important}
-  .err{border-color:var(--danger) !important;box-shadow:0 0 0 3px rgba(239,68,68,.14) !important}
-
-  /* Prevent feet/inches shrinking on narrow screens */
-  .field > input.compact{width:auto;flex:1 1 90px;min-width:84px}
-  @media (max-width:520px){.field > input.compact{flex:1 1 70px;min-width:70px}}
-
-  .result{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;display:grid;gap:10px}
-  .pill{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 12px}
-  .pill .k{color:#4b5563;font-weight:600}.pill .v{font-variant-numeric:tabular-nums;font-weight:800}
-
-  .classic{margin-top:18px;border:1px solid #dbe6d3;border-radius:10px;overflow:hidden}
-  .classic .hdr{background:var(--green);color:#fff;padding:10px 14px;font-weight:800}
-  .classic .content{padding:12px;background:#fbfff9}
-  .classic .rows{display:grid;gap:8px;margin-bottom:10px}
-  .classic .row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#fff;border:1px solid #e4efdc;border-radius:8px;padding:8px 10px}
-  .classic .row .val{font-weight:800;font-variant-numeric:tabular-nums}
-  .classic .row .pct{background:#eaf7e2;border:1px solid #d7e9cb;border-radius:6px;padding:4px 8px;font-weight:700;color:#14532d}
-  .section-title{font-weight:800;margin:12px 0 6px}
-  .classic table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4efdc;border-radius:8px;overflow:hidden}
-  .classic th,.classic td{border:1px solid #e4efdc;padding:8px 10px;text-align:left}
-  .classic th{background:#f1f8ec}
-  .hint{color:#475569;font-size:.95rem;margin:8px 0}
-
-  section.content{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin:24px 0}
-  section.content h2{margin:6px 0 8px}
-  section.content h3{margin:14px 0 6px}
-  section.content p{margin:8px 0;color:#1f2937}
-  section.content ul{margin:8px 0 8px 18px}
-  section.content table{width:100%;border-collapse:collapse;border:1px solid #e5e7eb}
-  section.content th,section.content td{border:1px solid #e5e7eb;padding:8px 10px}
-  section.content th{background:#f8fafc;text-align:left}
-
-  .ribbon-teal{background:var(--teal)}
-  .converter .row{display:flex;gap:8px;align-items:center}
-  .converter .row .equals{font-weight:800;font-size:22px;margin:0 8px}
-  .output{min-width:160px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-weight:800;text-align:right}
-
-  footer{max-width:940px;margin:40px auto 50px;padding:0 20px;color:#6b7280}
-  footer a{color:#4f46e5;text-decoration:none}
-</style>
-
-<!-- JSON-LD: Organization, WebSite, WebPage, App, FAQ -->
-<script type="application/ld+json">
-[
-  {
-    "@context":"https://schema.org",
-    "@type":"Organization",
-    "name":"CalorieCalculator.uk",
-    "url":"https://www.caloriecalculator.uk/",
-    "logo":"https://www.caloriecalculator.uk/static/logo.png"
-  },
-  {
-    "@context":"https://schema.org",
-    "@type":"WebSite",
-    "url":"https://www.caloriecalculator.uk/",
-    "name":"CalorieCalculator.uk",
-    "inLanguage":"en-GB",
-    "potentialAction":{"@type":"SearchAction","target":"https://www.caloriecalculator.uk/search?q={query}","query-input":"required name=query"}
-  },
-  {
-    "@context":"https://schema.org",
-    "@type":"WebPage",
-    "name":"Calorie Calculator",
-    "url":"https://www.caloriecalculator.uk/",
-    "inLanguage":"en-GB",
-    "description":"Calorie Calculator that estimates daily energy needs (BMR & TDEE) with zigzag calorie cycling, activity levels and an energy converter for UK users."
-  },
-  {
-    "@context":"https://schema.org",
-    "@type":"SoftwareApplication",
-    "name":"Calorie Calculator",
-    "applicationCategory":"HealthApplication",
-    "operatingSystem":"Web",
-    "isAccessibleForFree": true,
-    "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
-    "url":"https://www.caloriecalculator.uk/"
-  },
-  {
-    "@context":"https://schema.org",
-    "@type":"FAQPage",
-    "mainEntity":[
-      {"@type":"Question","name":"What does this Calorie Calculator do?","acceptedAnswer":{"@type":"Answer","text":"It estimates your basal metabolic rate (BMR) and total daily energy expenditure (TDEE) using standard equations, then suggests calorie targets to maintain, lose, or gain weight."}},
-      {"@type":"Question","name":"Which BMR formulas are included?","acceptedAnswer":{"@type":"Answer","text":"Mifflin–St Jeor, Revised Harris–Benedict, and Katch–McArdle (requires body‑fat percentage)."}},
-      {"@type":"Question","name":"How accurate are calorie calculators?","acceptedAnswer":{"@type":"Answer","text":"They are estimates. Individual metabolism can differ, so use results as a starting point and adjust based on real‑world progress and professional guidance."}},
-      {"@type":"Question","name":"What is zigzag calorie cycling?","acceptedAnswer":{"@type":"Answer","text":"A weekly pattern of higher and lower calorie days that averages to your selected target. It can help adherence without changing the overall weekly intake."}},
-      {"@type":"Question","name":"How many calories are in protein, carbs, and fat?","acceptedAnswer":{"@type":"Answer","text":"Protein ~4 kcal per gram, carbohydrate ~4 kcal per gram, fat ~9 kcal per gram, and alcohol ~7 kcal per gram."}}
-    ]
+    header.site{max-width:1100px;margin:0 auto;padding:16px 20px 0}
+    nav#toc {
+  display: flex;
+  gap: 10px;
+  margin: 6px auto 16px; /* center using auto margins */
+  flex-wrap: wrap;
+  justify-content: center; /* centers items horizontally */
+  max-width: 1000px; /* keeps them aligned with main content width */
+}
+    nav#toc a{font-weight:600;color:#374151;background:#eef2ff;border:1px solid #dfe4ff;padding:6px 10px;border-radius:8px;text-decoration:none;white-space:nowrap}
+    nav#toc a:hover{background:#e4e9ff}
+   @media (max-width: 640px) {
+  nav#toc {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    justify-content: flex-start; /* align left for scrollable */
   }
-]
-</script>
+  nav#toc a {
+    scroll-snap-align: start;
+  }
+}
+
+    .page{max-width:940px;margin:20px auto 80px;padding:0 20px}
+    h1{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.02em;text-align:center}
+    .subhead{text-align:center;color:var(--muted);max-width:740px;margin:0 auto 18px}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px}
+    .card .ribbon{background:var(--primary);color:#fff;padding:14px 18px;font-weight:600;display:flex;align-items:center;gap:5px;text-align:left; flex-wrap: wrap;justify-content: center;align-items: left;}
+    .ribbon .dot{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+    .ribbon svg{opacity:.9}
+    .card .body{padding:18px}
+    .card .ribbon strong {
+  white-space: nowrap;
+}
+
+    .tabs{display:flex;gap:10px;margin-bottom:14px;border-bottom:1px dashed var(--border);padding-bottom:8px;flex-wrap:wrap}
+    .tab{appearance:none;border:1px solid var(--border);background:#fafbff;color:#374151;padding:7px 12px;border-radius:9px;font-weight:600;cursor:pointer;transition:.15s}
+    .tab[aria-selected="true"]{background:#edeaff;border-color:#d7d3ff;color:#312e81}
+
+    .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+    @media (max-width:860px){.stack{grid-template-columns:repeat(6,1fr)} .col-6,.col-5,.col-4,.col-3,.col-8{grid-column:span 6}}
+
+    label{font-size:.92rem;color:#374151;font-weight:600;display:block;margin-bottom:6px}
+    .field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+    /* 16px to stop iOS zoom; also include -moz-appearance for Firefox */
+    input[type="number"],select{
+      width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:#111827;font-size:16px;outline:none;transition:.15s;
+      -moz-appearance:textfield;
+    }
+    input[type="number"]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.14)}
+    input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{appearance:none;margin:0}
+    input[type="number"]{appearance:textfield}
+
+    .unit{min-width:72px;text-align:center;padding:.45rem .6rem;background:#f8fafc;border:1px solid var(--border);color:#334155;border-radius:9px}
+    .radios{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
+    .radio{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .radio input{accent-color:var(--primary)}
+
+    .actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+    .btn{appearance:none;border:none;cursor:pointer;border-radius:10px;padding:11px 14px;font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px}
+    .btn svg{width:16px;height:16px}.btn-primary{background:#22c55e;color:#fff}.btn-ghost{background:#f3f4f6;color:#111827}.btn:disabled{opacity:.6;cursor:not-allowed}
+    /* Make buttons fill nicely on small screens */
+    @media (max-width:560px){.actions .btn{flex:1 1 180px}}
+    .muted{color:var(--muted)}.hidden{display:none !important}
+    .err{border-color:var(--danger) !important;box-shadow:0 0 0 3px rgba(239,68,68,.14) !important}
+
+    /* Prevent feet/inches shrinking on very narrow screens */
+    .field > input.compact{width:auto;flex:1 1 100px;min-width:84px}
+    @media (max-width:520px){.field > input.compact{flex:1 1 80px;min-width:74px}}
+
+    .result{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;display:grid;gap:10px}
+    .pill{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 12px}
+    .pill .k{color:#4b5563;font-weight:600}.pill .v{font-variant-numeric:tabular-nums;font-weight:800}
+
+    .classic{margin-top:18px;border:1px solid #dbe6d3;border-radius:10px;overflow:hidden}
+    .classic .hdr{background:var(--green);color:#fff;padding:10px 14px;font-weight:800}
+    .classic .content{padding:12px;background:#fbfff9}
+    .classic .rows{display:grid;gap:8px;margin-bottom:10px}
+    .classic .row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#fff;border:1px solid #e4efdc;border-radius:8px;padding:8px 10px}
+    .classic .row .val{font-weight:800;font-variant-numeric:tabular-nums}
+    .classic .row .pct{background:#eaf7e2;border:1px solid #d7e9cb;border-radius:6px;padding:4px 8px;font-weight:700;color:#14532d}
+    .section-title{font-weight:800;margin:12px 0 6px}
+    .classic table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4efdc;border-radius:8px;overflow:hidden}
+    .classic th,.classic td{border:1px solid #e4efdc;padding:8px 10px;text-align:left;white-space:nowrap}
+    .classic th{background:#f1f8ec}
+    .hint{color:#475569;font-size:.95rem;margin:8px 0}
+
+    section.content{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin:24px 0}
+    section.content h2{margin:6px 0 8px}
+    section.content h3{margin:14px 0 6px}
+    section.content p{margin:8px 0;color:#1f2937}
+    section.content ul{margin:8px 0 8px 18px}
+    section.content table{width:100%;border-collapse:collapse;border:1px solid #e5e7eb;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    section.content th,section.content td{border:1px solid #e5e7eb;padding:8px 10px;white-space:nowrap}
+    section.content th{background:#f8fafc;text-align:left}
+
+    details.settings summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#fafbff}
+    details.settings[open] summary{background:#f5f3ff;border-color:#d7d3ff}
+    details.settings .inner{padding-top:12px}
+
+    .ribbon-teal{background:var(--teal)}
+    .converter .row{display:flex;gap:8px;align-items:center}
+    .converter .row .equals{font-weight:800;font-size:22px;margin:0 8px}
+    .output{min-width:160px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-weight:800;text-align:right}
+
+    .help{margin-top:14px;padding:10px 12px;border-left:4px solid #c7f9cc;background:#f7fff8;border:1px solid #e7f7ea;border-radius:10px}
+    .help h4{margin:0 0 6px}
+
+    footer{max-width:940px;margin:40px auto 50px;padding:0 20px;color:#6b7280}
+    footer a{color:#4f46e5;text-decoration:none}
+
+    /* Smooth in-page scrolling and anchor offset */
+    html{scroll-behavior:smooth}
+    [id]{scroll-margin-top:14px}
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  </style>
+
+  <!-- JSON-LD: Organization, WebSite, WebPage, App, FAQ -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context":"https://schema.org",
+      "@type":"Organization",
+      "name":"CalorieCalculator.uk",
+      "url":"https://www.caloriecalculator.uk/",
+      "logo":"https://www.caloriecalculator.uk/static/logo.png"
+    },
+    {
+      "@context":"https://schema.org",
+      "@type":"WebSite",
+      "url":"https://www.caloriecalculator.uk/",
+      "name":"CalorieCalculator.uk",
+      "inLanguage":"en-GB",
+      "potentialAction":{"@type":"SearchAction","target":"https://www.caloriecalculator.uk/search?q={query}","query-input":"required name=query"}
+    },
+    {
+      "@context":"https://schema.org",
+      "@type":"WebPage",
+      "name":"Calorie Calculator",
+      "url":"https://www.caloriecalculator.uk/",
+      "inLanguage":"en-GB",
+      "description":"Calorie Calculator that estimates daily energy needs (BMR & TDEE) with zigzag calorie cycling, activity levels and an energy converter for UK users."
+    },
+    {
+      "@context":"https://schema.org",
+      "@type":"SoftwareApplication",
+      "name":"Calorie Calculator",
+      "applicationCategory":"HealthApplication",
+      "operatingSystem":"Web",
+      "isAccessibleForFree": true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
+      "url":"https://www.caloriecalculator.uk/"
+    },
+    {
+      "@context":"https://schema.org",
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"What does this Calorie Calculator do?","acceptedAnswer":{"@type":"Answer","text":"It estimates your basal metabolic rate (BMR) and total daily energy expenditure (TDEE) using standard equations, then suggests calorie targets to maintain, lose, or gain weight."}},
+        {"@type":"Question","name":"Which BMR formulas are included?","acceptedAnswer":{"@type":"Answer","text":"Mifflin–St Jeor, Revised Harris–Benedict, and Katch–McArdle (requires body‑fat percentage)."}},
+        {"@type":"Question","name":"How accurate are calorie calculators?","acceptedAnswer":{"@type":"Answer","text":"They are estimates. Individual metabolism can differ, so use results as a starting point and adjust based on real‑world progress and professional guidance."}},
+        {"@type":"Question","name":"What is zigzag calorie cycling?","acceptedAnswer":{"@type":"Answer","text":"A weekly pattern of higher and lower calorie days that averages to your selected target. It can help adherence without changing the overall weekly intake."}},
+        {"@type":"Question","name":"How many calories are in protein, carbs, and fat?","acceptedAnswer":{"@type":"Answer","text":"Protein ~4 kcal per gram, carbohydrate ~4 kcal per gram, fat ~9 kcal per gram, and alcohol ~7 kcal per gram."}}
+      ]
+    }
+  ]
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -199,7 +248,7 @@
 </header>
 
 <main id="main" class="page">
-  <!-- ===== Calculator (UI + logic stays the same) ===== -->
+  <!-- ===== Calculator ===== -->
   <section class="card" id="calorie-card" aria-labelledby="calc-heading">
     <div class="ribbon">
       <span class="dot" aria-hidden="true">
@@ -209,7 +258,7 @@
     </div>
 
     <div class="body">
-      <h2 id="calc-heading" class="visually-hidden" style="position:absolute;left:-9999px">Calorie Calculator</h2>
+      <h2 id="calc-heading" class="visually-hidden">Calorie Calculator</h2>
 
       <div class="tabs" role="tablist" aria-label="Unit system">
         <button class="tab" role="tab" aria-selected="true" data-unit="us">US Units</button>
@@ -307,7 +356,7 @@
       <!-- Settings -->
       <details class="settings">
         <summary>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09c-.18 0-.35.04-.51.11-.61.25-1 .85-1 1.51Z"/></svg>
+          <img src="/setting.png" width="18" height="18" alt="">
           Settings
         </summary>
         <div class="inner stack">
@@ -390,7 +439,7 @@
     </div>
 
     <div class="body">
-      <h2 id="converter-heading" class="visually-hidden" style="position:absolute;left:-9999px">Food Energy Converter</h2>
+      <h2 id="converter-heading" class="visually-hidden">Food Energy Converter</h2>
       <p class="muted" style="margin-top:-4px;margin-bottom:12px">Convert between kcal, kJ, J and small calories. Uses <b>1 kcal = 4.1868 kJ</b>.</p>
 
       <div class="row" style="flex-wrap:wrap; gap:10px">
@@ -422,8 +471,7 @@
     </div>
   </section>
 
-  <!-- ===== SEO content (unique, UK‑friendly) ===== -->
-  <!-- (The content sections from the previous message are unchanged and kept here for ranking on 'Calorie Calculator' and related keywords.) -->
+  <!-- ===== Content (SEO preserved) ===== -->
   <section id="about" class="content">
     <h2>How the Calorie Calculator Works</h2>
     <p>A calorie calculator estimates the energy your body uses each day. We compute your <strong>basal metabolic rate (BMR)</strong>—the energy you’d burn at rest—and multiply it by an <strong>activity factor</strong> to produce <strong>total daily energy expenditure (TDEE)</strong>. Your goal calories are then set relative to TDEE: lower for weight loss, higher for weight gain.</p>
@@ -592,7 +640,7 @@
   function syncBfVisibility(){ bfWrap.style.display = (formulaSel.value==='katch') ? '' : 'none'; }
   syncBfVisibility(); formulaSel.addEventListener('change', syncBfVisibility);
 
-  // Zigzag generator (averages to target)
+  // Zigzag generator (averages to target; 25 kcal step keeps numbers tidy)
   function buildZigzag(targetKcal, highKcal, highIdxSet, step=25){
     const days=7, lows=days-highIdxSet.size;
     let low = (days*targetKcal - highIdxSet.size*highKcal)/lows;
@@ -651,22 +699,24 @@
     fillTable('zz1', zz1mild, zz1loss);
     fillTable('zz2', zz2mild, zz2loss);
 
+    // --- FIX: sign now shows weight LOSS (negative) for higher activity ---
     const actNow = Number($('#activity').value);
     const tbody = $('#acttbl tbody'); tbody.innerHTML='';
     const bmrKcal = targets.bmr;
     const levels = [1.725,1.9,1.95].filter(m=>m>actNow);
     levels.forEach(m=>{
-      const extraPerDay = bmrKcal * (m - actNow);
-      const kgPerWeek = (extraPerDay*7)/7700;
+      const extraPerDay = bmrKcal * (m - actNow);            // extra kcal burned per day
+      const kgPerWeekLoss = (extraPerDay*7)/7700;            // positive value in kg lost
       const tr = document.createElement('tr');
       tr.innerHTML = `<td>${(m===1.725)?'Daily exercise / intense 3–4×/week':(m===1.9)?'Intense exercise 6–7×/week':'Very intense daily / physical job'}</td>
-                      <td>${(kgPerWeek>=0?'':'-')}${Math.abs(kgPerWeek).toFixed(1)} kg/week</td>`;
+                      <td>-${kgPerWeekLoss.toFixed(1)} kg/week</td>`;
       tbody.appendChild(tr);
     });
     if(!levels.length){ tbody.innerHTML = `<tr><td colspan="2">You are already at the highest activity level listed.</td></tr>`; }
   }
 
-  $('#calcBtn').addEventListener('click', ()=>{
+  // Handle Calculate
+  function runCalc(){
     const age = Number($('#age').value);
     const gender = document.querySelector('input[name="gender"]:checked')?.value || 'male';
     const resultUnit = $('#resultunit').value;
@@ -731,6 +781,13 @@
 
     const targets = { bmr: Math.round(bmr), maintain, mildLoss, loss, extremeLoss, mildGain, gain };
     renderClassic(targets, maintain, resultUnit);
+  }
+
+  $('#calcBtn').addEventListener('click', runCalc);
+
+  // Enter key triggers Calculate
+  $$('#calorie-card input, #calorie-card select').forEach(el=>{
+    el.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); runCalc(); }});
   });
 
   $('#clearBtn').addEventListener('click', ()=>{
