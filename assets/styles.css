@@ -82,14 +82,37 @@ body {
 .header {
   background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
   color: white;
-  padding: 24px 16px 40px;
+  padding: 16px 16px 40px;
   text-align: center;
+}
+
+.header__nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.header__nav-link {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.header__nav-link:hover,
+.header__nav-link--active {
+  color: white;
+  background: rgba(255,255,255,0.15);
 }
 
 .header__logo {
   font-size: 1.5rem;
   font-weight: 800;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   letter-spacing: -0.02em;
 }
 
@@ -97,7 +120,7 @@ body {
   font-size: 0.9rem;
   opacity: 0.9;
   margin: 0 auto;
-  max-width: 300px;
+  max-width: 360px;
 }
 
 @media (min-width: 768px) {
@@ -741,6 +764,27 @@ body {
   color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.content-section a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.content-section a:hover {
+  text-decoration: underline;
+}
+
+.content-section ul,
+.content-section ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.content-section li {
+  margin-bottom: 8px;
 }
 
 .content-section ul {

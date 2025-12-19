@@ -13,12 +13,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <title>Calorie Calculator UK — NHS Aligned BMR & TDEE Tool</title>
-  <meta name="description" content="Free UK calorie calculator using NHS guidelines. Estimates BMR, TDEE, and weight loss targets. Supports Stones/Pounds, Metric, and Zigzag cycling.">
+  <title>Calorie Calculator UK — Free NHS Aligned BMR & TDEE Tool 2024</title>
+  <meta name="description" content="Free UK calorie calculator using NHS guidelines. Calculate your daily calorie needs, BMR, TDEE for weight loss. Supports Stones/Pounds, Metric. Trusted by thousands.">
+  <meta name="keywords" content="calorie calculator UK, BMR calculator, TDEE calculator, weight loss calculator UK, NHS calorie deficit, how many calories should I eat, calorie calculator stones, calorie counter UK, daily calorie intake">
+  <meta name="author" content="CalorieCalculator.uk">
   <link rel="canonical" href="https://www.caloriecalculator.uk/">
   <link rel="alternate" href="https://www.caloriecalculator.uk/" hreflang="en-GB">
   <link rel="alternate" href="https://www.caloriecalculator.uk/" hreflang="x-default">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="googlebot" content="index,follow">
+  <meta name="bingbot" content="index,follow">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CalorieCalculator.uk">
@@ -80,7 +84,12 @@
       "mainEntity":[
         {"@type":"Question","name":"How is this different from US calorie calculators?","acceptedAnswer":{"@type":"Answer","text":"This tool is specifically designed for the UK, offering input options for Stones & Pounds, defaulting to Metric, and utilizing NHS-recommended calorie deficits (600kcal) rather than generic US percentages."}},
         {"@type":"Question","name":"How many calories should I eat to lose weight in the UK?","acceptedAnswer":{"@type":"Answer","text":"The NHS recommends a daily deficit of 600 calories for sustainable weight loss. For the average UK man, this is approx 1,900 kcal; for women, 1,400 kcal."}},
-        {"@type":"Question","name":"Which BMR formulas are included?","acceptedAnswer":{"@type":"Answer","text":"Mifflin–St Jeor (Default), Revised Harris–Benedict, and Katch–McArdle."}}
+        {"@type":"Question","name":"Which BMR formulas are included?","acceptedAnswer":{"@type":"Answer","text":"Mifflin–St Jeor (Default), Revised Harris–Benedict, and Katch–McArdle."}},
+        {"@type":"Question","name":"What is BMR (Basal Metabolic Rate)?","acceptedAnswer":{"@type":"Answer","text":"BMR is the number of calories your body burns at complete rest to maintain vital functions like breathing and circulation. It accounts for 60-75% of your daily calorie expenditure."}},
+        {"@type":"Question","name":"What is TDEE (Total Daily Energy Expenditure)?","acceptedAnswer":{"@type":"Answer","text":"TDEE is your BMR plus all calories burned through daily activities, exercise, and digestion. It represents the total calories you burn each day and is the key number for weight management."}},
+        {"@type":"Question","name":"Is 1200 calories a day enough?","acceptedAnswer":{"@type":"Answer","text":"1,200 calories per day is generally considered the minimum for women and should not be sustained long-term without medical supervision. The NHS recommends a more moderate deficit of 600 calories below your maintenance level."}},
+        {"@type":"Question","name":"How quickly should I lose weight?","acceptedAnswer":{"@type":"Answer","text":"The NHS recommends losing 0.5kg to 1kg per week. This is achieved with a daily deficit of about 500-600 calories and is sustainable long-term."}},
+        {"@type":"Question","name":"What is zigzag calorie cycling?","acceptedAnswer":{"@type":"Answer","text":"Zigzag cycling alternates between higher and lower calorie days while keeping your weekly average the same. It can help with diet adherence and training performance."}}
       ]
     }
   ]
@@ -91,8 +100,12 @@
 
   <!-- HEADER -->
   <header class="header">
-    <h1 class="header__logo">Calorie Calculator UK</h1>
-    <p class="header__tagline">Calculate your daily calories using NHS guidelines</p>
+    <nav class="header__nav" aria-label="Main navigation">
+      <a href="/" class="header__nav-link header__nav-link--active">Calculator</a>
+      <a href="/about.html" class="header__nav-link">About</a>
+    </nav>
+    <h1 class="header__logo">Free Calorie Calculator UK</h1>
+    <p class="header__tagline">Calculate your daily calorie needs using NHS-aligned guidelines. Trusted by thousands of UK users.</p>
   </header>
 
   <!-- MAIN CALCULATOR -->
@@ -461,16 +474,55 @@
       </div>
     </div>
 
+    <!-- AD PLACEMENT -->
+    <div class="content-section" style="padding: 16px; text-align: center; background: #f8fafc;">
+      <!-- AdSense Ad Unit -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-5200419136298358"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
     <!-- CONTENT SECTIONS -->
     <section class="content-section" id="about">
-      <h2>How This Calculator Works</h2>
+      <h2>How This Calorie Calculator Works</h2>
       <p>
-        This calculator estimates your <strong>Basal Metabolic Rate (BMR)</strong> — the energy your body uses at complete rest — and multiplies it by an activity factor to give your <strong>Total Daily Energy Expenditure (TDEE)</strong>.
+        Our <strong>UK calorie calculator</strong> estimates your <strong>Basal Metabolic Rate (BMR)</strong> — the number of calories your body burns at complete rest just to maintain vital functions like breathing, circulation, and cell production. This accounts for approximately 60-75% of your daily calorie expenditure.
       </p>
+      <p>
+        We then multiply your BMR by an <strong>activity factor</strong> based on your lifestyle to calculate your <strong>Total Daily Energy Expenditure (TDEE)</strong>. This is the total number of calories you burn each day, including all physical activity.
+      </p>
+      
+      <h3>What is BMR (Basal Metabolic Rate)?</h3>
+      <p>
+        Your BMR represents the minimum energy your body needs to function while at rest. Factors that affect your BMR include age, gender, height, weight, and muscle mass. Our calculator uses the scientifically-validated <strong>Mifflin-St Jeor equation</strong>, which is considered the most accurate formula for estimating BMR in most adults.
+      </p>
+      
+      <h3>What is TDEE (Total Daily Energy Expenditure)?</h3>
+      <p>
+        TDEE includes your BMR plus all the calories you burn through daily activities, exercise, and even digesting food (known as the thermic effect of food). Understanding your TDEE is essential for weight management — eat fewer calories than your TDEE to lose weight, or more to gain weight.
+      </p>
+      
       <h3>NHS Weight Loss Guidelines</h3>
       <p>
-        The NHS recommends a sustainable deficit of approximately <strong>600 calories</strong> below your TDEE. This promotes steady weight loss of around 0.5kg to 1kg per week — a safe and maintainable rate.
+        The <a href="https://www.nhs.uk/live-well/healthy-weight/" target="_blank" rel="noopener">NHS recommends</a> a sustainable deficit of approximately <strong>600 calories</strong> below your TDEE for weight loss. This promotes steady weight loss of around 0.5kg to 1kg per week — a safe and maintainable rate that helps preserve muscle mass and reduces the risk of nutritional deficiencies.
       </p>
+      <p>
+        For most men, this means consuming around <strong>1,900 kcal per day</strong>. For most women, it's approximately <strong>1,400 kcal per day</strong>. However, individual needs vary based on activity level and body composition.
+      </p>
+    </section>
+    
+    <section class="content-section" id="how-to-use">
+      <h2>How to Use This Calculator</h2>
+      <ol style="color: var(--text-secondary); line-height: 1.7; padding-left: 20px;">
+        <li><strong>Enter your details:</strong> Provide your age, gender, height, and weight. You can use metric units (kg/cm) or UK-friendly stones and pounds.</li>
+        <li><strong>Select your activity level:</strong> Choose the option that best describes your typical week, from sedentary to very active.</li>
+        <li><strong>Get your results:</strong> View your BMR, TDEE, and personalised calorie targets for weight loss, maintenance, or weight gain.</li>
+        <li><strong>Use the NHS recommendation:</strong> For sustainable weight loss, follow the NHS-aligned target which uses a 600 kcal deficit.</li>
+      </ol>
     </section>
 
     <section class="content-section" id="foods">
@@ -566,6 +618,54 @@
 
         <div class="faq-item">
           <button type="button" class="faq-question">
+            How many calories should I eat to lose weight UK?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            According to NHS guidelines, the average man needs about 2,500 kcal per day to maintain weight, and the average woman needs about 2,000 kcal. To lose weight safely, the NHS recommends eating 600 calories less than your maintenance level — approximately 1,900 kcal for men and 1,400 kcal for women. However, your specific needs depend on your age, height, weight, and activity level, which is why using this calculator gives you a personalised target.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            How do I calculate my daily calorie needs?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            Your daily calorie needs are calculated in two steps: First, we calculate your Basal Metabolic Rate (BMR) using your age, gender, height, and weight. This tells us how many calories your body burns at rest. Then, we multiply your BMR by an activity factor (ranging from 1.2 for sedentary to 1.9 for very active) to get your Total Daily Energy Expenditure (TDEE). Our calculator does this automatically using the Mifflin-St Jeor equation, which is recommended by nutritionists as the most accurate formula.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            What is the difference between BMR and TDEE?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            BMR (Basal Metabolic Rate) is the number of calories your body burns at complete rest — just to keep your vital organs functioning. TDEE (Total Daily Energy Expenditure) is your BMR plus all the additional calories you burn through daily activities, exercise, and digestion. For weight management, TDEE is the more useful number because it represents your total daily calorie burn. To lose weight, eat below your TDEE; to gain weight, eat above it.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            Is 1,200 calories a day enough?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            1,200 calories per day is generally considered the minimum for women and should not be sustained long-term without medical supervision. For men, the minimum is typically 1,500 calories. Eating too few calories can slow your metabolism, cause nutrient deficiencies, and lead to muscle loss. The NHS recommends a more moderate deficit of 600 calories below your maintenance level for sustainable weight loss. If the calculator suggests eating less than 1,200 calories, please consult a healthcare professional.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
             Is this medical advice?
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 5v14M5 12h14"/>
@@ -577,12 +677,58 @@
         </div>
       </div>
     </section>
+    
+    <!-- ADDITIONAL SEO CONTENT -->
+    <section class="content-section" id="formulas">
+      <h2>BMR Formulas Explained</h2>
+      <p>Our calorie calculator offers three scientifically-validated formulas for calculating your Basal Metabolic Rate:</p>
+      
+      <h3>Mifflin-St Jeor Equation (Recommended)</h3>
+      <p>Published in 1990 and considered the most accurate for most adults. This is the default formula used by our calculator and is recommended by the Academy of Nutrition and Dietetics.</p>
+      <ul style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 16px;">
+        <li><strong>Men:</strong> BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age in years) + 5</li>
+        <li><strong>Women:</strong> BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age in years) − 161</li>
+      </ul>
+      
+      <h3>Harris-Benedict Equation (Revised 1984)</h3>
+      <p>One of the oldest BMR formulas, originally published in 1918 and revised in 1984 for improved accuracy. Some prefer this for comparison with older studies.</p>
+      
+      <h3>Katch-McArdle Formula</h3>
+      <p>This formula uses lean body mass instead of total weight, making it more accurate for athletes or people who know their body fat percentage. The formula is: BMR = 370 + (21.6 × lean body mass in kg).</p>
+    </section>
+    
+    <section class="content-section" id="tips">
+      <h2>Weight Loss Tips from NHS Guidelines</h2>
+      <p>Along with counting calories, the NHS recommends these evidence-based strategies for healthy weight loss:</p>
+      <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 20px;">
+        <li><strong>Don't skip breakfast</strong> — Eating a healthy breakfast can help you avoid snacking during the day</li>
+        <li><strong>Eat regular meals</strong> — This helps burn calories at a steady rate and reduces temptation to snack on high-fat and high-sugar foods</li>
+        <li><strong>Eat plenty of fruit and vegetables</strong> — They're low in calories and high in fibre, helping you feel full</li>
+        <li><strong>Get more active</strong> — Physical activity helps burn extra calories and has numerous health benefits</li>
+        <li><strong>Drink plenty of water</strong> — Sometimes thirst is confused with hunger</li>
+        <li><strong>Eat high-fibre foods</strong> — Foods containing lots of fibre can help keep you feeling full</li>
+        <li><strong>Read food labels</strong> — Understanding calorie content helps you make better choices</li>
+        <li><strong>Use a smaller plate</strong> — This can help you eat smaller portions without feeling deprived</li>
+        <li><strong>Don't ban foods</strong> — Banning foods only makes you crave them more</li>
+        <li><strong>Don't stock junk food</strong> — If it's not in your home, you're less likely to eat it</li>
+      </ul>
+      <p>For more information, visit the <a href="https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/12-tips-to-help-you-lose-weight/" target="_blank" rel="noopener">NHS 12 tips to help you lose weight</a>.</p>
+    </section>
   </main>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <p>© <span id="footer-year"></span> CalorieCalculator.uk</p>
-    <p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></p>
+    <p>© <span id="footer-year"></span> CalorieCalculator.uk — Free UK Calorie Calculator</p>
+    <p>
+      <a href="/">Calculator</a> · 
+      <a href="/about.html">About Us</a> · 
+      <a href="/privacy.html">Privacy Policy</a> · 
+      <a href="/terms.html">Terms of Use</a>
+    </p>
+    <p style="font-size: 0.8rem; margin-top: 16px; color: var(--muted);">
+      <strong>Disclaimer:</strong> This calculator provides estimates for informational purposes only. 
+      Consult a healthcare professional before making dietary changes.
+    </p>
   </footer>
 
   <noscript>
