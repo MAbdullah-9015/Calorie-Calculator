@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  
+  <title>BMR vs TDEE Explained: What's the Difference? — CalorieCalculator.uk</title>
+  <meta name="description" content="Learn the difference between Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE). Understand which number matters for weight loss and how to calculate both.">
+  <link rel="canonical" href="https://www.caloriecalculator.uk/blog/bmr-vs-tdee-explained/">
+  <meta name="robots" content="index,follow">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BMR vs TDEE Explained: What's the Difference?">
+  <meta property="og:description" content="Understanding the science behind calorie calculations for effective weight management.">
+  <meta property="og:url" content="https://www.caloriecalculator.uk/blog/bmr-vs-tdee-explained/">
+  <meta property="article:published_time" content="2024-12-01">
+  <meta property="article:section" content="Science">
+  
+  <link rel="icon" href="/caloriecalculator.uk.png" type="image/png">
+  <meta name="theme-color" content="#6366f1">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/cookie-consent.css">
+  
+  <style>
+    .article-page { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+    .article-page h1 { font-size: 2rem; margin: 0 0 16px; line-height: 1.3; }
+    .article-meta { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; color: var(--muted); font-size: 0.9rem; }
+    .article-meta span { display: flex; align-items: center; gap: 6px; }
+    .article-category { 
+      display: inline-block;
+      padding: 4px 12px; 
+      background: var(--primary-light); 
+      color: var(--primary); 
+      font-size: 0.8rem; 
+      font-weight: 600;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .article-content { color: var(--text-secondary); line-height: 1.8; }
+    .article-content h2 { color: var(--text); font-size: 1.5rem; margin: 40px 0 16px; }
+    .article-content h3 { color: var(--text); font-size: 1.2rem; margin: 32px 0 12px; }
+    .article-content p { margin: 0 0 20px; }
+    .article-content ul, .article-content ol { padding-left: 24px; margin: 0 0 20px; }
+    .article-content li { margin-bottom: 8px; }
+    .article-content a { color: var(--primary); }
+    .article-content strong { color: var(--text); }
+    .article-content blockquote {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .article-content blockquote p { margin: 0; font-style: italic; }
+    
+    .key-takeaways {
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 32px 0;
+    }
+    .key-takeaways h3 { color: #047857; margin: 0 0 16px; font-size: 1.1rem; }
+    .key-takeaways ul { margin: 0; color: #065f46; }
+    
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+      font-family: 'Courier New', monospace;
+    }
+    .formula-box h4 { margin: 0 0 12px; color: var(--text); font-family: inherit; }
+    .formula-box code { 
+      display: block; 
+      background: white; 
+      padding: 16px; 
+      border-radius: 8px; 
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .formula-box p { margin: 0; font-size: 0.9rem; color: var(--muted); font-family: inherit; }
+    
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.95rem;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th {
+      background: var(--primary);
+      color: white;
+    }
+    .comparison-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    
+    .cta-box {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: 12px;
+      padding: 32px;
+      margin: 40px 0;
+      text-align: center;
+      color: white;
+    }
+    .cta-box h3 { margin: 0 0 12px; }
+    .cta-box p { opacity: 0.9; margin: 0 0 20px; }
+    .cta-box a {
+      display: inline-block;
+      padding: 14px 28px;
+      background: white;
+      color: #6366f1;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #3b82f6;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+    .info-box p { color: #1e40af; margin: 0; }
+    
+    .author-box {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 40px 0;
+    }
+    .author-box__avatar {
+      width: 64px;
+      height: 64px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .author-box__info h4 { margin: 0 0 4px; color: var(--text); }
+    .author-box__info p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+    
+    .related-posts { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .related-posts h3 { margin: 0 0 20px; }
+    .related-posts__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .related-posts__card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .related-posts__card h4 { margin: 0 0 8px; font-size: 1rem; }
+    .related-posts__card h4 a { color: var(--text); text-decoration: none; }
+    .related-posts__card h4 a:hover { color: var(--primary); }
+    .related-posts__card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: 24px; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "BMR vs TDEE Explained: What's the Difference?",
+    "description": "Learn the difference between Basal Metabolic Rate and Total Daily Energy Expenditure for effective weight management.",
+    "datePublished": "2024-12-01",
+    "dateModified": "2024-12-01",
+    "author": {
+      "@type": "Organization",
+      "name": "CalorieCalculator.uk"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CalorieCalculator.uk",
+      "url": "https://www.caloriecalculator.uk"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.caloriecalculator.uk/blog/bmr-vs-tdee-explained/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="header__nav" aria-label="Main navigation">
+      <a href="/" class="header__nav-link">Home</a>
+      <a href="/#calculator" class="header__nav-link">Calculator</a>
+      <a href="/blog/" class="header__nav-link header__nav-link--active">Blog</a>
+      <a href="/about.html" class="header__nav-link">About</a>
+      <a href="/contact.html" class="header__nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main class="article-page">
+    <a href="/blog/" class="back-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Blog
+    </a>
+    
+    <span class="article-category">Science</span>
+    <h1>BMR vs TDEE Explained: What's the Difference?</h1>
+    
+    <div class="article-meta">
+      <span>📅 December 2024</span>
+      <span>📖 8 min read</span>
+      <span>✍️ CalorieCalculator.uk Team</span>
+    </div>
+    
+    <article class="article-content">
+      <p><strong>If you've ever used a calorie calculator, you've probably encountered two acronyms: BMR and TDEE.</strong> These two numbers are fundamental to understanding your body's energy needs, yet many people confuse them or don't understand how they relate to weight management.</p>
+      
+      <p>In this article, we'll demystify both concepts, explain the science behind them, and show you how to use this knowledge for effective weight loss, maintenance, or muscle gain.</p>
+      
+      <div class="key-takeaways">
+        <h3>📌 Key Takeaways</h3>
+        <ul>
+          <li><strong>BMR</strong> = calories burned at complete rest (just to stay alive)</li>
+          <li><strong>TDEE</strong> = BMR + all daily activity (your true daily calorie burn)</li>
+          <li>For weight loss, eat below your TDEE (not your BMR)</li>
+          <li>Never eat below your BMR without medical supervision</li>
+          <li>TDEE is the more useful number for diet planning</li>
+        </ul>
+      </div>
+      
+      <h2>What is BMR (Basal Metabolic Rate)?</h2>
+      
+      <p>Your <strong>Basal Metabolic Rate (BMR)</strong> is the number of calories your body burns at complete rest to maintain vital functions. Think of it as the "base operating cost" of running your body — the energy needed just to keep you alive if you stayed in bed all day without moving.</p>
+      
+      <p>BMR accounts for essential processes like:</p>
+      
+      <ul>
+        <li><strong>Breathing:</strong> Your respiratory system runs 24/7</li>
+        <li><strong>Heart function:</strong> Pumping blood throughout your body</li>
+        <li><strong>Brain activity:</strong> Your brain uses about 20% of your daily energy</li>
+        <li><strong>Cell production:</strong> Constantly replacing old cells with new ones</li>
+        <li><strong>Temperature regulation:</strong> Maintaining your core body temperature at 37°C</li>
+        <li><strong>Organ function:</strong> Liver, kidneys, and other organs working around the clock</li>
+      </ul>
+      
+      <p>For most people, BMR accounts for <strong>60-75% of total daily calorie expenditure</strong>. This means the majority of calories you burn each day goes toward basic survival, not exercise or movement.</p>
+      
+      <h3>Factors That Affect BMR</h3>
+      
+      <p>Your BMR is influenced by several factors, some of which you can control and others you cannot:</p>
+      
+      <ul>
+        <li><strong>Age:</strong> BMR decreases by about 2% per decade after age 20</li>
+        <li><strong>Sex:</strong> Men typically have higher BMR due to greater muscle mass</li>
+        <li><strong>Weight and height:</strong> Larger bodies require more energy to maintain</li>
+        <li><strong>Body composition:</strong> Muscle burns more calories at rest than fat</li>
+        <li><strong>Genetics:</strong> Some people naturally have faster or slower metabolisms</li>
+        <li><strong>Hormones:</strong> Thyroid function significantly impacts metabolism</li>
+        <li><strong>Temperature:</strong> Cold environments can increase BMR</li>
+      </ul>
+      
+      <h2>What is TDEE (Total Daily Energy Expenditure)?</h2>
+      
+      <p>Your <strong>Total Daily Energy Expenditure (TDEE)</strong> is the total number of calories you burn in a 24-hour period. It includes your BMR plus all additional energy used for movement, exercise, and digestion.</p>
+      
+      <p>TDEE is calculated as:</p>
+      
+      <div class="formula-box">
+        <h4>TDEE Formula</h4>
+        <code>TDEE = BMR × Activity Level Multiplier</code>
+        <p>The activity multiplier typically ranges from 1.2 (sedentary) to 1.9 (very active)</p>
+      </div>
+      
+      <p>TDEE is made up of four components:</p>
+      
+      <ol>
+        <li><strong>BMR (60-75%):</strong> Basal metabolic rate as explained above</li>
+        <li><strong>NEAT (15-30%):</strong> Non-Exercise Activity Thermogenesis — all non-exercise movement like walking, fidgeting, standing, household chores</li>
+        <li><strong>TEF (10%):</strong> Thermic Effect of Food — energy used to digest, absorb, and process food</li>
+        <li><strong>EAT (5-10%):</strong> Exercise Activity Thermogenesis — intentional exercise like gym workouts, running, sports</li>
+      </ol>
+      
+      <div class="info-box">
+        <p><strong>💡 Interesting fact:</strong> NEAT (non-exercise movement) often burns more calories than formal exercise. Someone who walks frequently, takes the stairs, and fidgets can burn 500+ extra calories daily compared to a sedentary person — even if they don't "exercise."</p>
+      </div>
+      
+      <h2>BMR vs TDEE: A Side-by-Side Comparison</h2>
+      
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Aspect</th>
+            <th>BMR</th>
+            <th>TDEE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Definition</strong></td>
+            <td>Calories burned at complete rest</td>
+            <td>Total calories burned in a day</td>
+          </tr>
+          <tr>
+            <td><strong>Includes</strong></td>
+            <td>Basic bodily functions only</td>
+            <td>BMR + activity + digestion</td>
+          </tr>
+          <tr>
+            <td><strong>Typical value (adult)</strong></td>
+            <td>1,200–2,000 kcal</td>
+            <td>1,600–3,000 kcal</td>
+          </tr>
+          <tr>
+            <td><strong>Use for dieting</strong></td>
+            <td>Minimum threshold (don't eat below)</td>
+            <td>Target for maintenance/deficit</td>
+          </tr>
+          <tr>
+            <td><strong>Changes with exercise</strong></td>
+            <td>Slightly (more muscle = higher BMR)</td>
+            <td>Directly (more activity = higher TDEE)</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h2>How to Calculate Your BMR</h2>
+      
+      <p>Several equations exist for estimating BMR. The most commonly used and generally most accurate for healthy adults is the <strong>Mifflin-St Jeor equation</strong>, published in 1990:</p>
+      
+      <div class="formula-box">
+        <h4>Mifflin-St Jeor Equation</h4>
+        <code><strong>Men:</strong> BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) + 5</code>
+        <code><strong>Women:</strong> BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) − 161</code>
+        <p>This formula is recommended by the Academy of Nutrition and Dietetics</p>
+      </div>
+      
+      <p><strong>Example calculation:</strong> A 35-year-old woman who is 165cm tall and weighs 70kg would have a BMR of approximately:</p>
+      <p><em>(10 × 70) + (6.25 × 165) − (5 × 35) − 161 = 700 + 1031.25 − 175 − 161 = <strong>1,395 calories</strong></em></p>
+      
+      <h2>How to Calculate Your TDEE</h2>
+      
+      <p>Once you have your BMR, multiply it by an activity factor to estimate TDEE:</p>
+      
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Activity Level</th>
+            <th>Description</th>
+            <th>Multiplier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sedentary</strong></td>
+            <td>Desk job, little or no exercise</td>
+            <td>BMR × 1.2</td>
+          </tr>
+          <tr>
+            <td><strong>Lightly Active</strong></td>
+            <td>Light exercise 1-3 days/week</td>
+            <td>BMR × 1.375</td>
+          </tr>
+          <tr>
+            <td><strong>Moderately Active</strong></td>
+            <td>Moderate exercise 3-5 days/week</td>
+            <td>BMR × 1.55</td>
+          </tr>
+          <tr>
+            <td><strong>Very Active</strong></td>
+            <td>Hard exercise 6-7 days/week</td>
+            <td>BMR × 1.725</td>
+          </tr>
+          <tr>
+            <td><strong>Extremely Active</strong></td>
+            <td>Intense daily exercise or physical job</td>
+            <td>BMR × 1.9</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p>Using our example above, a lightly active woman with a BMR of 1,395 would have a TDEE of approximately <strong>1,395 × 1.375 = 1,918 calories per day</strong>.</p>
+      
+      <div class="cta-box">
+        <h3>Calculate Your BMR & TDEE</h3>
+        <p>Get your personalised numbers using our NHS-aligned calculator</p>
+        <a href="/">Use the Calculator →</a>
+      </div>
+      
+      <h2>Using BMR and TDEE for Weight Management</h2>
+      
+      <h3>For Weight Loss</h3>
+      
+      <p>To lose weight, you need to eat <strong>fewer calories than your TDEE</strong> (not your BMR). The NHS recommends a deficit of approximately 500-600 calories per day for sustainable weight loss of 0.5-1kg per week.</p>
+      
+      <p><strong>Important:</strong> You should generally not eat below your BMR without medical supervision. Eating too few calories can:</p>
+      
+      <ul>
+        <li>Slow your metabolism</li>
+        <li>Cause muscle loss</li>
+        <li>Lead to nutrient deficiencies</li>
+        <li>Trigger binge eating</li>
+        <li>Disrupt hormonal balance</li>
+      </ul>
+      
+      <h3>For Weight Maintenance</h3>
+      
+      <p>To maintain your current weight, eat roughly <strong>equal to your TDEE</strong>. Your weight will naturally fluctuate day-to-day due to water retention, so focus on weekly averages rather than daily weights.</p>
+      
+      <h3>For Weight Gain (Muscle Building)</h3>
+      
+      <p>To gain weight (primarily muscle with proper training), eat <strong>above your TDEE</strong>. A surplus of 250-500 calories per day, combined with strength training, supports muscle growth while minimising fat gain.</p>
+      
+      <h2>Common Misconceptions</h2>
+      
+      <h3>Myth: "I should eat my BMR to lose weight"</h3>
+      
+      <p><strong>Reality:</strong> Eating at BMR is usually too aggressive for sustainable weight loss. If your BMR is 1,400 and your TDEE is 2,000, eating 1,400 calories creates a 600-calorie deficit — fine for some people, but this leaves no margin for error and may be too restrictive for others.</p>
+      
+      <h3>Myth: "Exercise is the main way to boost TDEE"</h3>
+      
+      <p><strong>Reality:</strong> NEAT (daily movement) often contributes more to TDEE than formal exercise. Focusing on staying active throughout the day — walking, standing, taking stairs — can boost your calorie burn more than occasional gym sessions.</p>
+      
+      <h3>Myth: "Eating less will always help me lose weight"</h3>
+      
+      <p><strong>Reality:</strong> Eating too little can backfire. Very low calorie diets can cause metabolic adaptation, where your body lowers its energy expenditure to conserve calories. This makes weight loss harder and regain easier.</p>
+      
+      <h2>Conclusion</h2>
+      
+      <p>Understanding the difference between BMR and TDEE is essential for effective weight management. Your BMR tells you the minimum calories your body needs to function; your TDEE tells you how many calories you actually burn each day.</p>
+      
+      <p>For most people, <strong>TDEE is the more useful number</strong>. It's the baseline from which you calculate your calorie target — subtract 500-600 for weight loss, match it for maintenance, or add 250-500 for muscle gain.</p>
+      
+      <p>Remember that all calculations are estimates. Use them as starting points, then adjust based on your real-world results over 2-4 weeks.</p>
+    </article>
+    
+    <div class="author-box">
+      <div class="author-box__avatar">📝</div>
+      <div class="author-box__info">
+        <h4>CalorieCalculator.uk Team</h4>
+        <p>Our team researches and writes evidence-based articles on nutrition and weight management, aligned with NHS guidelines and peer-reviewed science.</p>
+      </div>
+    </div>
+    
+    <div class="related-posts">
+      <h3>Related Articles</h3>
+      <div class="related-posts__grid">
+        <div class="related-posts__card">
+          <h4><a href="/blog/nhs-12-week-weight-loss-plan/">NHS 12-Week Weight Loss Plan</a></h4>
+          <p>Your complete guide to sustainable weight loss</p>
+        </div>
+        <div class="related-posts__card">
+          <h4><a href="/blog/mifflin-st-jeor-accuracy/">Is Mifflin-St Jeor Accurate?</a></h4>
+          <p>Examining the science behind BMR formulas</p>
+        </div>
+        <div class="related-posts__card">
+          <h4><a href="/blog/600-calorie-deficit-guide/">The 600 Calorie Deficit</a></h4>
+          <p>NHS-recommended approach to weight loss</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer class="footer">
+    <p>© <span id="footer-year"></span> CalorieCalculator.uk</p>
+    <p>
+      <a href="/">Home</a> · 
+      <a href="/blog/">Blog</a> · 
+      <a href="/about.html">About</a> · 
+      <a href="/contact.html">Contact</a> · 
+      <a href="/disclaimer.html">Disclaimer</a> · 
+      <a href="/privacy.html">Privacy</a> · 
+      <a href="/terms.html">Terms</a>
+    </p>
+    <p style="font-size: 0.8rem; margin-top: 16px; color: var(--muted);">
+      <strong>Medical Disclaimer:</strong> This article is for educational purposes only and does not constitute medical advice. 
+      <a href="/disclaimer.html" style="color: var(--primary);">Read full disclaimer</a>.
+    </p>
+  </footer>
+  
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+  <script src="/assets/cookie-consent.js"></script>
+</body>
+</html>

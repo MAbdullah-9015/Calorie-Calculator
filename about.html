@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/cookie-consent.css">
   
   <style>
     .about-page { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
@@ -56,6 +57,17 @@
   </script>
 </head>
 <body>
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="header__nav" aria-label="Main navigation">
+      <a href="/" class="header__nav-link">Home</a>
+      <a href="/#calculator" class="header__nav-link">Calculator</a>
+      <a href="/blog/" class="header__nav-link">Blog</a>
+      <a href="/about.html" class="header__nav-link header__nav-link--active">About</a>
+      <a href="/contact.html" class="header__nav-link">Contact</a>
+    </nav>
+  </header>
+
   <main class="about-page">
     <a href="/" class="back-link">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -112,13 +124,60 @@
       </ul>
     </div>
     
+    <h2>Editorial Standards & Research Methodology</h2>
+    <div class="highlight-box" style="background: #ecfdf5; border-color: #10b981;">
+      <p style="margin-bottom: 12px;"><strong>🔬 Our Commitment to Accuracy</strong></p>
+      <p style="margin: 0;">At CalorieCalculator.uk, we are committed to providing evidence-based, accurate nutritional information. Every piece of content on our website follows strict editorial guidelines.</p>
+    </div>
+    
+    <h3>How We Research & Verify Information</h3>
+    <ul>
+      <li><strong>Primary Sources:</strong> We reference official NHS guidelines, peer-reviewed scientific journals (PubMed), and recommendations from the British Dietetic Association</li>
+      <li><strong>Scientific Formulas:</strong> Our calculator exclusively uses validated equations published in reputable medical journals</li>
+      <li><strong>Regular Updates:</strong> We review our content quarterly to ensure alignment with the latest NHS guidance and scientific research</li>
+      <li><strong>Fact-Checking:</strong> All claims are cross-referenced with at least two authoritative sources before publication</li>
+      <li><strong>Expert Review:</strong> Our nutritional content is reviewed for accuracy against current dietetic standards</li>
+    </ul>
+    
+    <h3>Content Guidelines</h3>
+    <p>We adhere to these principles in all our content:</p>
+    <ul>
+      <li><strong>Evidence-Based:</strong> We only share information backed by scientific evidence or official health guidelines</li>
+      <li><strong>Transparency:</strong> We clearly cite our sources and distinguish between facts and opinions</li>
+      <li><strong>No Fad Diets:</strong> We do not promote extreme dieting, unproven supplements, or quick-fix solutions</li>
+      <li><strong>Inclusive:</strong> We present information suitable for diverse body types, ages, and health conditions</li>
+      <li><strong>Clear Disclaimers:</strong> We always remind users that calculators provide estimates and are not substitutes for professional advice</li>
+    </ul>
+    
+    <h3>Corrections Policy</h3>
+    <p>If we discover an error in our content or calculations, we correct it promptly and transparently. If you spot an inaccuracy, please <a href="/contact.html">contact us</a> immediately.</p>
+    
+    <h2>Who We Are</h2>
+    <p>CalorieCalculator.uk was created by a team of health-conscious developers and nutrition enthusiasts based in the United Kingdom. We recognised that most online health tools were designed for American audiences and didn't account for UK-specific needs like stones and pounds or NHS guidelines.</p>
+    
+    <p>Our team combines expertise in:</p>
+    <ul>
+      <li><strong>Web Development:</strong> Creating accessible, user-friendly health tools</li>
+      <li><strong>Data Science:</strong> Implementing accurate scientific formulas and calculations</li>
+      <li><strong>Health Research:</strong> Understanding and applying nutritional science and NHS recommendations</li>
+    </ul>
+    
+    <p>We are not medical professionals, which is why we always encourage users to consult qualified healthcare providers for personalised advice. Our goal is to make evidence-based nutritional information more accessible to everyone in the UK.</p>
+    
     <h2>Important Disclaimer</h2>
-    <p>While our calculator uses scientifically validated formulas, the results are <strong>estimates only</strong>. Individual metabolism varies based on many factors not captured by these equations, including genetics, hormonal conditions, medications, and more.</p>
-    <p>This tool is for <strong>educational purposes</strong> and should not replace professional medical advice. If you're planning significant dietary changes, have health conditions, or concerns about your weight, please consult your GP or a registered dietitian.</p>
+    <div class="source-list" style="background: #fef3c7; border: 1px solid #f59e0b;">
+      <p style="color: #92400e;"><strong>⚠️ Medical Disclaimer:</strong> While our calculator uses scientifically validated formulas, the results are <strong>estimates only</strong>. Individual metabolism varies based on many factors not captured by these equations, including genetics, hormonal conditions, medications, and more.</p>
+      <p style="color: #78350f; margin-bottom: 0;">This tool is for <strong>educational purposes</strong> and should not replace professional medical advice. If you're planning significant dietary changes, have health conditions, or concerns about your weight, please consult your GP or a registered dietitian. <a href="/disclaimer.html" style="color: #92400e;">Read our full Medical Disclaimer →</a></p>
+    </div>
     
     <h2>Contact Us</h2>
-    <p>We'd love to hear from you! Whether you have suggestions for improving the calculator, found a bug, or just want to say hello:</p>
-    <p><strong>Email:</strong> hello@caloriecalculator.uk</p>
+    <p>We'd love to hear from you! Whether you have suggestions for improving the calculator, found a bug, or want to discuss a partnership:</p>
+    <ul>
+      <li><strong>General enquiries:</strong> <a href="mailto:contact@caloriecalculator.uk">contact@caloriecalculator.uk</a></li>
+      <li><strong>Technical issues:</strong> <a href="mailto:support@caloriecalculator.uk">support@caloriecalculator.uk</a></li>
+      <li><strong>Press & partnerships:</strong> <a href="mailto:hello@caloriecalculator.uk">hello@caloriecalculator.uk</a></li>
+    </ul>
+    <p>Visit our <a href="/contact.html">Contact Page</a> to send us a message directly.</p>
     
     <h2>Support Our Work</h2>
     <p>CalorieCalculator.uk is free to use and supported by advertising. If you find our tool helpful, the best way to support us is to:</p>
@@ -132,9 +191,18 @@
   
   <footer class="footer">
     <p>© <span id="footer-year"></span> CalorieCalculator.uk</p>
-    <p><a href="/">Calculator</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a> · <a href="/about.html">About</a></p>
+    <p>
+      <a href="/">Home</a> · 
+      <a href="/blog/">Blog</a> · 
+      <a href="/about.html">About</a> · 
+      <a href="/contact.html">Contact</a> · 
+      <a href="/disclaimer.html">Disclaimer</a> · 
+      <a href="/privacy.html">Privacy</a> · 
+      <a href="/terms.html">Terms</a>
+    </p>
   </footer>
   
   <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+  <script src="/assets/cookie-consent.js"></script>
 </body>
 </html>

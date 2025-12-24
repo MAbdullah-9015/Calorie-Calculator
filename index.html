@@ -43,6 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/cookie-consent.css">
   <script defer src="/assets/app.js"></script>
 
   <script type="application/ld+json">
@@ -101,8 +102,11 @@
   <!-- HEADER -->
   <header class="header">
     <nav class="header__nav" aria-label="Main navigation">
-      <a href="/" class="header__nav-link header__nav-link--active">Calculator</a>
+      <a href="/" class="header__nav-link header__nav-link--active">Home</a>
+      <a href="/#calculator" class="header__nav-link">Calculator</a>
+      <a href="/blog/" class="header__nav-link">Blog</a>
       <a href="/about.html" class="header__nav-link">About</a>
+      <a href="/contact.html" class="header__nav-link">Contact</a>
     </nav>
     <h1 class="header__logo">Free Calorie Calculator UK</h1>
     <p class="header__tagline">Calculate your daily calorie needs using NHS-aligned guidelines. Trusted by thousands of UK users.</p>
@@ -720,14 +724,17 @@
   <footer class="footer">
     <p>© <span id="footer-year"></span> CalorieCalculator.uk — Free UK Calorie Calculator</p>
     <p>
-      <a href="/">Calculator</a> · 
-      <a href="/about.html">About Us</a> · 
-      <a href="/privacy.html">Privacy Policy</a> · 
-      <a href="/terms.html">Terms of Use</a>
+      <a href="/">Home</a> · 
+      <a href="/blog/">Blog</a> · 
+      <a href="/about.html">About</a> · 
+      <a href="/contact.html">Contact</a> · 
+      <a href="/disclaimer.html">Disclaimer</a> · 
+      <a href="/privacy.html">Privacy</a> · 
+      <a href="/terms.html">Terms</a>
     </p>
     <p style="font-size: 0.8rem; margin-top: 16px; color: var(--muted);">
-      <strong>Disclaimer:</strong> This calculator provides estimates for informational purposes only. 
-      Consult a healthcare professional before making dietary changes.
+      <strong>Medical Disclaimer:</strong> This calculator provides estimates for educational purposes only and does not constitute medical advice. 
+      Always consult a GP or registered dietitian before making dietary changes. <a href="/disclaimer.html" style="color: var(--primary);">Read full disclaimer</a>.
     </p>
   </footer>
 
@@ -737,5 +744,6 @@
       <p style="margin: 8px 0 0; color: #7f1d1d;">Please enable JavaScript to use the calorie calculator.</p>
     </div>
   </noscript>
+  <script src="/assets/cookie-consent.js"></script>
 </body>
 </html>
