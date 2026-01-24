@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { Mail, MessageSquare, Clock } from 'lucide-react'
+import { Mail, MessageSquare, Clock, Send } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -13,13 +13,16 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="gradient-primary py-16 md:py-24">
-        <div className="container-custom text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+      <section className="page-hero">
+        <div className="container-custom text-center relative z-10">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-sm rounded-2xl mb-6">
+            <Send className="w-10 h-10 text-white" />
+          </div>
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
             Contact Us
           </h1>
-          <p className="text-lg text-primary-100 max-w-2xl mx-auto">
-            Have questions, feedback, or suggestions? We'd love to hear from you.
+          <p className="text-xl md:text-2xl text-emerald-100 max-w-3xl mx-auto leading-relaxed">
+            Have questions, feedback, or suggestions? We would love to hear from you.
           </p>
         </div>
       </section>
