@@ -1,0 +1,114 @@
+import type { Metadata, Viewport } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
+
+const inter = Inter({ 
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://www.caloriecalculator.uk'),
+  title: {
+    default: 'Calorie Calculator UK — Free NHS Aligned BMR & TDEE Tool 2026',
+    template: '%s | CalorieCalculator.uk'
+  },
+  description: 'Free UK calorie calculator using NHS guidelines. Calculate your daily calorie needs, BMR, TDEE for weight loss. Supports Stones/Pounds, Metric. Trusted by thousands of UK users.',
+  keywords: [
+    'calorie calculator UK',
+    'calorie calculator',
+    'BMR calculator',
+    'TDEE calculator',
+    'weight loss calculator UK',
+    'NHS calorie deficit',
+    'how many calories should I eat',
+    'calorie calculator stones',
+    'calorie counter UK',
+    'daily calorie intake',
+    'calorie deficit calculator',
+    'maintenance calories',
+    'calories to lose weight UK'
+  ],
+  authors: [{ name: 'CalorieCalculator.uk' }],
+  creator: 'CalorieCalculator.uk',
+  publisher: 'CalorieCalculator.uk',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_GB',
+    url: 'https://www.caloriecalculator.uk/',
+    siteName: 'CalorieCalculator.uk',
+    title: 'Calorie Calculator UK — NHS Aligned BMR & TDEE Tool',
+    description: 'Calculate your calorie deficit using UK standards (Stones/Lbs) and NHS guidelines. Free, accurate, and trusted.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Calorie Calculator UK - Free BMR & TDEE Calculator',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Calorie Calculator UK — NHS Aligned Tool',
+    description: 'TDEE, BMR, and NHS weight loss targets in one UK‑friendly calculator.',
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  alternates: {
+    canonical: 'https://www.caloriecalculator.uk/',
+    languages: {
+      'en-GB': 'https://www.caloriecalculator.uk/',
+    },
+  },
+  verification: {
+    google: 'your-google-verification-code',
+  },
+  category: 'health',
+}
+
+export const viewport: Viewport = {
+  themeColor: '#111827',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en-GB" className={inter.variable}>
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+      </head>
+      <body className="font-sans">
+        <Header />
+        <main className="min-h-screen">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  )
+}
