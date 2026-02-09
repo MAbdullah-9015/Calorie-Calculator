@@ -21,8 +21,7 @@ export default function AdminPage() {
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
   const [fetchUrl, setFetchUrl] = useState('')
   const [isFetching, setIsFetching] = useState(false)
-
-  const adminSecret = typeof window !== 'undefined' ? sessionStorage.getItem('adminSecret') : null
+  const [storageStatus, setStorageStatus] = useState<{ mode: string; message: string } | null>(null)
 
   // Form state
   const [form, setForm] = useState({
@@ -47,11 +46,20 @@ export default function AdminPage() {
     setLoading(true)
     try {
       const secret = sessionStorage.getItem('adminSecret') || ''
-      const res = await fetch('/api/products?active=false', {
-        headers: { Authorization: `Bearer ${secret}` },
-      })
-      const data = await res.json()
+      const [productsRes, statusRes] = await Promise.all([
+        fetch('/api/products?active=false', {
+          headers: { Authorization: `Bearer ${secret}` },
+        }),
+        fetch('/api/products/status', {
+          headers: { Authorization: `Bearer ${secret}` },
+        }),
+      ])
+      const data = await productsRes.json()
       setProducts(data.products || [])
+      if (statusRes.ok) {
+        const status = await statusRes.json()
+        setStorageStatus(status)
+      }
     } catch {
       showNotification('error', 'Failed to fetch products')
     } finally {
@@ -135,7 +143,7 @@ export default function AdminPage() {
       let res: Response
       if (editingProduct) {
         // Update
-        res = await fetch(`/api/products/${editingProduct.id}`, {
+        res = await fetch(`/api/products?id=${editingProduct.id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -173,7 +181,7 @@ export default function AdminPage() {
 
     const secret = sessionStorage.getItem('adminSecret') || ''
     try {
-      const res = await fetch(`/api/products/${id}`, {
+      const res = await fetch(`/api/products?id=${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${secret}` },
       })
@@ -188,7 +196,7 @@ export default function AdminPage() {
   const handleToggleActive = async (product: Product) => {
     const secret = sessionStorage.getItem('adminSecret') || ''
     try {
-      const res = await fetch(`/api/products/${product.id}`, {
+      const res = await fetch(`/api/products?id=${product.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -329,6 +337,20 @@ export default function AdminPage() {
               <h1 className="font-bold text-gray-900">Product Manager</h1>
               <p className="text-xs text-gray-500">{products.length} products</p>
             </div>
+            {storageStatus && (
+              <div className={`hidden md:flex items-center gap-1.5 text-xs px-3 py-1 rounded-full ${
+                storageStatus.mode === 'blob'
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : storageStatus.mode === 'tmp'
+                  ? 'bg-amber-100 text-amber-700'
+                  : 'bg-blue-100 text-blue-700'
+              }`}>
+                <span className={`w-2 h-2 rounded-full ${
+                  storageStatus.mode === 'blob' ? 'bg-emerald-500' : storageStatus.mode === 'tmp' ? 'bg-amber-500' : 'bg-blue-500'
+                }`} />
+                {storageStatus.message}
+              </div>
+            )}
           </div>
           <div className="flex items-center gap-3">
             <button onClick={() => { resetForm(); setShowForm(true) }} className="btn-primary text-sm">
@@ -341,6 +363,27 @@ export default function AdminPage() {
           </div>
         </div>
       </div>
+
+      {/* Storage warning banner */}
+      {storageStatus?.mode === 'tmp' && (
+        <div className="bg-amber-50 border-b border-amber-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+            <div className="flex items-start gap-3">
+              <span className="text-amber-500 text-lg mt-0.5">⚠️</span>
+              <div className="text-sm">
+                <p className="font-medium text-amber-800">Temporary storage — products may reset after redeployment</p>
+                <p className="text-amber-700 mt-1">
+                  For permanent storage: Go to{' '}
+                  <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="underline font-medium">
+                    vercel.com
+                  </a>{' '}
+                  → Your project → Storage tab → Create Blob Store → Connect to project.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Filters */}

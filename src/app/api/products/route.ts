@@ -71,3 +71,76 @@ export async function POST(request: Request) {
     )
   }
 }
+
+// PUT /api/products?id=xxx - Update a product
+// Consolidated here so all CRUD shares the same serverless function on Vercel
+export async function PUT(request: Request) {
+  try {
+    if (!isAuthorized(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const { searchParams } = new URL(request.url)
+    const id = searchParams.get('id')
+    if (!id) {
+      return NextResponse.json({ error: 'Product ID required' }, { status: 400 })
+    }
+
+    const body = await request.json()
+    const products = await readProducts()
+    const index = products.findIndex(p => p.id === id)
+
+    if (index === -1) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 })
+    }
+
+    products[index] = {
+      ...products[index],
+      ...body,
+      id,
+      updatedAt: new Date().toISOString(),
+    }
+
+    await writeProducts(products)
+
+    return NextResponse.json({ product: products[index] })
+  } catch (error) {
+    console.error('PUT /api/products error:', error)
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Failed to update product' },
+      { status: 500 }
+    )
+  }
+}
+
+// DELETE /api/products?id=xxx - Delete a product
+export async function DELETE(request: Request) {
+  try {
+    if (!isAuthorized(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const { searchParams } = new URL(request.url)
+    const id = searchParams.get('id')
+    if (!id) {
+      return NextResponse.json({ error: 'Product ID required' }, { status: 400 })
+    }
+
+    const products = await readProducts()
+    const filtered = products.filter(p => p.id !== id)
+
+    if (filtered.length === products.length) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 })
+    }
+
+    await writeProducts(filtered)
+
+    return NextResponse.json({ message: 'Product deleted' })
+  } catch (error) {
+    console.error('DELETE /api/products error:', error)
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Failed to delete product' },
+      { status: 500 }
+    )
+  }
+}
