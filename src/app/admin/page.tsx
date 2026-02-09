@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { 
   Plus, Pencil, Trash2, Eye, EyeOff, LogIn, LogOut, 
-  Package, Save, X, ExternalLink, Search, Filter
+  Package, Save, X, ExternalLink, Search, Filter, Link2, Loader2
 } from 'lucide-react'
 import type { Product, ProductCategory, ProductPlacement } from '@/types/product'
 import { PRODUCT_CATEGORIES, PRODUCT_PLACEMENTS } from '@/types/product'
@@ -19,6 +19,8 @@ export default function AdminPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [filterCategory, setFilterCategory] = useState<string>('')
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
+  const [fetchUrl, setFetchUrl] = useState('')
+  const [isFetching, setIsFetching] = useState(false)
 
   const adminSecret = typeof window !== 'undefined' ? sessionStorage.getItem('adminSecret') : null
 
@@ -130,9 +132,10 @@ export default function AdminPage() {
     const secret = sessionStorage.getItem('adminSecret') || ''
 
     try {
+      let res: Response
       if (editingProduct) {
         // Update
-        const res = await fetch(`/api/products/${editingProduct.id}`, {
+        res = await fetch(`/api/products/${editingProduct.id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -140,11 +143,9 @@ export default function AdminPage() {
           },
           body: JSON.stringify(form),
         })
-        if (!res.ok) throw new Error('Update failed')
-        showNotification('success', 'Product updated successfully!')
       } else {
         // Create
-        const res = await fetch('/api/products', {
+        res = await fetch('/api/products', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -152,14 +153,18 @@ export default function AdminPage() {
           },
           body: JSON.stringify(form),
         })
-        if (!res.ok) throw new Error('Create failed')
-        showNotification('success', 'Product created successfully!')
       }
 
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        throw new Error(errData.error || `Server error ${res.status}`)
+      }
+
+      showNotification('success', editingProduct ? 'Product updated!' : 'Product created!')
       resetForm()
       fetchProducts()
-    } catch {
-      showNotification('error', 'Failed to save product. Please try again.')
+    } catch (err: any) {
+      showNotification('error', err?.message || 'Failed to save product. Please try again.')
     }
   }
 
@@ -183,7 +188,7 @@ export default function AdminPage() {
   const handleToggleActive = async (product: Product) => {
     const secret = sessionStorage.getItem('adminSecret') || ''
     try {
-      await fetch(`/api/products/${product.id}`, {
+      const res = await fetch(`/api/products/${product.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -191,10 +196,14 @@ export default function AdminPage() {
         },
         body: JSON.stringify({ isActive: !product.isActive }),
       })
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        throw new Error(errData.error || `Server error ${res.status}`)
+      }
       fetchProducts()
       showNotification('success', `Product ${product.isActive ? 'hidden' : 'activated'}!`)
-    } catch {
-      showNotification('error', 'Failed to update product status.')
+    } catch (err: any) {
+      showNotification('error', err?.message || 'Failed to update product status.')
     }
   }
 
@@ -205,6 +214,51 @@ export default function AdminPage() {
         ? prev.placement.filter(p => p !== placement)
         : [...prev.placement, placement],
     }))
+  }
+
+  const handleFetchFromUrl = async () => {
+    if (!fetchUrl.trim()) {
+      showNotification('error', 'Please paste an Amazon URL first.')
+      return
+    }
+
+    setIsFetching(true)
+    const secret = sessionStorage.getItem('adminSecret') || ''
+
+    try {
+      const res = await fetch('/api/products/fetch', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${secret}`,
+        },
+        body: JSON.stringify({ url: fetchUrl.trim() }),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        showNotification('error', data.error || 'Failed to fetch product details.')
+        return
+      }
+
+      // Auto-fill the form with fetched data
+      setForm(prev => ({
+        ...prev,
+        title: data.title || prev.title,
+        description: data.description || prev.description,
+        imageUrl: data.imageUrl || prev.imageUrl,
+        amazonUrl: data.amazonUrl || prev.amazonUrl,
+        price: data.price || prev.price,
+        rating: data.rating || prev.rating,
+      }))
+
+      showNotification('success', 'Product details fetched! Review and save.')
+    } catch {
+      showNotification('error', 'Failed to fetch. Check the URL and try again.')
+    } finally {
+      setIsFetching(false)
+    }
   }
 
   const filteredProducts = products
@@ -330,6 +384,44 @@ export default function AdminPage() {
               </div>
 
               <form onSubmit={handleSubmit} className="p-6 space-y-5">
+                {/* Auto-fetch from Amazon URL */}
+                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                  <label className="block text-sm font-semibold text-blue-800 mb-2">
+                    <Link2 className="w-4 h-4 inline mr-1" />
+                    Quick Add — Paste Amazon URL
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="url"
+                      value={fetchUrl}
+                      onChange={e => setFetchUrl(e.target.value)}
+                      className="input flex-1 text-sm"
+                      placeholder="https://www.amazon.co.uk/dp/..."
+                    />
+                    <button
+                      type="button"
+                      onClick={handleFetchFromUrl}
+                      disabled={isFetching}
+                      className="btn-primary text-sm whitespace-nowrap"
+                    >
+                      {isFetching ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          Fetching...
+                        </>
+                      ) : (
+                        <>
+                          <Link2 className="w-4 h-4" />
+                          Fetch Details
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <p className="text-xs text-blue-600 mt-2">
+                    Paste any Amazon product URL and we&apos;ll auto-fill title, image, price, and description. You can then edit before saving.
+                  </p>
+                </div>
+
                 {/* Title */}
                 <div>
                   <label className="label">Product Title *</label>

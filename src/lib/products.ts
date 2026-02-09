@@ -1,13 +1,9 @@
-import { promises as fs } from 'fs'
-import path from 'path'
+import { readProducts as readAllProducts } from '@/lib/storage'
 import type { Product, ProductPlacement } from '@/types/product'
-
-const DATA_FILE = path.join(process.cwd(), 'src/data/products.json')
 
 export async function getProducts(placement?: ProductPlacement): Promise<Product[]> {
   try {
-    const data = await fs.readFile(DATA_FILE, 'utf-8')
-    let products: Product[] = JSON.parse(data).products
+    let products = await readAllProducts()
 
     // Only active products
     products = products.filter(p => p.isActive)
@@ -27,10 +23,8 @@ export async function getProducts(placement?: ProductPlacement): Promise<Product
 
 export async function getProductsByCategory(category: string): Promise<Product[]> {
   try {
-    const data = await fs.readFile(DATA_FILE, 'utf-8')
-    let products: Product[] = JSON.parse(data).products
-    products = products.filter(p => p.isActive && p.category === category)
-    return products
+    const products = await readAllProducts()
+    return products.filter(p => p.isActive && p.category === category)
   } catch {
     return []
   }

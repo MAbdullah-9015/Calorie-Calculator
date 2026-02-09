@@ -1,22 +1,5 @@
 import { NextResponse } from 'next/server'
-import { promises as fs } from 'fs'
-import path from 'path'
-import type { Product } from '@/types/product'
-
-const DATA_FILE = path.join(process.cwd(), 'src/data/products.json')
-
-async function readProducts(): Promise<Product[]> {
-  try {
-    const data = await fs.readFile(DATA_FILE, 'utf-8')
-    return JSON.parse(data).products
-  } catch {
-    return []
-  }
-}
-
-async function writeProducts(products: Product[]): Promise<void> {
-  await fs.writeFile(DATA_FILE, JSON.stringify({ products }, null, 2), 'utf-8')
-}
+import { readProducts, writeProducts, isAuthorized } from '@/lib/storage'
 
 // PUT /api/products/[id] - Update a product
 export async function PUT(
@@ -24,8 +7,7 @@ export async function PUT(
   { params }: { params: { id: string } }
 ) {
   try {
-    const authHeader = request.headers.get('authorization')
-    if (authHeader !== `Bearer ${process.env.ADMIN_SECRET || 'calorie-admin-2026'}`) {
+    if (!isAuthorized(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -48,7 +30,11 @@ export async function PUT(
 
     return NextResponse.json({ product: products[index] })
   } catch (error) {
-    return NextResponse.json({ error: 'Failed to update product' }, { status: 500 })
+    console.error('PUT /api/products error:', error)
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Failed to update product' },
+      { status: 500 }
+    )
   }
 }
 
@@ -58,8 +44,7 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    const authHeader = request.headers.get('authorization')
-    if (authHeader !== `Bearer ${process.env.ADMIN_SECRET || 'calorie-admin-2026'}`) {
+    if (!isAuthorized(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
@@ -74,6 +59,10 @@ export async function DELETE(
 
     return NextResponse.json({ message: 'Product deleted' })
   } catch (error) {
-    return NextResponse.json({ error: 'Failed to delete product' }, { status: 500 })
+    console.error('DELETE /api/products error:', error)
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Failed to delete product' },
+      { status: 500 }
+    )
   }
 }
