@@ -1,0 +1,79 @@
+{
+  "products": [
+    {
+      "id": "prod_001",
+      "title": "Salter Digital Kitchen Scale",
+      "description": "Precision food scale perfect for calorie counting. Measures in grams and ounces with easy-to-read LCD display. Essential for accurate portion control.",
+      "imageUrl": "https://m.media-amazon.com/images/I/71example-scale.jpg",
+      "amazonUrl": "https://www.amazon.co.uk/dp/EXAMPLE1?tag=YOUR-AFFILIATE-TAG",
+      "price": "£12.99",
+      "category": "kitchen-scales",
+      "badge": "Best Seller",
+      "rating": 4.5,
+      "placement": ["after-calculator", "blog-sidebar"],
+      "isActive": true,
+      "createdAt": "2026-02-09T00:00:00.000Z",
+      "updatedAt": "2026-02-09T00:00:00.000Z"
+    },
+    {
+      "id": "prod_002",
+      "title": "Prep Naturals Meal Prep Containers (15 Pack)",
+      "description": "BPA-free meal prep containers with 3 compartments. Microwave & dishwasher safe. Perfect for weekly meal planning and portion control.",
+      "imageUrl": "https://m.media-amazon.com/images/I/71example-containers.jpg",
+      "amazonUrl": "https://www.amazon.co.uk/dp/EXAMPLE2?tag=YOUR-AFFILIATE-TAG",
+      "price": "£15.99",
+      "category": "meal-prep",
+      "badge": "Our Pick",
+      "rating": 4.3,
+      "placement": ["after-calculator", "homepage-banner"],
+      "isActive": true,
+      "createdAt": "2026-02-09T00:00:00.000Z",
+      "updatedAt": "2026-02-09T00:00:00.000Z"
+    },
+    {
+      "id": "prod_003",
+      "title": "Optimum Nutrition Gold Standard Whey Protein",
+      "description": "UK's top-selling whey protein powder. 24g protein per serving, low fat and sugar. Available in multiple delicious flavours.",
+      "imageUrl": "https://m.media-amazon.com/images/I/71example-protein.jpg",
+      "amazonUrl": "https://www.amazon.co.uk/dp/EXAMPLE3?tag=YOUR-AFFILIATE-TAG",
+      "price": "£29.99",
+      "category": "protein-supplements",
+      "badge": "Top Rated",
+      "rating": 4.6,
+      "placement": ["blog-sidebar", "blog-bottom"],
+      "isActive": true,
+      "createdAt": "2026-02-09T00:00:00.000Z",
+      "updatedAt": "2026-02-09T00:00:00.000Z"
+    },
+    {
+      "id": "prod_004",
+      "title": "Fitbit Inspire 3 Fitness Tracker",
+      "description": "Track daily calories burned, steps, heart rate, and sleep. Syncs with your phone for detailed health insights. Water resistant.",
+      "imageUrl": "https://m.media-amazon.com/images/I/71example-fitbit.jpg",
+      "amazonUrl": "https://www.amazon.co.uk/dp/EXAMPLE4?tag=YOUR-AFFILIATE-TAG",
+      "price": "£69.99",
+      "category": "fitness-trackers",
+      "badge": "Popular",
+      "rating": 4.4,
+      "placement": ["homepage-banner", "blog-listing"],
+      "isActive": true,
+      "createdAt": "2026-02-09T00:00:00.000Z",
+      "updatedAt": "2026-02-09T00:00:00.000Z"
+    },
+    {
+      "id": "prod_005",
+      "title": "The Hairy Dieters: Fast Food - Healthy Low-Calorie Recipes",
+      "description": "Bestselling UK cookbook with low-calorie versions of favourite meals. Over 80 recipes, all calorie counted. Perfect companion for weight loss.",
+      "imageUrl": "https://m.media-amazon.com/images/I/71example-cookbook.jpg",
+      "amazonUrl": "https://www.amazon.co.uk/dp/EXAMPLE5?tag=YOUR-AFFILIATE-TAG",
+      "price": "£9.99",
+      "category": "cookbooks",
+      "badge": "Great Value",
+      "rating": 4.7,
+      "placement": ["blog-sidebar", "blog-bottom", "blog-listing"],
+      "isActive": true,
+      "createdAt": "2026-02-09T00:00:00.000Z",
+      "updatedAt": "2026-02-09T00:00:00.000Z"
+    }
+  ]
+}

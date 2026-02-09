@@ -10,6 +10,7 @@ import { FormulasSection } from '@/components/home/FormulasSection'
 import { NHSTipsSection } from '@/components/home/NHSTipsSection'
 import { CTASection } from '@/components/home/CTASection'
 import { StructuredData } from '@/components/seo/StructuredData'
+import { ProductBannerServer } from '@/components/products/ProductBannerServer'
 
 export const metadata: Metadata = {
   title: 'Calorie Calculator UK — Free NHS Aligned BMR & TDEE Tool 2026',
@@ -36,6 +37,10 @@ export default function HomePage() {
       <FeaturesSection />
       <HowItWorksSection />
       <FoodCaloriesSection />
+      
+      {/* Amazon Affiliate Products — Strategic Placement */}
+      <ProductBannerServer placement="homepage-banner" />
+      
       <ExerciseCaloriesSection />
       <FAQSection />
       <FormulasSection />

@@ -4,6 +4,7 @@ import { ChevronRight, ChevronLeft, RotateCcw, User, Ruler, Activity, Zap, Trend
 import { useCalculator, UnitSystem } from '@/hooks/useCalculator'
 import { cn, ACTIVITY_LEVELS, formatNumber, kcalToKj, buildZigzag, DAYS } from '@/lib/utils'
 import { useState } from 'react'
+import { AfterCalculatorProducts } from '@/components/products/AfterCalculatorProducts'
 
 function UnitTabs({ value, onChange }: { value: UnitSystem; onChange: (v: UnitSystem) => void }) {
   const tabs: { value: UnitSystem; label: string }[] = [
@@ -517,6 +518,9 @@ export function Calculator() {
                   <RotateCcw className="w-5 h-5" />
                   Calculate Again
                 </button>
+
+                {/* Affiliate Products — shown after results */}
+                <AfterCalculatorProducts />
               </>
             )}
           </div>

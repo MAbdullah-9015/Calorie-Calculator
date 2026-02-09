@@ -82,6 +82,7 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <p>© {currentYear} CalorieCalculator.uk</p>
             <p className="text-xs text-center md:text-right max-w-xl">
+              As an Amazon Associate, we earn from qualifying purchases. 
               This calculator is for educational purposes only. Consult a healthcare professional before making dietary changes.
             </p>
           </div>

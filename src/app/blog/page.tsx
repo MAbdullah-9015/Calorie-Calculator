@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Calendar, Clock, ArrowRight, BookOpen, Newspaper } from 'lucide-react'
+import { BlogListingProducts } from '@/components/products/BlogListingProducts'
 
 export const metadata: Metadata = {
   title: 'Nutrition & Weight Loss Blog',
@@ -312,11 +313,11 @@ export default function BlogPage() {
           <div className="max-w-4xl mx-auto">
             <div className="grid gap-6">
               {blogPosts.map((post, index) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group card p-6 md:p-8 card-hover flex flex-col md:flex-row gap-6"
-                >
+                <div key={post.slug}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group card p-6 md:p-8 card-hover flex flex-col md:flex-row gap-6"
+                  >
                   {/* Emoji/Image */}
                   <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl gradient-primary flex items-center justify-center text-3xl md:text-4xl flex-shrink-0">
                     {post.emoji}
@@ -353,6 +354,13 @@ export default function BlogPage() {
                     </span>
                   </div>
                 </Link>
+                {/* Show product recommendations after the 4th blog post */}
+                {index === 3 && (
+                  <div className="mt-6">
+                    <BlogListingProducts />
+                  </div>
+                )}
+                </div>
               ))}
             </div>
           </div>
