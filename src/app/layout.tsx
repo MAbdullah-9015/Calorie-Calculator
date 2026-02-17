@@ -101,6 +101,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={inter.variable}>
       <head>
+        <meta name="google-adsense-account" content="ca-pub-5200419136298358" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5200419136298358"
