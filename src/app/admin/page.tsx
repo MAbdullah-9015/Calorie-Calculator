@@ -3,28 +3,44 @@
 import { useState, useEffect, useCallback } from 'react'
 import { 
   Plus, Pencil, Trash2, Eye, EyeOff, LogIn, LogOut, 
-  Package, Save, X, ExternalLink, Search, Filter, Link2, Loader2
+  Package, Save, X, ExternalLink, Search, Filter, Link2, Loader2,
+  FileText, Calendar, Clock, Tag
 } from 'lucide-react'
 import type { Product, ProductCategory, ProductPlacement } from '@/types/product'
+import type { BlogPost, BlogCategory } from '@/types/blog'
 import { PRODUCT_CATEGORIES, PRODUCT_PLACEMENTS } from '@/types/product'
+import { BLOG_CATEGORIES } from '@/types/blog'
+
+type AdminTab = 'products' | 'blogs'
 
 export default function AdminPage() {
+  const [activeTab, setActiveTab] = useState<AdminTab>('products')
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState('')
   const [authError, setAuthError] = useState('')
-  const [products, setProducts] = useState<Product[]>([])
-  const [loading, setLoading] = useState(false)
-  const [showForm, setShowForm] = useState(false)
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null)
-  const [searchTerm, setSearchTerm] = useState('')
-  const [filterCategory, setFilterCategory] = useState<string>('')
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
-  const [fetchUrl, setFetchUrl] = useState('')
-  const [isFetching, setIsFetching] = useState(false)
   const [storageStatus, setStorageStatus] = useState<{ mode: string; message: string } | null>(null)
 
-  // Form state
-  const [form, setForm] = useState({
+  // Products state
+  const [products, setProducts] = useState<Product[]>([])
+  const [productsLoading, setProductsLoading] = useState(false)
+  const [showProductForm, setShowProductForm] = useState(false)
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null)
+  const [productSearchTerm, setProductSearchTerm] = useState('')
+  const [filterCategory, setFilterCategory] = useState<string>('')
+  const [fetchUrl, setFetchUrl] = useState('')
+  const [isFetching, setIsFetching] = useState(false)
+
+  // Blogs state
+  const [blogs, setBlogs] = useState<BlogPost[]>([])
+  const [blogsLoading, setBlogsLoading] = useState(false)
+  const [showBlogForm, setShowBlogForm] = useState(false)
+  const [editingBlog, setEditingBlog] = useState<BlogPost | null>(null)
+  const [blogSearchTerm, setBlogSearchTerm] = useState('')
+  const [filterBlogCategory, setFilterBlogCategory] = useState<string>('')
+
+  // Product form state
+  const [productForm, setProductForm] = useState({
     title: '',
     description: '',
     imageUrl: '',
@@ -37,13 +53,32 @@ export default function AdminPage() {
     isActive: true,
   })
 
+  // Blog form state
+  const [blogForm, setBlogForm] = useState({
+    title: '',
+    slug: '',
+    excerpt: '',
+    content: '',
+    category: 'Education' as BlogCategory,
+    readTime: '5 min read',
+    date: new Date().toISOString().split('T')[0],
+    featuredImage: '',
+    author: 'CalorieCalculator.uk',
+    tags: [] as string[],
+    isPublished: false,
+    isFeatured: false,
+    metaTitle: '',
+    metaDescription: '',
+  })
+  const [tagInput, setTagInput] = useState('')
+
   const showNotification = (type: 'success' | 'error', message: string) => {
     setNotification({ type, message })
     setTimeout(() => setNotification(null), 3000)
   }
 
   const fetchProducts = useCallback(async () => {
-    setLoading(true)
+    setProductsLoading(true)
     try {
       const secret = sessionStorage.getItem('adminSecret') || ''
       const [productsRes, statusRes] = await Promise.all([
@@ -63,17 +98,33 @@ export default function AdminPage() {
     } catch {
       showNotification('error', 'Failed to fetch products')
     } finally {
-      setLoading(false)
+      setProductsLoading(false)
+    }
+  }, [])
+
+  const fetchBlogs = useCallback(async () => {
+    setBlogsLoading(true)
+    try {
+      const secret = sessionStorage.getItem('adminSecret') || ''
+      const res = await fetch('/api/blogs?published=false', {
+        headers: { Authorization: `Bearer ${secret}` },
+      })
+      const data = await res.json()
+      setBlogs(data.posts || [])
+    } catch {
+      showNotification('error', 'Failed to fetch blogs')
+    } finally {
+      setBlogsLoading(false)
     }
   }, [])
 
   useEffect(() => {
     if (isAuthenticated) {
       fetchProducts()
+      fetchBlogs()
     }
-  }, [isAuthenticated, fetchProducts])
+  }, [isAuthenticated, fetchProducts, fetchBlogs])
 
-  // Check for existing session
   useEffect(() => {
     const saved = sessionStorage.getItem('adminSecret')
     if (saved) {
@@ -83,7 +134,6 @@ export default function AdminPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
-    // Simple password check - change this password!
     const validPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'calorie-admin-2026'
     if (password === validPassword) {
       sessionStorage.setItem('adminSecret', password)
@@ -99,10 +149,12 @@ export default function AdminPage() {
     setIsAuthenticated(false)
     setPassword('')
     setProducts([])
+    setBlogs([])
   }
 
-  const resetForm = () => {
-    setForm({
+  // Product handlers
+  const resetProductForm = () => {
+    setProductForm({
       title: '',
       description: '',
       imageUrl: '',
@@ -115,11 +167,12 @@ export default function AdminPage() {
       isActive: true,
     })
     setEditingProduct(null)
-    setShowForm(false)
+    setShowProductForm(false)
+    setFetchUrl('')
   }
 
-  const handleEdit = (product: Product) => {
-    setForm({
+  const handleEditProduct = (product: Product) => {
+    setProductForm({
       title: product.title,
       description: product.description,
       imageUrl: product.imageUrl,
@@ -132,34 +185,32 @@ export default function AdminPage() {
       isActive: product.isActive,
     })
     setEditingProduct(product)
-    setShowForm(true)
+    setShowProductForm(true)
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmitProduct = async (e: React.FormEvent) => {
     e.preventDefault()
     const secret = sessionStorage.getItem('adminSecret') || ''
 
     try {
       let res: Response
       if (editingProduct) {
-        // Update
         res = await fetch(`/api/products?id=${editingProduct.id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${secret}`,
           },
-          body: JSON.stringify(form),
+          body: JSON.stringify(productForm),
         })
       } else {
-        // Create
         res = await fetch('/api/products', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${secret}`,
           },
-          body: JSON.stringify(form),
+          body: JSON.stringify(productForm),
         })
       }
 
@@ -169,16 +220,15 @@ export default function AdminPage() {
       }
 
       showNotification('success', editingProduct ? 'Product updated!' : 'Product created!')
-      resetForm()
+      resetProductForm()
       fetchProducts()
     } catch (err: any) {
-      showNotification('error', err?.message || 'Failed to save product. Please try again.')
+      showNotification('error', err?.message || 'Failed to save product.')
     }
   }
 
-  const handleDelete = async (id: string) => {
+  const handleDeleteProduct = async (id: string) => {
     if (!confirm('Are you sure you want to delete this product?')) return
-
     const secret = sessionStorage.getItem('adminSecret') || ''
     try {
       const res = await fetch(`/api/products?id=${id}`, {
@@ -186,14 +236,14 @@ export default function AdminPage() {
         headers: { Authorization: `Bearer ${secret}` },
       })
       if (!res.ok) throw new Error('Delete failed')
-      showNotification('success', 'Product deleted successfully!')
+      showNotification('success', 'Product deleted!')
       fetchProducts()
     } catch {
       showNotification('error', 'Failed to delete product.')
     }
   }
 
-  const handleToggleActive = async (product: Product) => {
+  const handleToggleProductActive = async (product: Product) => {
     const secret = sessionStorage.getItem('adminSecret') || ''
     try {
       const res = await fetch(`/api/products?id=${product.id}`, {
@@ -204,19 +254,16 @@ export default function AdminPage() {
         },
         body: JSON.stringify({ isActive: !product.isActive }),
       })
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}))
-        throw new Error(errData.error || `Server error ${res.status}`)
-      }
+      if (!res.ok) throw new Error('Update failed')
       fetchProducts()
       showNotification('success', `Product ${product.isActive ? 'hidden' : 'activated'}!`)
-    } catch (err: any) {
-      showNotification('error', err?.message || 'Failed to update product status.')
+    } catch {
+      showNotification('error', 'Failed to update product status.')
     }
   }
 
   const togglePlacement = (placement: ProductPlacement) => {
-    setForm(prev => ({
+    setProductForm(prev => ({
       ...prev,
       placement: prev.placement.includes(placement)
         ? prev.placement.filter(p => p !== placement)
@@ -229,10 +276,8 @@ export default function AdminPage() {
       showNotification('error', 'Please paste an Amazon URL first.')
       return
     }
-
     setIsFetching(true)
     const secret = sessionStorage.getItem('adminSecret') || ''
-
     try {
       const res = await fetch('/api/products/fetch', {
         method: 'POST',
@@ -242,16 +287,12 @@ export default function AdminPage() {
         },
         body: JSON.stringify({ url: fetchUrl.trim() }),
       })
-
       const data = await res.json()
-
       if (!res.ok) {
         showNotification('error', data.error || 'Failed to fetch product details.')
         return
       }
-
-      // Auto-fill the form with fetched data
-      setForm(prev => ({
+      setProductForm(prev => ({
         ...prev,
         title: data.title || prev.title,
         description: data.description || prev.description,
@@ -260,18 +301,157 @@ export default function AdminPage() {
         price: data.price || prev.price,
         rating: data.rating || prev.rating,
       }))
-
-      showNotification('success', 'Product details fetched! Review and save.')
+      showNotification('success', 'Product details fetched!')
     } catch {
-      showNotification('error', 'Failed to fetch. Check the URL and try again.')
+      showNotification('error', 'Failed to fetch. Check the URL.')
     } finally {
       setIsFetching(false)
     }
   }
 
+  // Blog handlers
+  const resetBlogForm = () => {
+    setBlogForm({
+      title: '',
+      slug: '',
+      excerpt: '',
+      content: '',
+      category: 'Education',
+      readTime: '5 min read',
+      date: new Date().toISOString().split('T')[0],
+      featuredImage: '',
+      author: 'CalorieCalculator.uk',
+      tags: [],
+      isPublished: false,
+      isFeatured: false,
+      metaTitle: '',
+      metaDescription: '',
+    })
+    setTagInput('')
+    setEditingBlog(null)
+    setShowBlogForm(false)
+  }
+
+  const handleEditBlog = (blog: BlogPost) => {
+    setBlogForm({
+      title: blog.title,
+      slug: blog.slug,
+      excerpt: blog.excerpt,
+      content: blog.content || '',
+      category: blog.category,
+      readTime: blog.readTime,
+      date: blog.date,
+      featuredImage: blog.featuredImage,
+      author: blog.author,
+      tags: blog.tags,
+      isPublished: blog.isPublished,
+      isFeatured: blog.isFeatured,
+      metaTitle: blog.metaTitle || '',
+      metaDescription: blog.metaDescription || '',
+    })
+    setEditingBlog(blog)
+    setShowBlogForm(true)
+  }
+
+  const handleSubmitBlog = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const secret = sessionStorage.getItem('adminSecret') || ''
+
+    try {
+      let res: Response
+      if (editingBlog) {
+        res = await fetch(`/api/blogs?id=${editingBlog.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${secret}`,
+          },
+          body: JSON.stringify(blogForm),
+        })
+      } else {
+        res = await fetch('/api/blogs', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${secret}`,
+          },
+          body: JSON.stringify(blogForm),
+        })
+      }
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        throw new Error(errData.error || `Server error ${res.status}`)
+      }
+
+      showNotification('success', editingBlog ? 'Blog updated!' : 'Blog created!')
+      resetBlogForm()
+      fetchBlogs()
+    } catch (err: any) {
+      showNotification('error', err?.message || 'Failed to save blog.')
+    }
+  }
+
+  const handleDeleteBlog = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this blog post?')) return
+    const secret = sessionStorage.getItem('adminSecret') || ''
+    try {
+      const res = await fetch(`/api/blogs?id=${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${secret}` },
+      })
+      if (!res.ok) throw new Error('Delete failed')
+      showNotification('success', 'Blog deleted!')
+      fetchBlogs()
+    } catch {
+      showNotification('error', 'Failed to delete blog.')
+    }
+  }
+
+  const handleToggleBlogPublished = async (blog: BlogPost) => {
+    const secret = sessionStorage.getItem('adminSecret') || ''
+    try {
+      const res = await fetch(`/api/blogs?id=${blog.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${secret}`,
+        },
+        body: JSON.stringify({ isPublished: !blog.isPublished }),
+      })
+      if (!res.ok) throw new Error('Update failed')
+      fetchBlogs()
+      showNotification('success', `Blog ${blog.isPublished ? 'unpublished' : 'published'}!`)
+    } catch {
+      showNotification('error', 'Failed to update blog status.')
+    }
+  }
+
+  const addTag = () => {
+    if (tagInput.trim() && !blogForm.tags.includes(tagInput.trim())) {
+      setBlogForm(prev => ({ ...prev, tags: [...prev.tags, tagInput.trim()] }))
+      setTagInput('')
+    }
+  }
+
+  const removeTag = (tag: string) => {
+    setBlogForm(prev => ({ ...prev, tags: prev.tags.filter(t => t !== tag) }))
+  }
+
+  const generateSlug = (title: string) => {
+    return title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+  }
+
   const filteredProducts = products
-    .filter(p => !searchTerm || p.title.toLowerCase().includes(searchTerm.toLowerCase()))
+    .filter(p => !productSearchTerm || p.title.toLowerCase().includes(productSearchTerm.toLowerCase()))
     .filter(p => !filterCategory || p.category === filterCategory)
+
+  const filteredBlogs = blogs
+    .filter(b => !blogSearchTerm || b.title.toLowerCase().includes(blogSearchTerm.toLowerCase()))
+    .filter(b => !filterBlogCategory || b.category === filterBlogCategory)
 
   // Login screen
   if (!isAuthenticated) {
@@ -283,8 +463,8 @@ export default function AdminPage() {
               <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <Package className="w-8 h-8 text-emerald-600" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900">Product Admin</h1>
-              <p className="text-gray-500 mt-2">Manage your Amazon affiliate products</p>
+              <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
+              <p className="text-gray-500 mt-2">Manage products and blog posts</p>
             </div>
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
@@ -298,9 +478,7 @@ export default function AdminPage() {
                   autoFocus
                 />
               </div>
-              {authError && (
-                <p className="text-red-500 text-sm">{authError}</p>
-              )}
+              {authError && <p className="text-red-500 text-sm">{authError}</p>}
               <button type="submit" className="btn-primary w-full">
                 <LogIn className="w-4 h-4" />
                 Sign In
@@ -328,57 +506,87 @@ export default function AdminPage() {
 
       {/* Header */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center">
-              <Package className="w-5 h-5 text-emerald-600" />
-            </div>
-            <div>
-              <h1 className="font-bold text-gray-900">Product Manager</h1>
-              <p className="text-xs text-gray-500">{products.length} products</p>
-            </div>
-            {storageStatus && (
-              <div className={`hidden md:flex items-center gap-1.5 text-xs px-3 py-1 rounded-full ${
-                storageStatus.mode === 'blob'
-                  ? 'bg-emerald-100 text-emerald-700'
-                  : storageStatus.mode === 'tmp'
-                  ? 'bg-amber-100 text-amber-700'
-                  : 'bg-blue-100 text-blue-700'
-              }`}>
-                <span className={`w-2 h-2 rounded-full ${
-                  storageStatus.mode === 'blob' ? 'bg-emerald-500' : storageStatus.mode === 'tmp' ? 'bg-amber-500' : 'bg-blue-500'
-                }`} />
-                {storageStatus.message}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center">
+                <Package className="w-5 h-5 text-emerald-600" />
               </div>
-            )}
+              <div>
+                <h1 className="font-bold text-gray-900">Admin Dashboard</h1>
+                <p className="text-xs text-gray-500">Manage products & blogs</p>
+              </div>
+              {storageStatus && (
+                <div className={`hidden md:flex items-center gap-1.5 text-xs px-3 py-1 rounded-full ${
+                  storageStatus.mode === 'blob'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : storageStatus.mode === 'tmp'
+                    ? 'bg-amber-100 text-amber-700'
+                    : 'bg-blue-100 text-blue-700'
+                }`}>
+                  <span className={`w-2 h-2 rounded-full ${
+                    storageStatus.mode === 'blob' ? 'bg-emerald-500' : storageStatus.mode === 'tmp' ? 'bg-amber-500' : 'bg-blue-500'
+                  }`} />
+                  {storageStatus.message}
+                </div>
+              )}
+            </div>
+            <div className="flex items-center gap-3">
+              {activeTab === 'products' && (
+                <button onClick={() => { resetProductForm(); setShowProductForm(true) }} className="btn-primary text-sm">
+                  <Plus className="w-4 h-4" />
+                  Add Product
+                </button>
+              )}
+              {activeTab === 'blogs' && (
+                <button onClick={() => { resetBlogForm(); setShowBlogForm(true) }} className="btn-primary text-sm">
+                  <Plus className="w-4 h-4" />
+                  Add Blog
+                </button>
+              )}
+              <button onClick={handleLogout} className="btn-secondary text-sm">
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <button onClick={() => { resetForm(); setShowForm(true) }} className="btn-primary text-sm">
-              <Plus className="w-4 h-4" />
-              Add Product
+
+          {/* Tabs */}
+          <div className="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit">
+            <button
+              onClick={() => setActiveTab('products')}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeTab === 'products'
+                  ? 'bg-white text-emerald-700 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <Package className="w-4 h-4" />
+              Products ({products.length})
             </button>
-            <button onClick={handleLogout} className="btn-secondary text-sm">
-              <LogOut className="w-4 h-4" />
+            <button
+              onClick={() => setActiveTab('blogs')}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeTab === 'blogs'
+                  ? 'bg-white text-emerald-700 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <FileText className="w-4 h-4" />
+              Blogs ({blogs.length})
             </button>
           </div>
         </div>
       </div>
 
-      {/* Storage warning banner */}
+      {/* Storage warning */}
       {storageStatus?.mode === 'tmp' && (
         <div className="bg-amber-50 border-b border-amber-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
             <div className="flex items-start gap-3">
-              <span className="text-amber-500 text-lg mt-0.5">⚠️</span>
+              <span className="text-amber-500 text-lg">⚠️</span>
               <div className="text-sm">
-                <p className="font-medium text-amber-800">Temporary storage — products may reset after redeployment</p>
-                <p className="text-amber-700 mt-1">
-                  For permanent storage: Go to{' '}
-                  <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="underline font-medium">
-                    vercel.com
-                  </a>{' '}
-                  → Your project → Storage tab → Create Blob Store → Connect to project.
-                </p>
+                <p className="font-medium text-amber-800">Temporary storage — data may reset after redeployment</p>
+                <p className="text-amber-700 mt-1">Set up Vercel Blob for permanent storage.</p>
               </div>
             </div>
           </div>
@@ -386,369 +594,598 @@ export default function AdminPage() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search products..."
-              value={searchTerm}
-              onChange={e => setSearchTerm(e.target.value)}
-              className="input pl-10"
-            />
-          </div>
-          <div className="relative">
-            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <select
-              value={filterCategory}
-              onChange={e => setFilterCategory(e.target.value)}
-              className="select pl-10 min-w-[200px]"
-            >
-              <option value="">All Categories</option>
-              {PRODUCT_CATEGORIES.map(cat => (
-                <option key={cat.value} value={cat.value}>{cat.label}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Product Form Modal */}
-        {showForm && (
-          <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-y-auto py-8 px-4">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl">
-              <div className="flex items-center justify-between p-6 border-b border-gray-200">
-                <h2 className="text-xl font-bold text-gray-900">
-                  {editingProduct ? 'Edit Product' : 'Add New Product'}
-                </h2>
-                <button onClick={resetForm} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                  <X className="w-5 h-5" />
-                </button>
+        {/* PRODUCTS TAB */}
+        {activeTab === 'products' && (
+          <>
+            {/* Product Filters */}
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={productSearchTerm}
+                  onChange={e => setProductSearchTerm(e.target.value)}
+                  className="input pl-10"
+                />
               </div>
+              <div className="relative">
+                <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <select
+                  value={filterCategory}
+                  onChange={e => setFilterCategory(e.target.value)}
+                  className="select pl-10 min-w-[200px]"
+                >
+                  <option value="">All Categories</option>
+                  {PRODUCT_CATEGORIES.map(cat => (
+                    <option key={cat.value} value={cat.value}>{cat.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
-              <form onSubmit={handleSubmit} className="p-6 space-y-5">
-                {/* Auto-fetch from Amazon URL */}
-                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                  <label className="block text-sm font-semibold text-blue-800 mb-2">
-                    <Link2 className="w-4 h-4 inline mr-1" />
-                    Quick Add — Paste Amazon URL
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="url"
-                      value={fetchUrl}
-                      onChange={e => setFetchUrl(e.target.value)}
-                      className="input flex-1 text-sm"
-                      placeholder="https://www.amazon.co.uk/dp/..."
-                    />
-                    <button
-                      type="button"
-                      onClick={handleFetchFromUrl}
-                      disabled={isFetching}
-                      className="btn-primary text-sm whitespace-nowrap"
-                    >
-                      {isFetching ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          Fetching...
-                        </>
-                      ) : (
-                        <>
-                          <Link2 className="w-4 h-4" />
-                          Fetch Details
-                        </>
-                      )}
+            {/* Product Form Modal */}
+            {showProductForm && (
+              <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-y-auto py-8 px-4">
+                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl">
+                  <div className="flex items-center justify-between p-6 border-b border-gray-200">
+                    <h2 className="text-xl font-bold text-gray-900">
+                      {editingProduct ? 'Edit Product' : 'Add New Product'}
+                    </h2>
+                    <button onClick={resetProductForm} className="p-2 hover:bg-gray-100 rounded-lg">
+                      <X className="w-5 h-5" />
                     </button>
                   </div>
-                  <p className="text-xs text-blue-600 mt-2">
-                    Paste any Amazon product URL and we&apos;ll auto-fill title, image, price, and description. You can then edit before saving.
-                  </p>
-                </div>
 
-                {/* Title */}
-                <div>
-                  <label className="label">Product Title *</label>
-                  <input
-                    type="text"
-                    value={form.title}
-                    onChange={e => setForm(prev => ({ ...prev, title: e.target.value }))}
-                    className="input"
-                    placeholder="e.g. Salter Digital Kitchen Scale"
-                    required
-                  />
-                </div>
+                  <form onSubmit={handleSubmitProduct} className="p-6 space-y-5">
+                    {/* Auto-fetch URL */}
+                    <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                      <label className="block text-sm font-semibold text-blue-800 mb-2">
+                        <Link2 className="w-4 h-4 inline mr-1" />
+                        Quick Add — Paste Amazon URL
+                      </label>
+                      <div className="flex gap-2">
+                        <input
+                          type="url"
+                          value={fetchUrl}
+                          onChange={e => setFetchUrl(e.target.value)}
+                          className="input flex-1 text-sm"
+                          placeholder="https://www.amazon.co.uk/dp/..."
+                        />
+                        <button
+                          type="button"
+                          onClick={handleFetchFromUrl}
+                          disabled={isFetching}
+                          className="btn-primary text-sm whitespace-nowrap"
+                        >
+                          {isFetching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Link2 className="w-4 h-4" />}
+                          {isFetching ? 'Fetching...' : 'Fetch'}
+                        </button>
+                      </div>
+                    </div>
 
-                {/* Description */}
-                <div>
-                  <label className="label">Description *</label>
-                  <textarea
-                    value={form.description}
-                    onChange={e => setForm(prev => ({ ...prev, description: e.target.value }))}
-                    className="input min-h-[100px] resize-y"
-                    placeholder="Short description of why this product is useful for your audience..."
-                    required
-                  />
-                </div>
+                    <div>
+                      <label className="label">Product Title *</label>
+                      <input
+                        type="text"
+                        value={productForm.title}
+                        onChange={e => setProductForm(prev => ({ ...prev, title: e.target.value }))}
+                        className="input"
+                        required
+                      />
+                    </div>
 
-                {/* Image URL & Amazon URL */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="label">Amazon Product Image URL *</label>
-                    <input
-                      type="url"
-                      value={form.imageUrl}
-                      onChange={e => setForm(prev => ({ ...prev, imageUrl: e.target.value }))}
-                      className="input"
-                      placeholder="https://m.media-amazon.com/images/..."
-                      required
-                    />
-                    <p className="text-xs text-gray-400 mt-1">Right-click product image on Amazon → Copy image address</p>
-                  </div>
-                  <div>
-                    <label className="label">Amazon Affiliate Link *</label>
-                    <input
-                      type="url"
-                      value={form.amazonUrl}
-                      onChange={e => setForm(prev => ({ ...prev, amazonUrl: e.target.value }))}
-                      className="input"
-                      placeholder="https://www.amazon.co.uk/dp/...?tag=YOUR-TAG"
-                      required
-                    />
-                    <p className="text-xs text-gray-400 mt-1">Include your affiliate tag in the URL</p>
-                  </div>
-                </div>
+                    <div>
+                      <label className="label">Description *</label>
+                      <textarea
+                        value={productForm.description}
+                        onChange={e => setProductForm(prev => ({ ...prev, description: e.target.value }))}
+                        className="input min-h-[100px]"
+                        required
+                      />
+                    </div>
 
-                {/* Price, Category, Badge, Rating */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div>
-                    <label className="label">Price *</label>
-                    <input
-                      type="text"
-                      value={form.price}
-                      onChange={e => setForm(prev => ({ ...prev, price: e.target.value }))}
-                      className="input"
-                      placeholder="£12.99"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="label">Category *</label>
-                    <select
-                      value={form.category}
-                      onChange={e => setForm(prev => ({ ...prev, category: e.target.value as ProductCategory }))}
-                      className="select"
-                    >
-                      {PRODUCT_CATEGORIES.map(cat => (
-                        <option key={cat.value} value={cat.value}>{cat.label}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="label">Badge</label>
-                    <input
-                      type="text"
-                      value={form.badge}
-                      onChange={e => setForm(prev => ({ ...prev, badge: e.target.value }))}
-                      className="input"
-                      placeholder="Best Seller"
-                    />
-                  </div>
-                  <div>
-                    <label className="label">Rating</label>
-                    <input
-                      type="number"
-                      min="1"
-                      max="5"
-                      step="0.1"
-                      value={form.rating}
-                      onChange={e => setForm(prev => ({ ...prev, rating: parseFloat(e.target.value) }))}
-                      className="input"
-                    />
-                  </div>
-                </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="label">Image URL *</label>
+                        <input
+                          type="url"
+                          value={productForm.imageUrl}
+                          onChange={e => setProductForm(prev => ({ ...prev, imageUrl: e.target.value }))}
+                          className="input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="label">Amazon Link *</label>
+                        <input
+                          type="url"
+                          value={productForm.amazonUrl}
+                          onChange={e => setProductForm(prev => ({ ...prev, amazonUrl: e.target.value }))}
+                          className="input"
+                          required
+                        />
+                      </div>
+                    </div>
 
-                {/* Placement */}
-                <div>
-                  <label className="label">Where to show this product *</label>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                    {PRODUCT_PLACEMENTS.map(p => (
+                    <div className="grid grid-cols-4 gap-4">
+                      <div>
+                        <label className="label">Price *</label>
+                        <input
+                          type="text"
+                          value={productForm.price}
+                          onChange={e => setProductForm(prev => ({ ...prev, price: e.target.value }))}
+                          className="input"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="label">Category</label>
+                        <select
+                          value={productForm.category}
+                          onChange={e => setProductForm(prev => ({ ...prev, category: e.target.value as ProductCategory }))}
+                          className="select"
+                        >
+                          {PRODUCT_CATEGORIES.map(cat => (
+                            <option key={cat.value} value={cat.value}>{cat.label}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="label">Badge</label>
+                        <input
+                          type="text"
+                          value={productForm.badge}
+                          onChange={e => setProductForm(prev => ({ ...prev, badge: e.target.value }))}
+                          className="input"
+                        />
+                      </div>
+                      <div>
+                        <label className="label">Rating</label>
+                        <input
+                          type="number"
+                          min="1"
+                          max="5"
+                          step="0.1"
+                          value={productForm.rating}
+                          onChange={e => setProductForm(prev => ({ ...prev, rating: parseFloat(e.target.value) }))}
+                          className="input"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="label">Placement</label>
+                      <div className="flex flex-wrap gap-2">
+                        {PRODUCT_PLACEMENTS.map(p => (
+                          <button
+                            key={p.value}
+                            type="button"
+                            onClick={() => togglePlacement(p.value)}
+                            className={`px-3 py-1.5 rounded-lg text-sm border-2 ${
+                              productForm.placement.includes(p.value)
+                                ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                                : 'border-gray-200 text-gray-500'
+                            }`}
+                          >
+                            {p.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3">
                       <button
-                        key={p.value}
                         type="button"
-                        onClick={() => togglePlacement(p.value)}
-                        className={`px-3 py-2 rounded-lg text-sm font-medium border-2 transition-all ${
-                          form.placement.includes(p.value)
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                            : 'border-gray-200 bg-white text-gray-500 hover:border-gray-300'
-                        }`}
+                        onClick={() => setProductForm(prev => ({ ...prev, isActive: !prev.isActive }))}
+                        className={`relative w-12 h-7 rounded-full ${productForm.isActive ? 'bg-emerald-500' : 'bg-gray-300'}`}
                       >
-                        {p.label}
+                        <span className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition-transform ${
+                          productForm.isActive ? 'translate-x-5' : 'translate-x-0'
+                        }`} />
                       </button>
-                    ))}
+                      <span className="text-sm">{productForm.isActive ? 'Active' : 'Hidden'}</span>
+                    </div>
+
+                    <div className="flex gap-3 pt-4 border-t">
+                      <button type="submit" className="btn-primary flex-1">
+                        <Save className="w-4 h-4" />
+                        {editingProduct ? 'Update' : 'Save'}
+                      </button>
+                      <button type="button" onClick={resetProductForm} className="btn-secondary">Cancel</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* Products List */}
+            {productsLoading ? (
+              <div className="text-center py-20 text-gray-500">Loading products...</div>
+            ) : filteredProducts.length === 0 ? (
+              <div className="text-center py-20">
+                <Package className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                <p className="text-gray-500">No products found</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {filteredProducts.map(product => (
+                  <div key={product.id} className={`card p-5 flex gap-5 ${!product.isActive ? 'opacity-60' : ''}`}>
+                    <div className="w-20 h-20 bg-gray-100 rounded-xl flex-shrink-0 overflow-hidden flex items-center justify-center">
+                      {product.imageUrl ? (
+                        <img src={product.imageUrl} alt={product.title} className="w-full h-full object-contain p-2" />
+                      ) : (
+                        <Package className="w-8 h-8 text-gray-300" />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-semibold text-gray-900 truncate">{product.title}</h3>
+                      <p className="text-sm text-gray-500 line-clamp-1">{product.description}</p>
+                      <div className="flex items-center gap-2 mt-2">
+                        <span className="text-sm font-bold text-emerald-600">{product.price}</span>
+                        <span className="text-xs px-2 py-0.5 bg-gray-100 rounded-full">{product.category}</span>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <button onClick={() => handleEditProduct(product)} className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg">
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button onClick={() => handleToggleProductActive(product)} className="p-2 hover:bg-gray-100 rounded-lg">
+                        {product.isActive ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                      <button onClick={() => handleDeleteProduct(product.id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-
-                {/* Active toggle */}
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setForm(prev => ({ ...prev, isActive: !prev.isActive }))}
-                    className={`relative w-12 h-7 rounded-full transition-colors ${
-                      form.isActive ? 'bg-emerald-500' : 'bg-gray-300'
-                    }`}
-                  >
-                    <span className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition-transform ${
-                      form.isActive ? 'translate-x-5' : 'translate-x-0'
-                    }`} />
-                  </button>
-                  <span className="text-sm font-medium text-gray-700">
-                    {form.isActive ? 'Active — visible on site' : 'Hidden — not shown on site'}
-                  </span>
-                </div>
-
-                {/* Submit */}
-                <div className="flex gap-3 pt-4 border-t border-gray-200">
-                  <button type="submit" className="btn-primary flex-1">
-                    <Save className="w-4 h-4" />
-                    {editingProduct ? 'Update Product' : 'Save Product'}
-                  </button>
-                  <button type="button" onClick={resetForm} className="btn-secondary">
-                    Cancel
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
+                ))}
+              </div>
+            )}
+          </>
         )}
 
-        {/* Products Table */}
-        {loading ? (
-          <div className="text-center py-20 text-gray-500">Loading products...</div>
-        ) : filteredProducts.length === 0 ? (
-          <div className="text-center py-20">
-            <Package className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">No products yet</h3>
-            <p className="text-gray-500 mb-6">Add your first Amazon affiliate product to get started.</p>
-            <button onClick={() => { resetForm(); setShowForm(true) }} className="btn-primary">
-              <Plus className="w-4 h-4" />
-              Add First Product
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {filteredProducts.map(product => (
-              <div key={product.id} className={`card p-5 flex flex-col md:flex-row gap-5 ${!product.isActive ? 'opacity-60' : ''}`}>
-                {/* Image */}
-                <div className="w-20 h-20 md:w-24 md:h-24 bg-gray-100 rounded-xl flex-shrink-0 overflow-hidden flex items-center justify-center">
-                  {product.imageUrl && !product.imageUrl.includes('example') ? (
-                    <img 
-                      src={product.imageUrl} 
-                      alt={product.title}
-                      className="w-full h-full object-contain p-2"
-                    />
-                  ) : (
-                    <Package className="w-8 h-8 text-gray-300" />
-                  )}
-                </div>
+        {/* BLOGS TAB */}
+        {activeTab === 'blogs' && (
+          <>
+            {/* Blog Filters */}
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search blogs..."
+                  value={blogSearchTerm}
+                  onChange={e => setBlogSearchTerm(e.target.value)}
+                  className="input pl-10"
+                />
+              </div>
+              <div className="relative">
+                <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <select
+                  value={filterBlogCategory}
+                  onChange={e => setFilterBlogCategory(e.target.value)}
+                  className="select pl-10 min-w-[200px]"
+                >
+                  <option value="">All Categories</option>
+                  {BLOG_CATEGORIES.map(cat => (
+                    <option key={cat.value} value={cat.value}>{cat.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
-                {/* Info */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-4">
+            {/* Blog Form Modal */}
+            {showBlogForm && (
+              <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-y-auto py-8 px-4">
+                <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl">
+                  <div className="flex items-center justify-between p-6 border-b border-gray-200">
+                    <h2 className="text-xl font-bold text-gray-900">
+                      {editingBlog ? 'Edit Blog Post' : 'Create New Blog Post'}
+                    </h2>
+                    <button onClick={resetBlogForm} className="p-2 hover:bg-gray-100 rounded-lg">
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <form onSubmit={handleSubmitBlog} className="p-6 space-y-5">
                     <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold text-gray-900 truncate">{product.title}</h3>
-                        {product.badge && (
-                          <span className="badge-primary text-xs">{product.badge}</span>
+                      <label className="label">Title *</label>
+                      <input
+                        type="text"
+                        value={blogForm.title}
+                        onChange={e => {
+                          setBlogForm(prev => ({ 
+                            ...prev, 
+                            title: e.target.value,
+                            slug: prev.slug || generateSlug(e.target.value)
+                          }))
+                        }}
+                        className="input"
+                        placeholder="e.g. How to Count Calories Effectively"
+                        required
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="label">URL Slug *</label>
+                        <input
+                          type="text"
+                          value={blogForm.slug}
+                          onChange={e => setBlogForm(prev => ({ ...prev, slug: e.target.value }))}
+                          className="input"
+                          placeholder="how-to-count-calories"
+                          required
+                        />
+                        <p className="text-xs text-gray-400 mt-1">/blog/{blogForm.slug || 'your-slug-here'}</p>
+                      </div>
+                      <div>
+                        <label className="label">Category *</label>
+                        <select
+                          value={blogForm.category}
+                          onChange={e => setBlogForm(prev => ({ ...prev, category: e.target.value as BlogCategory }))}
+                          className="select"
+                          required
+                        >
+                          {BLOG_CATEGORIES.map(cat => (
+                            <option key={cat.value} value={cat.value}>{cat.label}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="label">Short Excerpt *</label>
+                      <textarea
+                        value={blogForm.excerpt}
+                        onChange={e => setBlogForm(prev => ({ ...prev, excerpt: e.target.value }))}
+                        className="input min-h-[80px]"
+                        placeholder="A brief summary that appears on the blog listing page..."
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="label">Featured Image URL</label>
+                      <div className="flex gap-2">
+                        <input
+                          type="url"
+                          value={blogForm.featuredImage}
+                          onChange={e => setBlogForm(prev => ({ ...prev, featuredImage: e.target.value }))}
+                          className="input flex-1"
+                          placeholder="https://example.com/image.jpg"
+                        />
+                        {blogForm.featuredImage && (
+                          <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+                            <img src={blogForm.featuredImage} alt="Preview" className="w-full h-full object-cover" />
+                          </div>
                         )}
                       </div>
-                      <p className="text-sm text-gray-500 line-clamp-2 mb-2">{product.description}</p>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-emerald-600">{product.price}</span>
-                        <span className="text-xs px-2 py-0.5 bg-gray-100 rounded-full text-gray-500">
-                          {PRODUCT_CATEGORIES.find(c => c.value === product.category)?.label}
+                      <p className="text-xs text-gray-400 mt-1">Use Unsplash, Pexels, or your own hosted images</p>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-4">
+                      <div>
+                        <label className="label">Date</label>
+                        <input
+                          type="date"
+                          value={blogForm.date}
+                          onChange={e => setBlogForm(prev => ({ ...prev, date: e.target.value }))}
+                          className="input"
+                        />
+                      </div>
+                      <div>
+                        <label className="label">Read Time</label>
+                        <input
+                          type="text"
+                          value={blogForm.readTime}
+                          onChange={e => setBlogForm(prev => ({ ...prev, readTime: e.target.value }))}
+                          className="input"
+                          placeholder="5 min read"
+                        />
+                      </div>
+                      <div>
+                        <label className="label">Author</label>
+                        <input
+                          type="text"
+                          value={blogForm.author}
+                          onChange={e => setBlogForm(prev => ({ ...prev, author: e.target.value }))}
+                          className="input"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="label">Tags</label>
+                      <div className="flex gap-2 mb-2">
+                        <input
+                          type="text"
+                          value={tagInput}
+                          onChange={e => setTagInput(e.target.value)}
+                          onKeyPress={e => e.key === 'Enter' && (e.preventDefault(), addTag())}
+                          className="input flex-1"
+                          placeholder="Add a tag..."
+                        />
+                        <button type="button" onClick={addTag} className="btn-secondary">
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+                      {blogForm.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {blogForm.tags.map(tag => (
+                            <span key={tag} className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm">
+                              {tag}
+                              <button type="button" onClick={() => removeTag(tag)} className="hover:text-emerald-900">
+                                <X className="w-3 h-3" />
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="bg-gray-50 rounded-xl p-4">
+                      <label className="label">SEO Settings (Optional)</label>
+                      <div className="space-y-3 mt-2">
+                        <input
+                          type="text"
+                          value={blogForm.metaTitle}
+                          onChange={e => setBlogForm(prev => ({ ...prev, metaTitle: e.target.value }))}
+                          className="input"
+                          placeholder="Meta Title (defaults to post title)"
+                        />
+                        <textarea
+                          value={blogForm.metaDescription}
+                          onChange={e => setBlogForm(prev => ({ ...prev, metaDescription: e.target.value }))}
+                          className="input min-h-[60px]"
+                          placeholder="Meta Description (defaults to excerpt)"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-6">
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setBlogForm(prev => ({ ...prev, isPublished: !prev.isPublished }))}
+                          className={`relative w-12 h-7 rounded-full ${blogForm.isPublished ? 'bg-emerald-500' : 'bg-gray-300'}`}
+                        >
+                          <span className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition-transform ${
+                            blogForm.isPublished ? 'translate-x-5' : 'translate-x-0'
+                          }`} />
+                        </button>
+                        <span className="text-sm font-medium">{blogForm.isPublished ? 'Published' : 'Draft'}</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setBlogForm(prev => ({ ...prev, isFeatured: !prev.isFeatured }))}
+                          className={`relative w-12 h-7 rounded-full ${blogForm.isFeatured ? 'bg-amber-500' : 'bg-gray-300'}`}
+                        >
+                          <span className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition-transform ${
+                            blogForm.isFeatured ? 'translate-x-5' : 'translate-x-0'
+                          }`} />
+                        </button>
+                        <span className="text-sm font-medium">{blogForm.isFeatured ? 'Featured' : 'Not Featured'}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 pt-4 border-t">
+                      <button type="submit" className="btn-primary flex-1">
+                        <Save className="w-4 h-4" />
+                        {editingBlog ? 'Update Blog' : 'Create Blog'}
+                      </button>
+                      <button type="button" onClick={resetBlogForm} className="btn-secondary">Cancel</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* Blogs List */}
+            {blogsLoading ? (
+              <div className="text-center py-20 text-gray-500">Loading blogs...</div>
+            ) : filteredBlogs.length === 0 ? (
+              <div className="text-center py-20">
+                <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+                <p className="text-gray-500">No blog posts found</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {filteredBlogs.map(blog => (
+                  <div key={blog.id} className={`card p-5 flex gap-5 ${!blog.isPublished ? 'opacity-60 border-dashed' : ''}`}>
+                    <div className="w-24 h-24 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex-shrink-0 overflow-hidden flex items-center justify-center">
+                      {blog.featuredImage && !blog.featuredImage.includes('/images/blog/') ? (
+                        <img src={blog.featuredImage} alt={blog.title} className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="text-4xl">📝</span>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-semibold text-gray-900 truncate">{blog.title}</h3>
+                        {blog.isFeatured && (
+                          <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs rounded-full">Featured</span>
+                        )}
+                        {!blog.isPublished && (
+                          <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">Draft</span>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray-500 line-clamp-2 mb-2">{blog.excerpt}</p>
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
+                        <span className={`px-2 py-0.5 rounded-full ${
+                          BLOG_CATEGORIES.find(c => c.value === blog.category)?.color || 'bg-gray-100 text-gray-700'
+                        }`}>
+                          {blog.category}
                         </span>
-                        {product.placement.map(p => (
-                          <span key={p} className="text-xs px-2 py-0.5 bg-blue-50 rounded-full text-blue-600">
-                            {PRODUCT_PLACEMENTS.find(pl => pl.value === p)?.label}
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          {new Date(blog.date).toLocaleDateString('en-GB')}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {blog.readTime}
+                        </span>
+                        {blog.tags.length > 0 && (
+                          <span className="flex items-center gap-1">
+                            <Tag className="w-3 h-3" />
+                            {blog.tags.slice(0, 3).join(', ')}
                           </span>
-                        ))}
-                        {product.rating && (
-                          <span className="text-xs text-amber-500">★ {product.rating}</span>
                         )}
                       </div>
                     </div>
+                    <div className="flex gap-2">
+                      <button onClick={() => handleEditBlog(blog)} className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg">
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <button onClick={() => handleToggleBlogPublished(blog)} className={`p-2 rounded-lg ${
+                        blog.isPublished ? 'hover:bg-amber-50 text-amber-600' : 'hover:bg-emerald-50 text-emerald-600'
+                      }`}>
+                        {blog.isPublished ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                      <a
+                        href={`/blog/${blog.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 hover:bg-gray-100 text-gray-400 rounded-lg"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                      <button onClick={() => handleDeleteBlog(blog.id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
-                </div>
+                ))}
+              </div>
+            )}
 
-                {/* Actions */}
-                <div className="flex md:flex-col gap-2 flex-shrink-0">
-                  <button
-                    onClick={() => handleEdit(product)}
-                    className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors"
-                    title="Edit"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => handleToggleActive(product)}
-                    className={`p-2 rounded-lg transition-colors ${
-                      product.isActive 
-                        ? 'hover:bg-amber-50 text-amber-600' 
-                        : 'hover:bg-emerald-50 text-emerald-600'
-                    }`}
-                    title={product.isActive ? 'Hide' : 'Show'}
-                  >
-                    {product.isActive ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                  <a
-                    href={product.amazonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 hover:bg-gray-100 text-gray-400 rounded-lg transition-colors"
-                    title="View on Amazon"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                  <button
-                    onClick={() => handleDelete(product.id)}
-                    className="p-2 hover:bg-red-50 text-red-500 rounded-lg transition-colors"
-                    title="Delete"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+            {/* Blog Help Section */}
+            <div className="mt-12 card p-6">
+              <h3 className="font-bold text-gray-900 mb-4">📝 Blog Management Tips</h3>
+              <div className="grid md:grid-cols-2 gap-6 text-sm text-gray-600">
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-2">Adding Images:</h4>
+                  <ul className="space-y-1 list-disc list-inside">
+                    <li>Use free stock photos from Unsplash or Pexels</li>
+                    <li>Recommended size: 1200x630px for featured images</li>
+                    <li>Optimize images before uploading</li>
+                    <li>Use descriptive filenames for better SEO</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-2">SEO Best Practices:</h4>
+                  <ul className="space-y-1 list-disc list-inside">
+                    <li>Keep titles under 60 characters</li>
+                    <li>Write compelling meta descriptions (150-160 chars)</li>
+                    <li>Use relevant tags for discoverability</li>
+                    <li>Feature your best content to increase engagement</li>
+                  </ul>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          </>
         )}
-
-        {/* Help Section */}
-        <div className="mt-12 card p-6">
-          <h3 className="font-bold text-gray-900 mb-4">📋 Quick Guide</h3>
-          <div className="grid md:grid-cols-2 gap-6 text-sm text-gray-600">
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">How to add a product:</h4>
-              <ol className="list-decimal list-inside space-y-1">
-                <li>Go to Amazon UK and find the product</li>
-                <li>Create an affiliate link via Amazon Associates</li>
-                <li>Right-click the product image → &quot;Copy image address&quot;</li>
-                <li>Click &quot;Add Product&quot; and fill in the details</li>
-                <li>Choose where to display it on your site</li>
-                <li>Save and it&apos;s live!</li>
-              </ol>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Placement Guide:</h4>
-              <ul className="space-y-1">
-                <li><strong>After Calculator</strong> — Shows after calorie results (highest engagement)</li>
-                <li><strong>Homepage Banner</strong> — Featured product strip on homepage</li>
-                <li><strong>Blog Sidebar</strong> — Right sidebar in blog posts</li>
-                <li><strong>Blog Bottom</strong> — Below blog post content</li>
-                <li><strong>Blog Listing</strong> — Between blog post cards</li>
-              </ul>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   )

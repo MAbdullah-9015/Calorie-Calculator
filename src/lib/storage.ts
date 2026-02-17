@@ -1,15 +1,21 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 import type { Product } from '@/types/product'
+import type { BlogPost } from '@/types/blog'
 
 // ─── Environment detection ──────────────────────────────────────
 const isVercelRuntime = process.env.VERCEL === '1'
 const hasBlobToken = !!process.env.BLOB_READ_WRITE_TOKEN
 
-// File paths
-const LOCAL_DATA_FILE = path.join(process.cwd(), 'src/data/products.json')
-const TMP_DATA_FILE = '/tmp/products.json'
-const BLOB_FILENAME = 'products.json'
+// File paths - Products
+const LOCAL_PRODUCTS_FILE = path.join(process.cwd(), 'src/data/products.json')
+const TMP_PRODUCTS_FILE = '/tmp/products.json'
+const BLOB_PRODUCTS_FILENAME = 'products.json'
+
+// File paths - Blogs
+const LOCAL_BLOGS_FILE = path.join(process.cwd(), 'src/data/blogs.json')
+const TMP_BLOGS_FILE = '/tmp/blogs.json'
+const BLOB_BLOGS_FILENAME = 'blogs.json'
 
 // ─── Storage mode ────────────────────────────────────────────────
 type StorageMode = 'local' | 'tmp' | 'blob'
@@ -32,103 +38,56 @@ export function getStorageStatus(): { mode: StorageMode; message: string } {
   }
 }
 
-// ─── Read products ───────────────────────────────────────────────
-export async function readProducts(): Promise<Product[]> {
-  const mode = getStorageMode()
-
-  switch (mode) {
-    case 'blob':
-      return readFromBlob()
-    case 'tmp':
-      return readFromTmp()
-    case 'local':
-      return readFromFile(LOCAL_DATA_FILE)
-  }
-}
-
-async function readFromFile(filePath: string): Promise<Product[]> {
+// ─── Generic file helpers ────────────────────────────────────────
+async function readJsonFile<T>(filePath: string, key: string): Promise<T[]> {
   try {
     const data = await fs.readFile(filePath, 'utf-8')
-    return JSON.parse(data).products || []
+    return JSON.parse(data)[key] || []
   } catch {
     return []
   }
 }
 
-async function readFromTmp(): Promise<Product[]> {
-  // Try /tmp first (has latest data from admin edits)
-  const tmpProducts = await readFromFile(TMP_DATA_FILE)
-  if (tmpProducts.length > 0) return tmpProducts
-
-  // Seed from bundled JSON on first access
-  const localProducts = await readFromFile(LOCAL_DATA_FILE)
-  if (localProducts.length > 0) {
-    await writeToFile(TMP_DATA_FILE, localProducts)
-    return localProducts
+async function writeJsonFile<T>(filePath: string, key: string, data: T[]): Promise<void> {
+  try {
+    const dir = path.dirname(filePath)
+    await fs.mkdir(dir, { recursive: true }).catch(() => {})
+    await fs.writeFile(filePath, JSON.stringify({ [key]: data }, null, 2), 'utf-8')
+  } catch (err) {
+    console.error('File write error:', err)
+    throw new Error(`Failed to write to ${filePath}: ${err instanceof Error ? err.message : 'Unknown error'}`)
   }
-  return []
 }
 
-async function readFromBlob(): Promise<Product[]> {
+async function readFromBlob<T>(filename: string, key: string, localFile: string): Promise<T[]> {
   try {
     const { list } = await import('@vercel/blob')
-    const { blobs } = await list({ prefix: BLOB_FILENAME })
+    const { blobs } = await list({ prefix: filename })
     if (blobs.length === 0) {
-      // First time: seed from local/tmp file
-      const localProducts = await readFromFile(LOCAL_DATA_FILE)
-      if (localProducts.length > 0) {
-        await writeToBlob(localProducts)
-        return localProducts
+      const localData = await readJsonFile<T>(localFile, key)
+      if (localData.length > 0) {
+        await writeToBlob(filename, key, localData)
+        return localData
       }
       return []
     }
     const res = await fetch(blobs[0].url)
     const data = await res.json()
-    return data.products || []
+    return data[key] || []
   } catch (err) {
     console.error('Blob read error:', err)
-    return readFromFile(LOCAL_DATA_FILE)
+    return readJsonFile<T>(localFile, key)
   }
 }
 
-// ─── Write products ──────────────────────────────────────────────
-export async function writeProducts(products: Product[]): Promise<void> {
-  const mode = getStorageMode()
-
-  switch (mode) {
-    case 'blob':
-      await writeToBlob(products)
-      break
-    case 'tmp':
-      await writeToFile(TMP_DATA_FILE, products)
-      break
-    case 'local':
-      await writeToFile(LOCAL_DATA_FILE, products)
-      break
-  }
-}
-
-async function writeToFile(filePath: string, products: Product[]): Promise<void> {
-  try {
-    const dir = path.dirname(filePath)
-    await fs.mkdir(dir, { recursive: true }).catch(() => {})
-    await fs.writeFile(filePath, JSON.stringify({ products }, null, 2), 'utf-8')
-  } catch (err) {
-    console.error('File write error:', err)
-    throw new Error(`Failed to write products to ${filePath}: ${err instanceof Error ? err.message : 'Unknown error'}`)
-  }
-}
-
-async function writeToBlob(products: Product[]): Promise<void> {
+async function writeToBlob<T>(filename: string, key: string, data: T[]): Promise<void> {
   try {
     const { put, list, del } = await import('@vercel/blob')
-    // Delete existing blob first
-    const { blobs } = await list({ prefix: BLOB_FILENAME })
+    const { blobs } = await list({ prefix: filename })
     for (const blob of blobs) {
       await del(blob.url)
     }
-    // Write new blob
-    await put(BLOB_FILENAME, JSON.stringify({ products }, null, 2), {
+    await put(filename, JSON.stringify({ [key]: data }, null, 2), {
       access: 'public',
       contentType: 'application/json',
       addRandomSuffix: false,
@@ -136,6 +95,76 @@ async function writeToBlob(products: Product[]): Promise<void> {
   } catch (err) {
     console.error('Blob write error:', err)
     throw new Error('Failed to save to Vercel Blob. Check your BLOB_READ_WRITE_TOKEN.')
+  }
+}
+
+async function readFromTmp<T>(tmpFile: string, localFile: string, key: string): Promise<T[]> {
+  const tmpData = await readJsonFile<T>(tmpFile, key)
+  if (tmpData.length > 0) return tmpData
+  
+  const localData = await readJsonFile<T>(localFile, key)
+  if (localData.length > 0) {
+    await writeJsonFile(tmpFile, key, localData)
+    return localData
+  }
+  return []
+}
+
+// ─── Read products ───────────────────────────────────────────────
+export async function readProducts(): Promise<Product[]> {
+  const mode = getStorageMode()
+  switch (mode) {
+    case 'blob':
+      return readFromBlob<Product>(BLOB_PRODUCTS_FILENAME, 'products', LOCAL_PRODUCTS_FILE)
+    case 'tmp':
+      return readFromTmp<Product>(TMP_PRODUCTS_FILE, LOCAL_PRODUCTS_FILE, 'products')
+    case 'local':
+      return readJsonFile<Product>(LOCAL_PRODUCTS_FILE, 'products')
+  }
+}
+
+// ─── Write products ──────────────────────────────────────────────
+export async function writeProducts(products: Product[]): Promise<void> {
+  const mode = getStorageMode()
+  switch (mode) {
+    case 'blob':
+      await writeToBlob(BLOB_PRODUCTS_FILENAME, 'products', products)
+      break
+    case 'tmp':
+      await writeJsonFile(TMP_PRODUCTS_FILE, 'products', products)
+      break
+    case 'local':
+      await writeJsonFile(LOCAL_PRODUCTS_FILE, 'products', products)
+      break
+  }
+}
+
+// ─── Read blogs ──────────────────────────────────────────────────
+export async function readBlogs(): Promise<BlogPost[]> {
+  const mode = getStorageMode()
+  switch (mode) {
+    case 'blob':
+      return readFromBlob<BlogPost>(BLOB_BLOGS_FILENAME, 'posts', LOCAL_BLOGS_FILE)
+    case 'tmp':
+      return readFromTmp<BlogPost>(TMP_BLOGS_FILE, LOCAL_BLOGS_FILE, 'posts')
+    case 'local':
+      return readJsonFile<BlogPost>(LOCAL_BLOGS_FILE, 'posts')
+  }
+}
+
+// ─── Write blogs ─────────────────────────────────────────────────
+export async function writeBlogs(posts: BlogPost[]): Promise<void> {
+  const mode = getStorageMode()
+  switch (mode) {
+    case 'blob':
+      await writeToBlob(BLOB_BLOGS_FILENAME, 'posts', posts)
+      break
+    case 'tmp':
+      await writeJsonFile(TMP_BLOGS_FILE, 'posts', posts)
+      break
+    case 'local':
+      await writeJsonFile(LOCAL_BLOGS_FILE, 'posts', posts)
+      break
   }
 }
 
