@@ -132,15 +132,29 @@ export default function AdminPage() {
     }
   }, [])
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
-    const validPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'calorie-admin-2026'
-    if (password === validPassword) {
-      sessionStorage.setItem('adminSecret', password)
-      setIsAuthenticated(true)
-      setAuthError('')
-    } else {
-      setAuthError('Invalid password. Please try again.')
+    setAuthError('')
+    
+    // Verify password by attempting to fetch products from API
+    try {
+      const res = await fetch('/api/products?active=false', {
+        headers: { Authorization: `Bearer ${password}` },
+      })
+      
+      if (res.status === 401) {
+        setAuthError('Invalid password. Please try again.')
+        return
+      }
+      
+      if (res.ok) {
+        sessionStorage.setItem('adminSecret', password)
+        setIsAuthenticated(true)
+      } else {
+        setAuthError('Server error. Please try again.')
+      }
+    } catch {
+      setAuthError('Connection error. Please try again.')
     }
   }
 
@@ -460,34 +474,31 @@ export default function AdminPage() {
         <div className="max-w-md w-full">
           <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
             <div className="text-center mb-8">
-              <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Package className="w-8 h-8 text-emerald-600" />
+              <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <LogIn className="w-8 h-8 text-slate-600" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-              <p className="text-gray-500 mt-2">Manage products and blog posts</p>
+              <h1 className="text-2xl font-bold text-gray-900">Restricted Area</h1>
+              <p className="text-gray-500 mt-2">Please enter your credentials</p>
             </div>
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Admin Password</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
                 <input
                   type="password"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   className="input"
-                  placeholder="Enter admin password"
+                  placeholder="••••••••"
                   autoFocus
                 />
               </div>
               {authError && <p className="text-red-500 text-sm">{authError}</p>}
               <button type="submit" className="btn-primary w-full">
                 <LogIn className="w-4 h-4" />
-                Sign In
+                Continue
               </button>
             </form>
           </div>
-          <p className="text-center text-xs text-gray-400 mt-4">
-            Default password: calorie-admin-2026
-          </p>
         </div>
       </div>
     )

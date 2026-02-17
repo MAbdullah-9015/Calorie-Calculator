@@ -10,6 +10,11 @@ export async function GET(request: Request) {
     const category = searchParams.get('category')
     const activeOnly = searchParams.get('active') !== 'false'
 
+    // Admin view (active=false) requires authorization
+    if (!activeOnly && !isAuthorized(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     let products = await readProducts()
 
     if (activeOnly) {

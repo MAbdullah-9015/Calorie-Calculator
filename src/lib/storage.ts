@@ -171,6 +171,7 @@ export async function writeBlogs(posts: BlogPost[]): Promise<void> {
 // ─── Auth helper ─────────────────────────────────────────────────
 export function isAuthorized(request: Request): boolean {
   const authHeader = request.headers.get('authorization')
-  const secret = process.env.ADMIN_SECRET || 'calorie-admin-2026'
+  // Support both env vars for flexibility
+  const secret = process.env.ADMIN_SECRET || process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'calorie-admin-2026'
   return authHeader === `Bearer ${secret}`
 }

@@ -11,6 +11,11 @@ export async function GET(request: Request) {
     const featured = searchParams.get('featured')
     const publishedOnly = searchParams.get('published') !== 'false'
 
+    // Admin view (published=false) requires authorization
+    if (!publishedOnly && !isAuthorized(request)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     let posts = await readBlogs()
 
     if (publishedOnly) {
