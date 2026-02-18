@@ -1,7 +1,22 @@
 import { MetadataRoute } from 'next'
+import { getPublishedPosts } from '@/lib/blogService'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.caloriecalculator.uk'
+  
+  // Fetch blog posts from Firebase
+  let blogPosts: MetadataRoute.Sitemap = []
+  try {
+    const posts = await getPublishedPosts()
+    blogPosts = posts.map(post => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.updatedAt || post.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }))
+  } catch (error) {
+    console.error('Failed to fetch blog posts for sitemap:', error)
+  }
 
   return [
     {
@@ -16,24 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
-    {
-      url: `${baseUrl}/blog/bmr-vs-tdee-explained`,
-      lastModified: new Date('2026-01-15'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/nhs-12-week-weight-loss-plan`,
-      lastModified: new Date('2026-01-10'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/low-calorie-shopping-list-uk`,
-      lastModified: new Date('2026-01-05'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    ...blogPosts,
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(),

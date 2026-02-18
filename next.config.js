@@ -3,6 +3,9 @@ const nextConfig = {
   // Enable React Strict Mode for better development
   reactStrictMode: true,
   
+  // Transpile Firebase packages for compatibility
+  transpilePackages: ['firebase', '@firebase/firestore', '@firebase/app', 'undici'],
+  
   // Image optimization
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -22,6 +25,14 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'images-na.ssl-images-amazon.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.cloudfront.net',
+      },
+      {
+        protocol: 'https',
+        hostname: '**',
       },
     ],
   },
