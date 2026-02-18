@@ -154,11 +154,16 @@ export default function AdminPage() {
         slug,
       }
 
+      // Add timeout to prevent infinite loading
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('Request timed out. Check Firebase configuration.')), 15000)
+      )
+
       if (editingBlog) {
-        await updatePost(editingBlog.id, postData)
+        await Promise.race([updatePost(editingBlog.id, postData), timeoutPromise])
         showNotification('success', 'Blog post updated successfully')
       } else {
-        await createPost(postData)
+        await Promise.race([createPost(postData), timeoutPromise])
         showNotification('success', 'Blog post created successfully')
       }
 
@@ -166,6 +171,7 @@ export default function AdminPage() {
       setShowBlogForm(false)
       resetBlogForm()
     } catch (error) {
+      console.error('Save blog error:', error)
       showNotification('error', error instanceof Error ? error.message : 'Failed to save blog post')
     } finally {
       setIsSaving(false)
