@@ -34,28 +34,26 @@ export function FAQSection() {
     <section className="section bg-white">
       <div className="container-custom">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-charcoal-900 mb-8 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
             Frequently Asked Questions
           </h2>
 
           <div className="space-y-3">
             {faqs.map((faq, index) => (
-              <div key={index} className="bg-lime-50 border border-lime-200 rounded-2xl overflow-hidden">
+              <div key={index} className="border border-gray-200 rounded-lg">
                 <button
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                  className="w-full flex items-center justify-between p-5 text-left min-h-[64px]"
+                  className="w-full flex items-center justify-between p-4 text-left"
                 >
-                  <span className="font-semibold text-charcoal-900 pr-4">{faq.question}</span>
-                  <div className={cn(
-                    "w-8 h-8 rounded-full bg-lime-200 flex items-center justify-center flex-shrink-0 transition-transform duration-200",
+                  <span className="font-medium text-gray-900">{faq.question}</span>
+                  <ChevronDown className={cn(
+                    "w-5 h-5 text-gray-400 transition-transform",
                     openIndex === index && "rotate-180"
-                  )}>
-                    <ChevronDown className="w-4 h-4 text-lime-700" />
-                  </div>
+                  )} />
                 </button>
                 {openIndex === index && (
-                  <div className="px-5 pb-5">
-                    <p className="text-charcoal-600 text-sm leading-relaxed">{faq.answer}</p>
+                  <div className="px-4 pb-4">
+                    <p className="text-gray-600 text-sm">{faq.answer}</p>
                   </div>
                 )}
               </div>

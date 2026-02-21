@@ -28,7 +28,7 @@ export default function HomePage() {
       <HeroSection />
 
       {/* Calculator */}
-      <section className="py-10 md:py-16 bg-lime-100/30">
+      <section className="py-12 md:py-16 bg-white">
         <div className="container-custom">
           <Calculator />
         </div>

@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Flame } from 'lucide-react'
 
 const footerLinks = {
   calculator: [
@@ -25,31 +24,24 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-charcoal-900 text-charcoal-400">
+    <footer className="bg-gray-900 text-gray-400">
       <div className="container-custom py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-coral-400 rounded-2xl flex items-center justify-center">
-                <Flame className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-white text-lg leading-tight">CalorieCalculator</span>
-                <span className="text-xs text-coral-400 font-semibold">.uk</span>
-              </div>
+            <Link href="/" className="text-white font-semibold text-lg">
+              CalorieCalculator<span className="text-gray-500">.uk</span>
             </Link>
-            <p className="text-sm text-charcoal-400">
+            <p className="text-sm mt-3">
               Free UK calorie calculator using NHS guidelines.
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm">Calculator</h4>
-            <ul className="space-y-3">
+            <h4 className="font-medium text-white mb-3 text-sm">Calculator</h4>
+            <ul className="space-y-2">
               {footerLinks.calculator.map((link) => (
                 <li key={link.href + link.label}>
-                  <Link href={link.href} className="text-sm hover:text-coral-400 transition-colors">
+                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -58,11 +50,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm">Resources</h4>
-            <ul className="space-y-3">
+            <h4 className="font-medium text-white mb-3 text-sm">Resources</h4>
+            <ul className="space-y-2">
               {footerLinks.resources.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-coral-400 transition-colors">
+                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -71,11 +63,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm">Company</h4>
-            <ul className="space-y-3">
+            <h4 className="font-medium text-white mb-3 text-sm">Company</h4>
+            <ul className="space-y-2">
               {footerLinks.company.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-coral-400 transition-colors">
+                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -85,11 +77,11 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-charcoal-800">
+      <div className="border-t border-gray-800">
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-            <p className="text-charcoal-500">© {currentYear} CalorieCalculator.uk</p>
-            <p className="text-xs text-center md:text-right max-w-xl text-charcoal-500">
+            <p>© {currentYear} CalorieCalculator.uk</p>
+            <p className="text-xs text-center md:text-right max-w-xl">
               As an Amazon Associate, we earn from qualifying purchases. 
               This calculator is for educational purposes only. Consult a healthcare professional before making dietary changes.
             </p>

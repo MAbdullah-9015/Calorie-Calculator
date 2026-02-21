@@ -16,17 +16,17 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-lime-200/80 shadow-sm">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
       <div className="container-custom">
         <nav className="flex items-center justify-between h-18 py-4">
-          {/* Logo - Fitcalo inspired */}
+          {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-coral-400 rounded-2xl flex items-center justify-center shadow-lg shadow-coral-400/25 group-hover:shadow-coral-400/40 transition-shadow">
+            <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:shadow-emerald-500/40 transition-shadow">
               <Flame className="w-5 h-5 text-white" />
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-charcoal-900 text-lg leading-tight">CalorieCalculator</span>
-              <span className="text-xs text-coral-500 font-semibold">.uk</span>
+              <span className="font-bold text-gray-900 text-lg leading-tight">CalorieCalculator</span>
+              <span className="text-xs text-emerald-600 font-medium">.uk</span>
             </div>
           </Link>
 
@@ -36,7 +36,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium text-charcoal-600 hover:text-coral-500 hover:bg-coral-50 rounded-xl transition-all"
+                className="px-4 py-2 text-sm font-medium text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all"
               >
                 {link.label}
               </Link>
@@ -54,7 +54,7 @@ export function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-3 -mr-2 text-charcoal-600 hover:text-charcoal-900 hover:bg-lime-100 rounded-xl transition-colors min-h-[48px] min-w-[48px] flex items-center justify-center"
+            className="md:hidden p-2 -mr-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -62,16 +62,16 @@ export function Header() {
         </nav>
       </div>
 
-      {/* Mobile Menu - Fitcalo inspired */}
+      {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-lime-200 bg-white shadow-lg">
+        <div className="md:hidden border-t border-gray-200 bg-white shadow-lg">
           <div className="container-custom py-4 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-4 py-4 text-charcoal-700 font-medium hover:text-coral-500 hover:bg-coral-50 rounded-2xl transition-colors min-h-[56px] flex items-center"
+                className="block px-4 py-3 text-gray-700 font-medium hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-colors"
               >
                 {link.label}
               </Link>
@@ -80,7 +80,7 @@ export function Header() {
               <Link
                 href="/#calculator"
                 onClick={() => setIsOpen(false)}
-                className="btn-primary w-full justify-center min-h-[56px]"
+                className="btn-primary w-full justify-center"
               >
                 <Calculator className="w-4 h-4" />
                 Calculate Now
