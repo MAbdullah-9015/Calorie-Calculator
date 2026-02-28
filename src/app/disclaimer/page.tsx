@@ -132,24 +132,6 @@ export default function DisclaimerPage() {
                 A&E immediately. Do not use this website for emergency medical situations.
               </p>
 
-              <h2>Amazon Associates Disclosure</h2>
-              <p>
-                CalorieCalculator.uk is a participant in the Amazon Services LLC Associates Programme, 
-                an affiliate advertising programme designed to provide a means for sites to earn 
-                advertising fees by advertising and linking to Amazon.co.uk.
-              </p>
-              <p>
-                When you click on product links on our site and make a purchase, we may receive a 
-                small commission at no additional cost to you. This helps us maintain and improve 
-                the website. We only recommend products we believe are genuinely useful for our 
-                users&apos; health and fitness goals.
-              </p>
-              <p>
-                Product prices and availability are accurate as of the date/time indicated and are 
-                subject to change. Any price and availability information displayed on Amazon at the 
-                time of purchase will apply to the purchase of the product.
-              </p>
-
               <h2>Contact</h2>
               <p>
                 If you have questions about this disclaimer, please contact us at{' '}
