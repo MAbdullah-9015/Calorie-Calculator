@@ -5,6 +5,7 @@
 @layer base {
   * {
     @apply box-border;
+    font-feature-settings: "calt" 1;
   }
   
   html {
@@ -12,47 +13,47 @@
   }
   
   body {
-    @apply bg-white text-gray-900 antialiased min-h-screen;
+    @apply bg-brand-canvas text-brand-near-black antialiased min-h-screen font-semibold;
   }
 }
 
 @layer components {
   /* Card styles */
   .card {
-    @apply bg-white rounded-2xl border border-gray-200 shadow-sm;
+    @apply bg-brand-canvas rounded-card border border-brand-warm-dark/20 shadow-ring;
   }
 
   .card-hover {
-    @apply hover:shadow-lg hover:border-gray-300 transition-all duration-200;
+    @apply hover:border-brand-wise-green transition-all duration-200;
   }
 
   /* Button styles */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-xl transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-pill transition-all duration-200;
     @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
   }
   
   .btn-primary {
-    @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-600 shadow-lg shadow-emerald-600/25;
+    @apply btn bg-brand-wise-green text-brand-dark-green hover:scale-105 active:scale-95 focus:ring-brand-dark-green shadow-ring;
   }
   
   .btn-secondary {
-    @apply btn bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-400;
+    @apply btn bg-brand-dark-green/10 text-brand-near-black hover:scale-105 active:scale-95 focus:ring-brand-dark-green shadow-ring;
   }
   
   .btn-outline {
-    @apply btn border-2 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400;
+    @apply btn border border-brand-warm-dark/20 text-brand-near-black hover:bg-brand-light-mint hover:scale-105 active:scale-95 focus:ring-brand-dark-green;
   }
 
   /* Input styles */
   .input {
-    @apply w-full px-4 py-3.5 text-base bg-gray-50 border-2 border-gray-200 rounded-xl;
-    @apply transition-all duration-200 placeholder:text-gray-400;
-    @apply focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 focus:bg-white;
+    @apply w-full px-4 py-3.5 text-base bg-brand-canvas border border-brand-warm-dark/20 rounded-input;
+    @apply transition-all duration-200 placeholder:text-brand-gray;
+    @apply focus:outline-none focus:border-brand-near-black focus:ring-1 focus:ring-brand-warm-dark/50 focus:bg-brand-canvas;
   }
   
   .input-error {
-    @apply border-red-500 focus:border-red-500 focus:ring-red-500/10;
+    @apply border-brand-danger focus:border-brand-danger focus:ring-brand-danger/20;
   }
   
   /* Select styles */
@@ -65,7 +66,7 @@
   
   /* Form label */
   .label {
-    @apply block text-sm font-semibold text-gray-700 mb-2;
+    @apply block text-sm font-semibold text-brand-warm-dark mb-2;
   }
 
   /* Section */
@@ -80,7 +81,7 @@
 
   /* Page Hero */
   .page-hero {
-    @apply bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 py-20 md:py-28 relative overflow-hidden;
+    @apply bg-gradient-to-br from-brand-near-black via-brand-warm-dark to-brand-near-black py-20 md:py-28 relative overflow-hidden;
   }
 
   .page-hero::before {
@@ -90,15 +91,15 @@
 
   /* Prose for blog */
   .prose h2 {
-    @apply text-2xl font-bold text-gray-900 mt-10 mb-4;
+    @apply text-2xl font-bold text-brand-near-black mt-10 mb-4;
   }
 
   .prose h3 {
-    @apply text-xl font-bold text-gray-900 mt-8 mb-3;
+    @apply text-xl font-bold text-brand-near-black mt-8 mb-3;
   }
 
   .prose p {
-    @apply text-gray-600 leading-relaxed mb-4;
+    @apply text-brand-warm-dark leading-relaxed mb-4;
   }
 
   .prose ul {
@@ -106,7 +107,7 @@
   }
 
   .prose li {
-    @apply text-gray-600 pl-2;
+    @apply text-brand-warm-dark pl-2;
   }
 }
 
@@ -123,7 +124,7 @@ input[type="number"] {
 
 /* Selection color */
 ::selection {
-  @apply bg-emerald-100 text-emerald-900;
+  @apply bg-brand-wise-green text-brand-dark-green;
 }
 
 /* Animations */
@@ -144,22 +145,22 @@ input[type="number"] {
 
 /* Badge */
 .badge-primary {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700;
+  @apply inline-flex items-center px-3 py-1 rounded-pill text-xs font-semibold bg-brand-light-mint text-brand-dark-green;
 }
 
 /* Gradient primary for compatibility */
 .gradient-primary {
-  @apply bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800;
+  @apply bg-gradient-to-br from-brand-wise-green via-emerald-500 to-teal-500;
 }
 
 .text-primary-100 {
-  @apply text-emerald-100;
+  @apply text-brand-light-mint;
 }
 
 .text-primary-600 {
-  @apply text-emerald-600;
+  @apply text-brand-dark-green;
 }
 
 .bg-primary-100 {
-  @apply bg-emerald-100;
+  @apply bg-brand-light-mint;
 }

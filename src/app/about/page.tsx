@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { Heart, Shield, Users, Target, CheckCircle2, Info } from 'lucide-react'
+import { Heart, Shield, Users, Target, Info } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -16,13 +16,13 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="page-hero">
         <div className="container-custom text-center relative z-10">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-sm rounded-2xl mb-6">
-            <Info className="w-10 h-10 text-white" />
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-wise-green rounded-pill mb-6">
+            <Info className="w-10 h-10 text-brand-dark-green" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+          <h1 className="font-display text-5xl md:text-7xl font-black leading-[0.85] text-brand-canvas mb-6 tracking-tight">
             About CalorieCalculator.uk
           </h1>
-          <p className="text-xl md:text-2xl text-emerald-100 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-brand-light-mint max-w-3xl mx-auto leading-relaxed">
             We are dedicated to helping UK residents make informed decisions about their 
             nutrition and health using evidence-based tools.
           </p>
@@ -30,10 +30,10 @@ export default function AboutPage() {
       </section>
 
       {/* Content */}
-      <section className="section bg-white">
+      <section className="section bg-brand-canvas">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
-            <div className="prose prose-lg prose-slate max-w-none">
+            <div className="card p-6 md:p-10 mb-10 prose prose-lg max-w-none">
               <h2>Our Mission</h2>
               <p>
                 CalorieCalculator.uk was created to provide UK residents with a free, accurate, 
@@ -72,48 +72,48 @@ export default function AboutPage() {
             {/* Values Grid */}
             <div className="grid md:grid-cols-2 gap-6 my-10">
               <div className="card p-6">
-                <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mb-4">
-                  <Shield className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center mb-4">
+                  <Shield className="w-6 h-6 text-brand-dark-green" />
                 </div>
-                <h3 className="font-bold text-slate-900 mb-2">Privacy First</h3>
-                <p className="text-slate-600 text-sm">
+                <h3 className="font-bold text-brand-near-black mb-2">Privacy First</h3>
+                <p className="text-brand-warm-dark text-sm">
                   We don't store your personal health data. Your calculations happen in your 
                   browser and aren't sent to any server.
                 </p>
               </div>
               <div className="card p-6">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-4">
-                  <Target className="w-6 h-6 text-emerald-600" />
+                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center mb-4">
+                  <Target className="w-6 h-6 text-brand-dark-green" />
                 </div>
-                <h3 className="font-bold text-slate-900 mb-2">Accuracy Matters</h3>
-                <p className="text-slate-600 text-sm">
+                <h3 className="font-bold text-brand-near-black mb-2">Accuracy Matters</h3>
+                <p className="text-brand-warm-dark text-sm">
                   We use scientifically-validated formulas and clearly explain how our 
                   calculations work.
                 </p>
               </div>
               <div className="card p-6">
-                <div className="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mb-4">
-                  <Users className="w-6 h-6 text-purple-600" />
+                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center mb-4">
+                  <Users className="w-6 h-6 text-brand-dark-green" />
                 </div>
-                <h3 className="font-bold text-slate-900 mb-2">Accessible to All</h3>
-                <p className="text-slate-600 text-sm">
+                <h3 className="font-bold text-brand-near-black mb-2">Accessible to All</h3>
+                <p className="text-brand-warm-dark text-sm">
                   Our tool is completely free, works on all devices, and is designed to be 
                   accessible to users of all abilities.
                 </p>
               </div>
               <div className="card p-6">
-                <div className="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center mb-4">
-                  <Heart className="w-6 h-6 text-red-600" />
+                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center mb-4">
+                  <Heart className="w-6 h-6 text-brand-dark-green" />
                 </div>
-                <h3 className="font-bold text-slate-900 mb-2">Health-Focused</h3>
-                <p className="text-slate-600 text-sm">
+                <h3 className="font-bold text-brand-near-black mb-2">Health-Focused</h3>
+                <p className="text-brand-warm-dark text-sm">
                   We promote sustainable, healthy approaches to weight management - never 
                   crash diets or extreme measures.
                 </p>
               </div>
             </div>
 
-            <div className="prose prose-lg prose-slate max-w-none">
+            <div className="card p-6 md:p-10 prose prose-lg max-w-none">
               <h2>Important Disclaimer</h2>
               <p>
                 While we strive to provide accurate information, CalorieCalculator.uk is not 

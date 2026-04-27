@@ -12,17 +12,21 @@ const features = [
 
 export function HeroSection() {
   return (
-    <section className="py-16 md:py-24 bg-gray-50">
+    <section className="py-16 md:py-24 bg-brand-canvas">
       <div className="container-custom">
         <div className="max-w-3xl mx-auto text-center">
+          <p className="inline-flex items-center rounded-pill bg-brand-light-mint px-4 py-1 text-sm text-brand-dark-green mb-6">
+            NHS-aligned for UK users
+          </p>
+
           {/* Main Heading */}
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+          <h1 className="font-display text-5xl md:text-7xl font-black leading-[0.85] text-brand-near-black mb-6 tracking-tight">
             Free Calorie Calculator
-            <span className="block text-gray-500 mt-2">for UK Users</span>
+            <span className="block text-brand-warm-dark mt-3">for UK Users</span>
           </h1>
 
           {/* Subheading */}
-          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg text-brand-warm-dark mb-8 max-w-2xl mx-auto">
             Calculate your daily calorie needs for weight loss, maintenance, or muscle gain. 
             NHS-aligned guidelines with UK-friendly units.
           </p>
@@ -30,8 +34,8 @@ export function HeroSection() {
           {/* Features */}
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10">
             {features.map((feature, index) => (
-              <div key={index} className="flex items-center gap-2 text-sm text-gray-600">
-                <Check className="w-4 h-4 text-green-600" />
+              <div key={index} className="flex items-center gap-2 rounded-pill bg-brand-light-mint/60 px-3 py-1 text-sm text-brand-dark-green">
+                <Check className="w-4 h-4 text-brand-dark-green" />
                 {feature}
               </div>
             ))}
@@ -48,7 +52,7 @@ export function HeroSection() {
             </Link>
             <Link
               href="/blog"
-              className="btn-outline"
+              className="btn-secondary"
             >
               Learn More
             </Link>

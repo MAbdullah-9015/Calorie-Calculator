@@ -13,27 +13,30 @@ export default function DisclaimerPage() {
   return (
     <>
       {/* Hero */}
-      <section className="gradient-primary py-16 md:py-20">
-        <div className="container-custom text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+      <section className="page-hero">
+        <div className="container-custom text-center relative z-10">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-wise-green rounded-pill mb-6">
+            <AlertTriangle className="w-10 h-10 text-brand-dark-green" />
+          </div>
+          <h1 className="font-display text-5xl md:text-7xl font-black leading-[0.85] text-brand-canvas mb-4">
             Medical Disclaimer
           </h1>
-          <p className="text-primary-100">
+          <p className="text-brand-light-mint">
             Important information about the limitations of our service
           </p>
         </div>
       </section>
 
       {/* Content */}
-      <section className="section bg-white">
+      <section className="section bg-brand-canvas">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
             {/* Alert Box */}
-            <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-6 mb-10 flex gap-4">
-              <AlertTriangle className="w-8 h-8 text-amber-500 flex-shrink-0" />
+            <div className="card bg-brand-warning/20 border-brand-warning/40 p-6 mb-10 flex gap-4">
+              <AlertTriangle className="w-8 h-8 text-brand-near-black flex-shrink-0" />
               <div>
-                <h2 className="text-lg font-bold text-amber-800 mb-2">This is Not Medical Advice</h2>
-                <p className="text-amber-700">
+                <h2 className="text-lg font-bold text-brand-near-black mb-2">This is Not Medical Advice</h2>
+                <p className="text-brand-warm-dark">
                   CalorieCalculator.uk is designed for general educational purposes only. 
                   Always consult a qualified healthcare professional before making changes 
                   to your diet or exercise routine.
@@ -41,7 +44,7 @@ export default function DisclaimerPage() {
               </div>
             </div>
 
-            <div className="prose prose-slate max-w-none">
+            <div className="card p-6 md:p-10 prose prose-lg max-w-none">
               <h2>General Disclaimer</h2>
               <p>
                 The information provided by CalorieCalculator.uk is for general informational 
@@ -135,7 +138,7 @@ export default function DisclaimerPage() {
               <h2>Contact</h2>
               <p>
                 If you have questions about this disclaimer, please contact us at{' '}
-                <a href="mailto:legal@caloriecalculator.uk">legal@caloriecalculator.uk</a>.
+                <a className="text-brand-dark-green hover:underline" href="mailto:legal@caloriecalculator.uk">legal@caloriecalculator.uk</a>.
               </p>
             </div>
           </div>

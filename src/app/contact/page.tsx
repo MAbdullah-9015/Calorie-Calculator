@@ -15,36 +15,36 @@ export default function ContactPage() {
       {/* Hero */}
       <section className="page-hero">
         <div className="container-custom text-center relative z-10">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-sm rounded-2xl mb-6">
-            <Send className="w-10 h-10 text-white" />
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-wise-green rounded-pill mb-6">
+            <Send className="w-10 h-10 text-brand-dark-green" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+          <h1 className="font-display text-5xl md:text-7xl font-black leading-[0.85] text-brand-canvas mb-6 tracking-tight">
             Contact Us
           </h1>
-          <p className="text-xl md:text-2xl text-emerald-100 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-brand-light-mint max-w-3xl mx-auto leading-relaxed">
             Have questions, feedback, or suggestions? We would love to hear from you.
           </p>
         </div>
       </section>
 
       {/* Content */}
-      <section className="section bg-white">
+      <section className="section bg-brand-canvas">
         <div className="container-custom">
           <div className="max-w-2xl mx-auto">
             {/* Contact Info Cards */}
             <div className="grid gap-6 mb-12">
               <div className="card p-6 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-6 h-6 text-primary-600" />
+                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-6 h-6 text-brand-dark-green" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-1">Email</h3>
-                  <p className="text-slate-600 mb-2">
+                  <h3 className="font-bold text-brand-near-black mb-1">Email</h3>
+                  <p className="text-brand-warm-dark mb-2">
                     For general enquiries and feedback:
                   </p>
                   <a 
                     href="mailto:hello@caloriecalculator.uk" 
-                    className="text-primary-600 hover:underline font-medium"
+                    className="text-brand-dark-green hover:underline font-medium"
                   >
                     hello@caloriecalculator.uk
                   </a>
@@ -52,12 +52,12 @@ export default function ContactPage() {
               </div>
 
               <div className="card p-6 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                  <MessageSquare className="w-6 h-6 text-emerald-600" />
+                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center flex-shrink-0">
+                  <MessageSquare className="w-6 h-6 text-brand-dark-green" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-1">Feedback</h3>
-                  <p className="text-slate-600">
+                  <h3 className="font-bold text-brand-near-black mb-1">Feedback</h3>
+                  <p className="text-brand-warm-dark">
                     We're always looking to improve. If you have suggestions for new features 
                     or improvements to our calculator, please let us know!
                   </p>
@@ -65,12 +65,12 @@ export default function ContactPage() {
               </div>
 
               <div className="card p-6 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-6 h-6 text-amber-600" />
+                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-6 h-6 text-brand-dark-green" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 mb-1">Response Time</h3>
-                  <p className="text-slate-600">
+                  <h3 className="font-bold text-brand-near-black mb-1">Response Time</h3>
+                  <p className="text-brand-warm-dark">
                     We typically respond to emails within 1-2 business days. For urgent matters, 
                     please indicate this in your subject line.
                   </p>
@@ -80,7 +80,7 @@ export default function ContactPage() {
 
             {/* Contact Form */}
             <div className="card p-8">
-              <h2 className="text-2xl font-bold text-slate-900 mb-6">Send us a message</h2>
+              <h2 className="font-display text-4xl md:text-5xl font-black leading-[0.9] text-brand-near-black mb-6">Send us a message</h2>
               <form className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
@@ -135,9 +135,9 @@ export default function ContactPage() {
 
             {/* FAQ Note */}
             <div className="mt-8 text-center">
-              <p className="text-slate-600">
+              <p className="text-brand-warm-dark">
                 Looking for answers? Check out our{' '}
-                <a href="/#faq" className="text-primary-600 hover:underline font-medium">
+                <a href="/#faq" className="text-brand-dark-green hover:underline font-medium">
                   Frequently Asked Questions
                 </a>
               </p>

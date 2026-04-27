@@ -4,6 +4,7 @@ import Script from 'next/script'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { themeConfig } from '@/lib/theme'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -63,6 +64,11 @@ export const metadata: Metadata = {
     description: 'TDEE, BMR, and NHS weight loss targets in one UK‑friendly calculator.',
     images: ['/og-image.png'],
   },
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon.png',
+    apple: '/favicon.png',
+  },
   robots: {
     index: true,
     follow: true,
@@ -87,7 +93,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#111827',
+  themeColor: themeConfig.viewport.themeColor,
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,

@@ -31,29 +31,29 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
-    <section className="section bg-white">
+    <section className="section bg-brand-canvas">
       <div className="container-custom">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
+          <h2 className="font-display text-4xl md:text-5xl font-black leading-[0.9] text-brand-near-black mb-8 text-center">
             Frequently Asked Questions
           </h2>
 
           <div className="space-y-3">
             {faqs.map((faq, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg">
+              <div key={index} className="card">
                 <button
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
                   className="w-full flex items-center justify-between p-4 text-left"
                 >
-                  <span className="font-medium text-gray-900">{faq.question}</span>
+                  <span className="font-medium text-brand-near-black">{faq.question}</span>
                   <ChevronDown className={cn(
-                    "w-5 h-5 text-gray-400 transition-transform",
+                    "w-5 h-5 text-brand-gray transition-transform",
                     openIndex === index && "rotate-180"
                   )} />
                 </button>
                 {openIndex === index && (
                   <div className="px-4 pb-4">
-                    <p className="text-gray-600 text-sm">{faq.answer}</p>
+                    <p className="text-brand-warm-dark text-sm">{faq.answer}</p>
                   </div>
                 )}
               </div>

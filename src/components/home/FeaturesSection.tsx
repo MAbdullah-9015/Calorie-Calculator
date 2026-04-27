@@ -35,13 +35,13 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="section bg-white">
+    <section className="section bg-brand-canvas">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+          <h2 className="font-display text-4xl md:text-5xl font-black leading-[0.9] text-brand-near-black mb-3">
             Why Use Our Calculator?
           </h2>
-          <p className="text-gray-600">
+          <p className="text-brand-warm-dark">
             Built specifically for UK users with NHS guidelines in mind.
           </p>
         </div>
@@ -50,12 +50,12 @@ export function FeaturesSection() {
           {features.map((feature, index) => {
             const Icon = feature.icon
             return (
-              <div key={index} className="p-6 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
-                <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-gray-700" />
+              <div key={index} className="card card-hover p-6">
+                <div className="w-10 h-10 rounded-pill bg-brand-light-mint flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5 text-brand-dark-green" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                <p className="text-sm text-gray-600">{feature.description}</p>
+                <h3 className="font-semibold text-brand-near-black mb-2">{feature.title}</h3>
+                <p className="text-sm text-brand-warm-dark">{feature.description}</p>
               </div>
             )
           })}

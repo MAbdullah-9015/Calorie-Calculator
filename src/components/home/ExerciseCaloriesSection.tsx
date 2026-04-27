@@ -9,19 +9,19 @@ const exercises = [
 
 export function ExerciseCaloriesSection() {
   return (
-    <section className="section bg-gray-50">
+    <section className="section bg-brand-light-surface">
       <div className="container-custom">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Calories Burned by Exercise</h2>
-          <p className="text-gray-600">Estimated calories burned per hour (70kg person).</p>
+          <h2 className="font-display text-4xl md:text-5xl font-black leading-[0.9] text-brand-near-black mb-3">Calories Burned by Exercise</h2>
+          <p className="text-brand-warm-dark">Estimated calories burned per hour (70kg person).</p>
         </div>
 
         <div className="max-w-xl mx-auto">
           <div className="space-y-3">
             {exercises.map((exercise, index) => (
-              <div key={index} className="flex items-center justify-between p-4 bg-white rounded-lg">
-                <span className="text-gray-900">{exercise.name}</span>
-                <span className="font-semibold text-gray-900">{exercise.calories} kcal</span>
+              <div key={index} className="card flex items-center justify-between p-4">
+                <span className="text-brand-near-black">{exercise.name}</span>
+                <span className="font-semibold text-brand-near-black">{exercise.calories} kcal</span>
               </div>
             ))}
           </div>

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import {
   Plus, Pencil, Trash2, Eye, EyeOff, LogIn, LogOut,
-  Save, X, Search, Loader2, FileText, Calendar, Clock, Tag, Star
+  Save, X, Search, Loader2, FileText, Calendar, Star
 } from 'lucide-react'
 import type { BlogPost, BlogCategory } from '@/types/blog'
 import { BLOG_CATEGORIES } from '@/types/blog'
@@ -242,32 +242,32 @@ export default function AdminPage() {
   // Login form
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-100 p-4">
-        <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-light-surface to-brand-canvas p-4">
+        <div className="card p-8 w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <LogIn className="w-8 h-8 text-emerald-600" />
+            <div className="w-16 h-16 bg-brand-wise-green rounded-pill flex items-center justify-center mx-auto mb-4">
+              <LogIn className="w-8 h-8 text-brand-dark-green" />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900">Admin Login</h1>
-            <p className="text-gray-500 mt-2">Enter your password to continue</p>
+            <h1 className="font-display text-4xl font-black leading-[0.9] text-brand-near-black">Admin Login</h1>
+            <p className="text-brand-warm-dark mt-2">Enter your password to continue</p>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+              <label className="label">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                className="input"
                 placeholder="Enter admin password"
               />
-              {authError && <p className="text-red-500 text-sm mt-2">{authError}</p>}
+              {authError && <p className="text-brand-danger text-sm mt-2">{authError}</p>}
             </div>
             <button
               onClick={handleLogin}
-              className="w-full py-3 bg-emerald-600 text-white rounded-xl font-medium hover:bg-emerald-700 transition-colors"
+              className="btn-primary w-full justify-center"
             >
               Login
             </button>
@@ -278,29 +278,29 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-brand-light-surface">
       {/* Notification */}
       {notification && (
         <div className={`fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-lg ${
-          notification.type === 'success' ? 'bg-emerald-500' : 'bg-red-500'
-        } text-white font-medium`}>
+          notification.type === 'success' ? 'bg-brand-positive' : 'bg-brand-danger'
+        } text-brand-canvas font-medium`}>
           {notification.message}
         </div>
       )}
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
+      <header className="bg-brand-canvas border-b border-brand-warm-dark/20 sticky top-0 z-40 shadow-ring">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
-              <h1 className="text-xl font-bold text-gray-900">Blog Admin</h1>
-              <span className="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm rounded-full">
+              <h1 className="font-display text-3xl font-black leading-[0.9] text-brand-near-black">Blog Admin</h1>
+              <span className="px-3 py-1 bg-brand-light-mint text-brand-dark-green text-sm rounded-pill">
                 Firebase
               </span>
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+              className="btn-secondary"
             >
               <LogOut className="w-4 h-4" />
               Logout
@@ -313,10 +313,10 @@ export default function AdminPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Blog Form Modal */}
         {showBlogForm && (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-              <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                <h2 className="text-xl font-bold text-gray-900">
+          <div className="fixed inset-0 bg-brand-near-black/50 flex items-center justify-center z-50 p-4">
+            <div className="bg-brand-canvas rounded-card shadow-ring w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+              <div className="sticky top-0 bg-brand-canvas border-b border-brand-warm-dark/20 px-6 py-4 flex items-center justify-between">
+                <h2 className="font-display text-3xl font-black leading-[0.9] text-brand-near-black">
                   {editingBlog ? 'Edit Blog Post' : 'New Blog Post'}
                 </h2>
                 <button
@@ -324,7 +324,7 @@ export default function AdminPage() {
                     setShowBlogForm(false)
                     resetBlogForm()
                   }}
-                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="p-2 hover:bg-brand-light-mint rounded-pill transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -333,26 +333,26 @@ export default function AdminPage() {
               <div className="p-6 space-y-6">
                 {/* Title */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+                  <label className="label">Title *</label>
                   <input
                     type="text"
                     value={blogForm.title}
                     onChange={(e) => setBlogForm(prev => ({ ...prev, title: e.target.value }))}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    className="input"
                     placeholder="Enter blog title"
                   />
                 </div>
 
                 {/* Slug */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="label">
                     Slug (auto-generated if empty)
                   </label>
                   <input
                     type="text"
                     value={blogForm.slug}
                     onChange={(e) => setBlogForm(prev => ({ ...prev, slug: e.target.value }))}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    className="input"
                     placeholder="url-friendly-slug"
                   />
                 </div>
@@ -360,11 +360,11 @@ export default function AdminPage() {
                 {/* Category & Date */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <label className="label">Category</label>
                     <select
                       value={blogForm.category}
                       onChange={(e) => setBlogForm(prev => ({ ...prev, category: e.target.value as BlogCategory }))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                      className="select"
                     >
                       {BLOG_CATEGORIES.map(cat => (
                         <option key={cat.value} value={cat.value}>{cat.label}</option>
@@ -372,12 +372,12 @@ export default function AdminPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                    <label className="label">Date</label>
                     <input
                       type="date"
                       value={blogForm.date}
                       onChange={(e) => setBlogForm(prev => ({ ...prev, date: e.target.value }))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                      className="input"
                     />
                   </div>
                 </div>
@@ -385,77 +385,77 @@ export default function AdminPage() {
                 {/* Read Time & Author */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Read Time</label>
+                    <label className="label">Read Time</label>
                     <input
                       type="text"
                       value={blogForm.readTime}
                       onChange={(e) => setBlogForm(prev => ({ ...prev, readTime: e.target.value }))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                      className="input"
                       placeholder="5 min read"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Author</label>
+                    <label className="label">Author</label>
                     <input
                       type="text"
                       value={blogForm.author}
                       onChange={(e) => setBlogForm(prev => ({ ...prev, author: e.target.value }))}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                      className="input"
                     />
                   </div>
                 </div>
 
                 {/* Featured Image */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Featured Image URL</label>
+                  <label className="label">Featured Image URL</label>
                   <input
                     type="url"
                     value={blogForm.featuredImage}
                     onChange={(e) => setBlogForm(prev => ({ ...prev, featuredImage: e.target.value }))}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    className="input"
                     placeholder="https://example.com/image.jpg"
                   />
                 </div>
 
                 {/* Excerpt */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Excerpt</label>
+                  <label className="label">Excerpt</label>
                   <textarea
                     value={blogForm.excerpt}
                     onChange={(e) => setBlogForm(prev => ({ ...prev, excerpt: e.target.value }))}
                     rows={3}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                    className="input min-h-[120px] resize-y"
                     placeholder="Brief summary of the post..."
                   />
                 </div>
 
                 {/* Content */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Content (Markdown)</label>
+                  <label className="label">Content (Markdown)</label>
                   <textarea
                     value={blogForm.content}
                     onChange={(e) => setBlogForm(prev => ({ ...prev, content: e.target.value }))}
                     rows={12}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono text-sm"
+                    className="input min-h-[300px] resize-y font-mono text-sm"
                     placeholder="Write your blog content in markdown..."
                   />
                 </div>
 
                 {/* Tags */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Tags</label>
+                  <label className="label">Tags</label>
                   <div className="flex gap-2 mb-2">
                     <input
                       type="text"
                       value={tagInput}
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                      className="input"
                       placeholder="Add a tag"
                     />
                     <button
                       onClick={handleAddTag}
-                      className="px-4 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors"
+                      className="btn-primary"
                     >
                       Add
                     </button>
@@ -464,12 +464,12 @@ export default function AdminPage() {
                     {blogForm.tags.map(tag => (
                       <span
                         key={tag}
-                        className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm"
+                        className="inline-flex items-center gap-1 px-3 py-1 bg-brand-light-mint text-brand-dark-green rounded-pill text-sm"
                       >
                         {tag}
                         <button
                           onClick={() => handleRemoveTag(tag)}
-                          className="hover:text-emerald-900"
+                          className="hover:text-brand-near-black"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -479,26 +479,26 @@ export default function AdminPage() {
                 </div>
 
                 {/* SEO Fields */}
-                <div className="border-t border-gray-200 pt-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">SEO Settings</h3>
+                <div className="border-t border-brand-warm-dark/20 pt-6">
+                  <h3 className="text-lg font-semibold text-brand-near-black mb-4">SEO Settings</h3>
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Meta Title</label>
+                      <label className="label">Meta Title</label>
                       <input
                         type="text"
                         value={blogForm.metaTitle}
                         onChange={(e) => setBlogForm(prev => ({ ...prev, metaTitle: e.target.value }))}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                        className="input"
                         placeholder="SEO title (defaults to post title)"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Meta Description</label>
+                      <label className="label">Meta Description</label>
                       <textarea
                         value={blogForm.metaDescription}
                         onChange={(e) => setBlogForm(prev => ({ ...prev, metaDescription: e.target.value }))}
                         rows={2}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                        className="input min-h-[90px] resize-y"
                         placeholder="SEO description (defaults to excerpt)"
                       />
                     </div>
@@ -512,37 +512,37 @@ export default function AdminPage() {
                       type="checkbox"
                       checked={blogForm.isPublished}
                       onChange={(e) => setBlogForm(prev => ({ ...prev, isPublished: e.target.checked }))}
-                      className="w-5 h-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                      className="w-5 h-5 rounded border-brand-warm-dark/30 text-brand-dark-green focus:ring-brand-wise-green"
                     />
-                    <span className="text-sm font-medium text-gray-700">Published</span>
+                    <span className="text-sm font-medium text-brand-warm-dark">Published</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={blogForm.isFeatured}
                       onChange={(e) => setBlogForm(prev => ({ ...prev, isFeatured: e.target.checked }))}
-                      className="w-5 h-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                      className="w-5 h-5 rounded border-brand-warm-dark/30 text-brand-dark-green focus:ring-brand-wise-green"
                     />
-                    <span className="text-sm font-medium text-gray-700">Featured</span>
+                    <span className="text-sm font-medium text-brand-warm-dark">Featured</span>
                   </label>
                 </div>
               </div>
 
               {/* Form Actions */}
-              <div className="sticky bottom-0 bg-gray-50 border-t border-gray-200 px-6 py-4 flex justify-end gap-3">
+              <div className="sticky bottom-0 bg-brand-light-surface border-t border-brand-warm-dark/20 px-6 py-4 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowBlogForm(false)
                     resetBlogForm()
                   }}
-                  className="px-6 py-2 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-100 transition-colors"
+                  className="btn-outline"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveBlog}
                   disabled={isSaving}
-                  className="flex items-center gap-2 px-6 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                  className="btn-primary disabled:opacity-50"
                 >
                   {isSaving ? (
                     <>
@@ -564,15 +564,15 @@ export default function AdminPage() {
         {/* Blog List Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">Blog Posts</h2>
-            <p className="text-gray-500 mt-1">{blogs.length} total posts</p>
+            <h2 className="font-display text-4xl font-black leading-[0.9] text-brand-near-black">Blog Posts</h2>
+            <p className="text-brand-warm-dark mt-1">{blogs.length} total posts</p>
           </div>
           <button
             onClick={() => {
               resetBlogForm()
               setShowBlogForm(true)
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors"
+            className="btn-primary"
           >
             <Plus className="w-5 h-5" />
             New Post
@@ -580,22 +580,22 @@ export default function AdminPage() {
         </div>
 
         {/* Search and Filter */}
-        <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+        <div className="card p-4 mb-6">
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-gray" />
               <input
                 type="text"
                 value={blogSearchTerm}
                 onChange={(e) => setBlogSearchTerm(e.target.value)}
                 placeholder="Search posts..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                className="input pl-10 py-2"
               />
             </div>
             <select
               value={filterBlogCategory}
               onChange={(e) => setFilterBlogCategory(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              className="select py-2"
             >
               <option value="">All Categories</option>
               {BLOG_CATEGORIES.map(cat => (
@@ -608,59 +608,59 @@ export default function AdminPage() {
         {/* Blog List */}
         {blogsLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+            <Loader2 className="w-8 h-8 animate-spin text-brand-dark-green" />
           </div>
         ) : filteredBlogs.length === 0 ? (
-          <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
-            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No blog posts yet</h3>
-            <p className="text-gray-500 mb-4">Create your first blog post to get started</p>
+          <div className="card p-12 text-center">
+            <FileText className="w-12 h-12 text-brand-gray mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-brand-near-black mb-2">No blog posts yet</h3>
+            <p className="text-brand-warm-dark mb-4">Create your first blog post to get started</p>
             <button
               onClick={() => {
                 resetBlogForm()
                 setShowBlogForm(true)
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
+              className="btn-primary"
             >
               <Plus className="w-4 h-4" />
               Create Post
             </button>
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <div className="card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-50 border-b border-gray-200">
+                <thead className="bg-brand-light-surface border-b border-brand-warm-dark/20">
                   <tr>
-                    <th className="text-left px-6 py-4 text-sm font-semibold text-gray-900">Title</th>
-                    <th className="text-left px-6 py-4 text-sm font-semibold text-gray-900">Category</th>
-                    <th className="text-left px-6 py-4 text-sm font-semibold text-gray-900">Date</th>
-                    <th className="text-left px-6 py-4 text-sm font-semibold text-gray-900">Status</th>
-                    <th className="text-right px-6 py-4 text-sm font-semibold text-gray-900">Actions</th>
+                    <th className="text-left px-6 py-4 text-sm font-semibold text-brand-near-black">Title</th>
+                    <th className="text-left px-6 py-4 text-sm font-semibold text-brand-near-black">Category</th>
+                    <th className="text-left px-6 py-4 text-sm font-semibold text-brand-near-black">Date</th>
+                    <th className="text-left px-6 py-4 text-sm font-semibold text-brand-near-black">Status</th>
+                    <th className="text-right px-6 py-4 text-sm font-semibold text-brand-near-black">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-brand-warm-dark/20">
                   {filteredBlogs.map(blog => (
-                    <tr key={blog.id} className="hover:bg-gray-50">
+                    <tr key={blog.id} className="hover:bg-brand-light-mint/40">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
                           {blog.isFeatured && (
-                            <Star className="w-4 h-4 text-amber-500 fill-amber-500 flex-shrink-0" />
+                            <Star className="w-4 h-4 text-brand-warning fill-brand-warning flex-shrink-0" />
                           )}
                           <div>
-                            <p className="font-medium text-gray-900 line-clamp-1">{blog.title}</p>
-                            <p className="text-sm text-gray-500">/{blog.slug}</p>
+                            <p className="font-medium text-brand-near-black line-clamp-1">{blog.title}</p>
+                            <p className="text-sm text-brand-gray">/{blog.slug}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-6 py-4">
                         <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${
-                          BLOG_CATEGORIES.find(c => c.value === blog.category)?.color || 'bg-gray-100 text-gray-700'
+                          BLOG_CATEGORIES.find(c => c.value === blog.category)?.color || 'bg-brand-light-mint text-brand-dark-green'
                         }`}>
                           {blog.category}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-500">
+                      <td className="px-6 py-4 text-sm text-brand-warm-dark">
                         <div className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" />
                           {blog.date}
@@ -668,7 +668,7 @@ export default function AdminPage() {
                       </td>
                       <td className="px-6 py-4">
                         <span className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full ${
-                          blog.isPublished ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-600'
+                          blog.isPublished ? 'bg-brand-light-mint text-brand-dark-green' : 'bg-brand-light-surface text-brand-warm-dark'
                         }`}>
                           {blog.isPublished ? (
                             <>
@@ -689,8 +689,8 @@ export default function AdminPage() {
                             onClick={() => handleToggleFeatured(blog)}
                             className={`p-2 rounded-lg transition-colors ${
                               blog.isFeatured
-                                ? 'bg-amber-100 text-amber-600 hover:bg-amber-200'
-                                : 'hover:bg-gray-100 text-gray-400 hover:text-gray-600'
+                                ? 'bg-brand-warning/25 text-brand-near-black hover:bg-brand-warning/35'
+                                : 'hover:bg-brand-light-mint text-brand-gray hover:text-brand-dark-green'
                             }`}
                             title={blog.isFeatured ? 'Remove from featured' : 'Add to featured'}
                           >
@@ -700,8 +700,8 @@ export default function AdminPage() {
                             onClick={() => handleTogglePublished(blog)}
                             className={`p-2 rounded-lg transition-colors ${
                               blog.isPublished
-                                ? 'bg-emerald-100 text-emerald-600 hover:bg-emerald-200'
-                                : 'hover:bg-gray-100 text-gray-400 hover:text-gray-600'
+                                ? 'bg-brand-light-mint text-brand-dark-green hover:bg-brand-pastel-green'
+                                : 'hover:bg-brand-light-mint text-brand-gray hover:text-brand-dark-green'
                             }`}
                             title={blog.isPublished ? 'Unpublish' : 'Publish'}
                           >
@@ -709,14 +709,14 @@ export default function AdminPage() {
                           </button>
                           <button
                             onClick={() => handleEditBlog(blog)}
-                            className="p-2 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors"
+                            className="p-2 hover:bg-brand-light-mint text-brand-dark-green rounded-lg transition-colors"
                             title="Edit"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleDeleteBlog(blog.id)}
-                            className="p-2 hover:bg-red-100 text-red-600 rounded-lg transition-colors"
+                            className="p-2 hover:bg-brand-danger/20 text-brand-danger rounded-lg transition-colors"
                             title="Delete"
                           >
                             <Trash2 className="w-4 h-4" />
