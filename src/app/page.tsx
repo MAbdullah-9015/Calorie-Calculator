@@ -29,9 +29,7 @@ export default function HomePage() {
       {/* Calculator */}
       <section className="py-14 md:py-20 bg-brand-light-surface">
         <div className="container-custom">
-          <div className="card p-4 md:p-8">
-            <Calculator />
-          </div>
+          <Calculator />
         </div>
       </section>
 

@@ -23,6 +23,7 @@ const config: Config = {
           'light-mint': themeConfig.colors.lightMint,
           'pastel-green': themeConfig.colors.pastelGreen,
           'warm-dark': themeConfig.colors.warmDark,
+          'warm-light': themeConfig.colors.warmLight,
           gray: themeConfig.colors.gray,
           'light-surface': themeConfig.colors.lightSurface,
           positive: themeConfig.colors.positive,

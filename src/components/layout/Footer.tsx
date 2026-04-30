@@ -3,8 +3,9 @@ import Link from 'next/link'
 const footerLinks = {
   calculator: [
     { href: '/', label: 'Calorie Calculator' },
-    { href: '/#calculator', label: 'BMR Calculator' },
-    { href: '/#calculator', label: 'TDEE Calculator' },
+    { href: '/bmr-calculator', label: 'BMR Calculator' },
+    { href: '/tdee-calculator', label: 'TDEE Calculator' },
+    { href: '/calorie-deficit-calculator', label: 'Calorie Deficit Calculator' },
   ],
   resources: [
     { href: '/blog', label: 'Blog' },
@@ -22,24 +23,24 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-900 text-gray-400">
+    <footer className="bg-brand-near-black text-brand-gray">
       <div className="container-custom py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="text-white font-semibold text-lg">
-              CalorieCalculator<span className="text-gray-500">.uk</span>
+            <Link href="/" className="text-white font-bold text-lg">
+              CalorieCalculator<span className="text-brand-warm-dark">.uk</span>
             </Link>
-            <p className="text-sm mt-3">
+            <p className="text-sm mt-3 text-brand-gray">
               Free UK calorie calculator using NHS guidelines.
             </p>
           </div>
 
           <div>
-            <h4 className="font-medium text-white mb-3 text-sm">Calculator</h4>
+            <h4 className="font-bold text-white mb-3 text-sm">Calculator</h4>
             <ul className="space-y-2">
               {footerLinks.calculator.map((link) => (
                 <li key={link.href + link.label}>
-                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm hover:text-brand-wise-green transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -48,11 +49,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-medium text-white mb-3 text-sm">Resources</h4>
+            <h4 className="font-bold text-white mb-3 text-sm">Resources</h4>
             <ul className="space-y-2">
               {footerLinks.resources.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm hover:text-brand-wise-green transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -61,11 +62,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-medium text-white mb-3 text-sm">Company</h4>
+            <h4 className="font-bold text-white mb-3 text-sm">Company</h4>
             <ul className="space-y-2">
               {footerLinks.company.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm hover:text-brand-wise-green transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -75,11 +76,11 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-gray-800">
+      <div className="border-t border-brand-warm-dark/30">
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-            <p>© {currentYear} CalorieCalculator.uk</p>
-            <p className="text-xs text-center md:text-right max-w-xl">
+            <p className="text-brand-gray">© {currentYear} CalorieCalculator.uk</p>
+            <p className="text-xs text-center md:text-right max-w-xl text-brand-gray">
               This calculator is for educational purposes only. Consult a healthcare professional before making dietary changes.
             </p>
           </div>

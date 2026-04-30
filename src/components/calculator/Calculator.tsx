@@ -1,28 +1,32 @@
 'use client'
 
-import { ChevronRight, ChevronLeft, RotateCcw, User, Ruler, Activity, Zap, TrendingDown, TrendingUp, Scale, Heart, Check } from 'lucide-react'
+import { ChevronRight, ChevronLeft, RotateCcw, User, Ruler, Activity, Zap, TrendingDown, TrendingUp, Scale, Heart, Target, UserCircle } from 'lucide-react'
 import { useCalculator, UnitSystem } from '@/hooks/useCalculator'
 import { cn, ACTIVITY_LEVELS, formatNumber, kcalToKj, buildZigzag, DAYS } from '@/lib/utils'
 import { useState } from 'react'
+import { WhatToDoNext } from './WhatToDoNext'
+import { Stepper } from '../ui/Stepper'
+import { FormInput, FormSelect, FormButtonGroup, FormField } from '../ui/FormComponents'
+import { motion } from 'framer-motion'
 
 function UnitTabs({ value, onChange }: { value: UnitSystem; onChange: (v: UnitSystem) => void }) {
   const tabs: { value: UnitSystem; label: string }[] = [
     { value: 'metric', label: 'Metric' },
-    { value: 'uk', label: 'Stones/Lbs' },
-    { value: 'imperial', label: 'US Units' },
+    { value: 'uk', label: 'UK (St/Lbs)' },
+    { value: 'imperial', label: 'US (Lbs/In)' },
   ]
 
   return (
-    <div className="flex bg-gray-100 rounded-xl p-1.5 mb-6">
+    <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
       {tabs.map((tab) => (
         <button
           key={tab.value}
           onClick={() => onChange(tab.value)}
           className={cn(
-            "flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all duration-200",
+            "py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200",
             value === tab.value
-              ? "bg-white text-emerald-700 shadow-md"
-              : "text-gray-500 hover:text-gray-700"
+              ? "bg-brand-wise-green text-brand-dark-green scale-100"
+              : "bg-brand-light-surface text-brand-warm-dark hover:scale-105 active:scale-95"
           )}
         >
           {tab.label}
@@ -32,68 +36,9 @@ function UnitTabs({ value, onChange }: { value: UnitSystem; onChange: (v: UnitSy
   )
 }
 
-function FormField({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
-  return (
-    <div className="mb-5">
-      <label className="block text-sm font-semibold text-gray-700 mb-2">{label}</label>
-      {children}
-      {error && <p className="mt-2 text-sm text-red-500 flex items-center gap-1"><span className="inline-block w-1 h-1 bg-red-500 rounded-full"></span>{error}</p>}
-    </div>
-  )
-}
 
-function StepIndicator({ currentStep, showResults }: { currentStep: number; showResults: boolean }) {
-  const steps = [
-    { num: 1, label: 'Info', icon: User },
-    { num: 2, label: 'Body', icon: Ruler },
-    { num: 3, label: 'Activity', icon: Activity },
-  ]
 
-  return (
-    <div className="flex items-center justify-between mb-8 px-2">
-      {steps.map((step, index) => {
-        const Icon = step.icon
-        const isActive = currentStep === step.num
-        const isCompleted = currentStep > step.num || showResults
 
-        return (
-          <div key={step.num} className="flex items-center">
-            <div className="flex flex-col items-center">
-              <div
-                className={cn(
-                  "w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 border-2",
-                  isCompleted
-                    ? "bg-emerald-500 border-emerald-500 text-white"
-                    : isActive
-                    ? "bg-emerald-50 border-emerald-500 text-emerald-600"
-                    : "bg-gray-50 border-gray-200 text-gray-400"
-                )}
-              >
-                {isCompleted ? <Check className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
-              </div>
-              <span
-                className={cn(
-                  "text-xs mt-2 font-medium transition-colors",
-                  isActive || isCompleted ? "text-emerald-600" : "text-gray-400"
-                )}
-              >
-                {step.label}
-              </span>
-            </div>
-            {index < steps.length - 1 && (
-              <div
-                className={cn(
-                  "w-16 h-0.5 mx-2 mt-[-20px] transition-colors",
-                  currentStep > step.num || showResults ? "bg-emerald-500" : "bg-gray-200"
-                )}
-              />
-            )}
-          </div>
-        )
-      })}
-    </div>
-  )
-}
 
 export function Calculator() {
   const {
@@ -112,278 +57,250 @@ export function Calculator() {
 
   const [showZigzag, setShowZigzag] = useState(false)
 
+  const steps = [
+    { number: 1, label: 'Basic Info', icon: User },
+    { number: 2, label: 'Measurements', icon: Ruler },
+    { number: 3, label: 'Activity', icon: Activity },
+  ]
+
   return (
-    <div id="calculator" className="max-w-xl mx-auto">
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+    <div id="calculator" className="max-w-3xl mx-auto">
+      <div className="card p-6 sm:p-8 lg:p-12">
         {/* Progress bar */}
-        <div className="h-1.5 bg-gray-100">
-          <div
-            className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500 ease-out"
-            style={{ width: `${showResults ? 100 : (currentStep / 3) * 100}%` }}
+        <div className="h-2 bg-brand-light-surface rounded-full mb-8 sm:mb-10 overflow-hidden">
+          <motion.div
+            className="h-full bg-brand-wise-green rounded-full shadow-sm"
+            initial={{ width: 0 }}
+            animate={{ width: `${showResults ? 100 : (currentStep / 3) * 100}%` }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
           />
         </div>
 
         {!showResults ? (
-          <div className="p-8">
-            <StepIndicator currentStep={currentStep} showResults={showResults} />
+          <div>
+            <Stepper steps={steps} currentStep={currentStep} completed={showResults} />
 
             {currentStep === 1 && (
-              <div className="animate-fadeIn">
-                <div className="text-center mb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 rounded-full mb-4">
-                    <User className="w-8 h-8 text-emerald-600" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Basic Information</h2>
-                  <p className="text-gray-500">Let us get to know you better</p>
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="text-center mb-10">
+                  <h2 className="text-3xl sm:text-4xl font-black text-brand-near-black mb-3">Basic Information</h2>
+                  <p className="text-base sm:text-lg text-brand-warm-dark">Let's start with your details</p>
                 </div>
 
-                <FormField label="Gender">
-                  <div className="grid grid-cols-2 gap-4">
-                    {(['male', 'female'] as const).map((gender) => (
-                      <button
-                        key={gender}
-                        type="button"
-                        onClick={() => updateFormData({ gender })}
-                        className={cn(
-                          "py-4 px-6 rounded-xl border-2 text-base font-semibold transition-all duration-200 capitalize",
-                          formData.gender === gender
-                            ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-md"
-                            : "border-gray-200 text-gray-600 hover:border-emerald-300 hover:bg-emerald-50/50"
-                        )}
-                      >
-                        {gender === 'male' ? '👨 Male' : '👩 Female'}
-                      </button>
-                    ))}
-                  </div>
-                </FormField>
-
-                <FormField label="Age" error={errors.age}>
-                  <input
-                    type="number"
-                    className={cn(
-                      "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                      errors.age
-                        ? "border-red-300 focus:border-red-500 bg-red-50"
-                        : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                    )}
-                    value={formData.age || ''}
-                    onChange={(e) => updateFormData({ age: parseInt(e.target.value) || 0 })}
-                    placeholder="Enter your age"
+                <div className="max-w-md mx-auto space-y-8">
+                  <FormButtonGroup
+                    label="Gender"
+                    value={formData.gender}
+                    onChange={(value) => updateFormData({ gender: value as 'male' | 'female' })}
+                    options={[
+                      { value: 'male', label: 'Male', icon: <User className="w-5 h-5" /> },
+                      { value: 'female', label: 'Female', icon: <User className="w-5 h-5" /> },
+                    ]}
                   />
-                </FormField>
-              </div>
+
+                  <FormInput
+                    label="Age (years)"
+                    value={formData.age}
+                    onChange={(value) => updateFormData({ age: value })}
+                    placeholder="Enter your age"
+                    error={errors.age}
+                    min={15}
+                    max={80}
+                    suffix="years"
+                  />
+                </div>
+              </motion.div>
             )}
 
             {currentStep === 2 && (
-              <div className="animate-fadeIn">
-                <div className="text-center mb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 rounded-full mb-4">
-                    <Ruler className="w-8 h-8 text-emerald-600" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Body Measurements</h2>
-                  <p className="text-gray-500">Enter your height and weight</p>
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="text-center mb-10">
+                  <h2 className="text-3xl sm:text-4xl font-black text-brand-near-black mb-3">Body Measurements</h2>
+                  <p className="text-base sm:text-lg text-brand-warm-dark">Enter your height and weight</p>
                 </div>
 
-                <UnitTabs value={unitSystem} onChange={setUnitSystem} />
+                <div className="max-w-md mx-auto space-y-8">
+                  <UnitTabs value={unitSystem} onChange={setUnitSystem} />
 
-                {unitSystem === 'metric' && (
-                  <>
-                    <FormField label="Height (cm)" error={errors.height}>
-                      <input
-                        type="number"
-                        className={cn(
-                          "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                          errors.height
-                            ? "border-red-300 focus:border-red-500 bg-red-50"
-                            : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                        )}
-                        value={formData.heightCm || ''}
-                        onChange={(e) => updateFormData({ heightCm: parseFloat(e.target.value) || 0 })}
-                        placeholder="e.g. 170"
+                  {unitSystem === 'metric' && (
+                    <>
+                      <FormInput
+                        label="Height"
+                        value={formData.heightCm}
+                        onChange={(value) => updateFormData({ heightCm: value })}
+                        placeholder="170"
+                        error={errors.height}
+                        min={100}
+                        max={250}
+                        suffix="cm"
                       />
-                    </FormField>
-                    <FormField label="Weight (kg)" error={errors.weight}>
-                      <input
-                        type="number"
-                        className={cn(
-                          "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                          errors.weight
-                            ? "border-red-300 focus:border-red-500 bg-red-50"
-                            : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                        )}
-                        value={formData.weightKg || ''}
-                        onChange={(e) => updateFormData({ weightKg: parseFloat(e.target.value) || 0 })}
-                        placeholder="e.g. 70"
+                      <FormInput
+                        label="Weight"
+                        value={formData.weightKg}
+                        onChange={(value) => updateFormData({ weightKg: value })}
+                        placeholder="70"
+                        error={errors.weight}
+                        min={30}
+                        max={300}
+                        suffix="kg"
                       />
-                    </FormField>
-                  </>
-                )}
+                    </>
+                  )}
 
-                {unitSystem === 'uk' && (
-                  <>
-                    <FormField label="Height (cm)" error={errors.height}>
-                      <input
-                        type="number"
-                        className={cn(
-                          "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                          errors.height
-                            ? "border-red-300 focus:border-red-500 bg-red-50"
-                            : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                        )}
-                        value={formData.heightCm || ''}
-                        onChange={(e) => updateFormData({ heightCm: parseFloat(e.target.value) || 0 })}
-                        placeholder="e.g. 170"
+                  {unitSystem === 'uk' && (
+                    <>
+                      <FormInput
+                        label="Height"
+                        value={formData.heightCm}
+                        onChange={(value) => updateFormData({ heightCm: value })}
+                        placeholder="170"
+                        error={errors.height}
+                        min={100}
+                        max={250}
+                        suffix="cm"
                       />
-                    </FormField>
-                    <FormField label="Weight" error={errors.weight}>
                       <div className="grid grid-cols-2 gap-4">
-                        <input
-                          type="number"
-                          className={cn(
-                            "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                            errors.weight
-                              ? "border-red-300 focus:border-red-500 bg-red-50"
-                              : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                          )}
-                          value={formData.weightSt || ''}
-                          onChange={(e) => updateFormData({ weightSt: parseInt(e.target.value) || 0 })}
-                          placeholder="Stones"
+                        <FormInput
+                          label="Weight (Stones)"
+                          value={formData.weightSt}
+                          onChange={(value) => updateFormData({ weightSt: value })}
+                          placeholder="11"
+                          error={errors.weight}
+                          min={5}
+                          max={50}
+                          suffix="st"
                         />
-                        <input
-                          type="number"
-                          className={cn(
-                            "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                            errors.weight
-                              ? "border-red-300 focus:border-red-500 bg-red-50"
-                              : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                          )}
-                          value={formData.weightLbsUk || ''}
-                          onChange={(e) => updateFormData({ weightLbsUk: parseFloat(e.target.value) || 0 })}
-                          placeholder="Pounds"
+                        <FormInput
+                          label="Weight (Pounds)"
+                          value={formData.weightLbsUk}
+                          onChange={(value) => updateFormData({ weightLbsUk: value })}
+                          placeholder="0"
+                          min={0}
+                          max={13}
+                          suffix="lbs"
                         />
                       </div>
-                    </FormField>
-                  </>
-                )}
+                    </>
+                  )}
 
-                {unitSystem === 'imperial' && (
-                  <>
-                    <FormField label="Height" error={errors.height}>
+                  {unitSystem === 'imperial' && (
+                    <>
                       <div className="grid grid-cols-2 gap-4">
-                        <input
-                          type="number"
-                          className={cn(
-                            "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                            errors.height
-                              ? "border-red-300 focus:border-red-500 bg-red-50"
-                              : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                          )}
-                          value={formData.heightFt || ''}
-                          onChange={(e) => updateFormData({ heightFt: parseInt(e.target.value) || 0 })}
-                          placeholder="Feet"
+                        <FormInput
+                          label="Height (Feet)"
+                          value={formData.heightFt}
+                          onChange={(value) => updateFormData({ heightFt: value })}
+                          placeholder="5"
+                          error={errors.height}
+                          min={3}
+                          max={8}
+                          suffix="ft"
                         />
-                        <input
-                          type="number"
-                          className={cn(
-                            "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                            errors.height
-                              ? "border-red-300 focus:border-red-500 bg-red-50"
-                              : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                          )}
-                          value={formData.heightIn || ''}
-                          onChange={(e) => updateFormData({ heightIn: parseInt(e.target.value) || 0 })}
-                          placeholder="Inches"
+                        <FormInput
+                          label="Height (Inches)"
+                          value={formData.heightIn}
+                          onChange={(value) => updateFormData({ heightIn: value })}
+                          placeholder="9"
+                          min={0}
+                          max={11}
+                          suffix="in"
                         />
                       </div>
-                    </FormField>
-                    <FormField label="Weight (lbs)" error={errors.weight}>
-                      <input
-                        type="number"
-                        className={cn(
-                          "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                          errors.weight
-                            ? "border-red-300 focus:border-red-500 bg-red-50"
-                            : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                        )}
-                        value={formData.weightLbs || ''}
-                        onChange={(e) => updateFormData({ weightLbs: parseFloat(e.target.value) || 0 })}
-                        placeholder="e.g. 154"
+                      <FormInput
+                        label="Weight"
+                        value={formData.weightLbs}
+                        onChange={(value) => updateFormData({ weightLbs: value })}
+                        placeholder="154"
+                        error={errors.weight}
+                        min={66}
+                        max={660}
+                        suffix="lbs"
                       />
-                    </FormField>
-                  </>
-                )}
-              </div>
+                    </>
+                  )}
+                </div>
+              </motion.div>
             )}
 
             {currentStep === 3 && (
-              <div className="animate-fadeIn">
-                <div className="text-center mb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-100 rounded-full mb-4">
-                    <Activity className="w-8 h-8 text-emerald-600" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Activity Level</h2>
-                  <p className="text-gray-500">Tell us about your lifestyle</p>
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="text-center mb-10">
+                  <h2 className="text-3xl sm:text-4xl font-black text-brand-near-black mb-3">Activity & Preferences</h2>
+                  <p className="text-base sm:text-lg text-brand-warm-dark">Tell us about your lifestyle</p>
                 </div>
 
-                <FormField label="Activity Level">
-                  <select
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 text-base transition-all duration-200 focus:outline-none focus:border-emerald-500 focus:bg-emerald-50/30 bg-white"
-                    value={formData.activityLevel}
-                    onChange={(e) => updateFormData({ activityLevel: parseFloat(e.target.value) })}
-                  >
-                    {ACTIVITY_LEVELS.map((level) => (
-                      <option key={level.value} value={level.value}>{level.label}</option>
-                    ))}
-                  </select>
-                </FormField>
-
-                <FormField label="BMR Formula">
-                  <select
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 text-base transition-all duration-200 focus:outline-none focus:border-emerald-500 focus:bg-emerald-50/30 bg-white"
-                    value={formData.formula}
-                    onChange={(e) => updateFormData({ formula: e.target.value as 'mifflin' | 'harris' | 'katch' })}
-                  >
-                    <option value="mifflin">Mifflin-St Jeor (recommended)</option>
-                    <option value="harris">Revised Harris-Benedict</option>
-                    <option value="katch">Katch-McArdle</option>
-                  </select>
-                </FormField>
-
-                {formData.formula === 'katch' && (
-                  <FormField label="Body Fat %" error={errors.bodyFat}>
-                    <input
-                      type="number"
-                      className={cn(
-                        "w-full px-4 py-3.5 rounded-xl border-2 text-base transition-all duration-200 focus:outline-none",
-                        errors.bodyFat
-                          ? "border-red-300 focus:border-red-500 bg-red-50"
-                          : "border-gray-200 focus:border-emerald-500 focus:bg-emerald-50/30"
-                      )}
-                      value={formData.bodyFat || ''}
-                      onChange={(e) => updateFormData({ bodyFat: parseFloat(e.target.value) || null })}
-                      placeholder="e.g. 20"
-                    />
+                <div className="max-w-md mx-auto space-y-8">
+                  <FormField label="Activity Level">
+                    <select
+                      className="select"
+                      value={formData.activityLevel}
+                      onChange={(e) => updateFormData({ activityLevel: parseFloat(e.target.value) })}
+                    >
+                      {ACTIVITY_LEVELS.map((level) => (
+                        <option key={level.value} value={level.value}>{level.label}</option>
+                      ))}
+                    </select>
                   </FormField>
-                )}
 
-                <FormField label="Results Unit">
-                  <select
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 text-base transition-all duration-200 focus:outline-none focus:border-emerald-500 focus:bg-emerald-50/30 bg-white"
-                    value={formData.resultUnit}
-                    onChange={(e) => updateFormData({ resultUnit: e.target.value as 'kcal' | 'kJ' })}
-                  >
-                    <option value="kcal">Calories (kcal)</option>
-                    <option value="kJ">Kilojoules (kJ)</option>
-                  </select>
-                </FormField>
-              </div>
+                  <FormField label="BMR Formula">
+                    <select
+                      className="select"
+                      value={formData.formula}
+                      onChange={(e) => updateFormData({ formula: e.target.value as 'mifflin' | 'harris' | 'katch' })}
+                    >
+                      <option value="mifflin">Mifflin-St Jeor (recommended)</option>
+                      <option value="harris">Revised Harris-Benedict</option>
+                      <option value="katch">Katch-McArdle</option>
+                    </select>
+                  </FormField>
+
+                  {formData.formula === 'katch' && (
+                    <FormInput
+                      label="Body Fat Percentage"
+                      value={formData.bodyFat || 0}
+                      onChange={(value) => updateFormData({ bodyFat: value })}
+                      placeholder="20"
+                      error={errors.bodyFat}
+                      min={3}
+                      max={60}
+                      suffix="%"
+                    />
+                  )}
+
+                  <FormField label="Results Unit">
+                    <select
+                      className="select"
+                      value={formData.resultUnit}
+                      onChange={(e) => updateFormData({ resultUnit: e.target.value as 'kcal' | 'kJ' })}
+                    >
+                      <option value="kcal">Calories (kcal)</option>
+                      <option value="kJ">Kilojoules (kJ)</option>
+                    </select>
+                  </FormField>
+                </div>
+              </motion.div>
             )}
 
-            <div className="flex gap-4 mt-8">
+            <div className="flex gap-4 mt-12 max-w-md mx-auto">
               {currentStep > 1 && (
                 <button
                   onClick={prevStep}
-                  className="px-6 py-3.5 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold hover:border-gray-300 hover:bg-gray-50 transition-all duration-200 flex items-center gap-2"
+                  className="px-6 py-4 rounded-xl border-2 border-brand-warm-light text-brand-near-black text-base font-bold hover:bg-brand-light-surface hover:border-brand-warm-dark transition-all duration-200 flex items-center gap-2"
                 >
                   <ChevronLeft className="w-5 h-5" />
                   Back
@@ -391,62 +308,62 @@ export function Calculator() {
               )}
               <button
                 onClick={nextStep}
-                className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40 transition-all duration-200 flex items-center justify-center gap-2"
+                className="flex-1 py-4 px-8 rounded-xl bg-brand-wise-green text-brand-dark-green text-base font-bold hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-brand-wise-green/20"
               >
                 {currentStep === 3 ? (
                   <>
-                    <Zap className="w-5 h-5" />
+                    <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
                     Calculate Now
                   </>
                 ) : (
                   <>
                     Continue
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
                   </>
                 )}
               </button>
             </div>
           </div>
         ) : (
-          <div className="p-8">
+          <div className="p-0 sm:p-4 lg:p-8">
             {results && (
               <>
                 {/* Main Result Card */}
-                <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-8 text-center mb-8 shadow-lg">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4">
-                    <Zap className="w-8 h-8 text-white" />
+                <div className="bg-brand-wise-green rounded-2xl p-6 sm:p-8 text-center mb-6 sm:mb-8">
+                  <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-brand-dark-green/20 rounded-full mb-3 sm:mb-4">
+                    <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-brand-dark-green" />
                   </div>
-                  <p className="text-emerald-100 text-sm font-medium mb-2">Your Daily Calorie Needs</p>
-                  <div className="text-5xl font-bold text-white mb-2">
+                  <p className="text-brand-dark-green text-xs sm:text-sm font-medium mb-2">Your Daily Calorie Needs</p>
+                  <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark-green mb-2">
                     {formatNumber(formData.resultUnit === 'kJ' ? kcalToKj(results.tdee) : results.tdee)}
-                    <span className="text-xl font-normal text-emerald-100 ml-2">
+                    <span className="text-base sm:text-xl font-normal text-brand-dark-green/80 ml-2">
                       {formData.resultUnit === 'kJ' ? 'kJ' : 'kcal'}
                     </span>
                   </div>
-                  <p className="text-emerald-100 text-sm">Total Daily Energy Expenditure (TDEE)</p>
+                  <p className="text-brand-dark-green/80 text-xs sm:text-sm">Total Daily Energy Expenditure (TDEE)</p>
                 </div>
 
                 {/* BMR Card */}
-                <div className="bg-gray-50 rounded-xl p-5 mb-6 flex items-center gap-4">
-                  <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Heart className="w-6 h-6 text-orange-500" />
+                <div className="bg-brand-light-surface rounded-xl p-4 sm:p-5 mb-4 sm:mb-6 flex items-center gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand-light-mint rounded-full flex items-center justify-center flex-shrink-0">
+                    <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-brand-dark-green" />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm text-gray-500 font-medium">Basal Metabolic Rate (BMR)</p>
-                    <p className="text-2xl font-bold text-gray-900">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs sm:text-sm text-brand-warm-dark font-medium">Basal Metabolic Rate (BMR)</p>
+                    <p className="text-xl sm:text-2xl font-bold text-brand-near-black">
                       {formatNumber(formData.resultUnit === 'kJ' ? kcalToKj(results.bmr) : results.bmr)}
-                      <span className="text-sm font-normal text-gray-500 ml-1">{formData.resultUnit}</span>
+                      <span className="text-sm font-normal text-brand-warm-dark ml-1">{formData.resultUnit}</span>
                     </p>
                   </div>
                 </div>
 
                 {/* Goals Section */}
-                <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <Scale className="w-5 h-5 text-emerald-500" />
+                <h3 className="text-base sm:text-lg font-bold text-brand-near-black mb-3 sm:mb-4 flex items-center gap-2">
+                  <Target className="w-5 h-5 text-brand-wise-green" />
                   Calorie Goals
                 </h3>
 
-                <div className="space-y-3 mb-6">
+                <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
                   <ResultRow
                     label="Mild Weight Loss"
                     subtitle="-250 cal/day"
@@ -461,9 +378,9 @@ export function Calculator() {
                     subtitle="-600 cal/day"
                     value={results.nhsLoss}
                     unit={formData.resultUnit}
-                    icon={TrendingDown}
-                    iconColor="text-emerald-500"
-                    bgColor="bg-emerald-50"
+                    icon={Target}
+                    iconColor="text-brand-dark-green"
+                    bgColor="bg-brand-light-mint"
                     highlight
                   />
                   <ResultRow
@@ -487,24 +404,24 @@ export function Calculator() {
                 </div>
 
                 {/* Zigzag Section */}
-                <div className="border-2 border-gray-100 rounded-xl mb-6 overflow-hidden">
+                <div className="border-2 border-brand-warm-light rounded-xl mb-4 sm:mb-6 overflow-hidden">
                   <button
                     onClick={() => setShowZigzag(!showZigzag)}
-                    className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-brand-light-surface transition-colors"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
-                        <Activity className="w-5 h-5 text-amber-600" />
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" />
                       </div>
-                      <div>
-                        <span className="font-semibold text-gray-900 block">Zigzag Calorie Cycling</span>
-                        <span className="text-sm text-gray-500">Alternate higher and lower calorie days</span>
+                      <div className="min-w-0">
+                        <span className="text-sm sm:text-base font-semibold text-brand-near-black block">Zigzag Calorie Cycling</span>
+                        <span className="text-xs sm:text-sm text-brand-warm-dark hidden sm:block">Alternate higher and lower calorie days</span>
                       </div>
                     </div>
-                    <ChevronRight className={cn("w-5 h-5 text-gray-400 transition-transform duration-200", showZigzag && "rotate-90")} />
+                    <ChevronRight className={cn("w-5 h-5 text-brand-gray transition-transform duration-200", showZigzag && "rotate-90")} />
                   </button>
                   {showZigzag && (
-                    <div className="px-5 pb-5">
+                    <div className="px-4 pb-4 sm:px-5 sm:pb-5">
                       <ZigzagTable schedule={buildZigzag(results.nhsLoss, results.tdee, new Set([0, 3, 6]))} unit={formData.resultUnit} />
                     </div>
                   )}
@@ -512,12 +429,14 @@ export function Calculator() {
 
                 <button
                   onClick={reset}
-                  className="w-full py-3.5 px-6 rounded-xl border-2 border-gray-200 text-gray-700 font-semibold hover:border-gray-300 hover:bg-gray-50 transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl border-2 border-brand-warm-light text-brand-near-black text-sm sm:text-base font-semibold hover:bg-brand-light-surface transition-all duration-200 flex items-center justify-center gap-2"
                 >
-                  <RotateCcw className="w-5 h-5" />
+                  <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />
                   Calculate Again
                 </button>
 
+                {/* What to Do Next Section */}
+                <WhatToDoNext />
 
               </>
             )}
@@ -550,22 +469,24 @@ function ResultRow({
   const displayValue = unit === 'kJ' ? kcalToKj(value) : value
   return (
     <div className={cn(
-      "flex items-center gap-4 p-4 rounded-xl transition-all",
-      highlight ? "bg-emerald-50 border-2 border-emerald-200 shadow-sm" : bgColor
+      "flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all",
+      highlight ? "bg-brand-light-mint border-2 border-brand-wise-green" : bgColor
     )}>
-      <div className={cn("w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0", highlight ? "bg-emerald-100" : "bg-white/80")}>
-        <Icon className={cn("w-5 h-5", highlight ? "text-emerald-600" : iconColor)} />
+      <div className={cn("w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0", highlight ? "bg-brand-wise-green/30" : "bg-white/80")}>
+        <Icon className={cn("w-4 h-4 sm:w-5 sm:h-5", highlight ? "text-brand-dark-green" : iconColor)} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className={cn("font-semibold", highlight ? "text-emerald-800" : "text-gray-800")}>{label}</p>
-        <p className={cn("text-sm", highlight ? "text-emerald-600" : "text-gray-500")}>{subtitle}</p>
+        <p className={cn("text-sm sm:text-base font-semibold", highlight ? "text-brand-dark-green" : "text-brand-near-black")}>{label}</p>
+        <p className={cn("text-xs sm:text-sm", highlight ? "text-brand-dark-green/80" : "text-brand-warm-dark")}>{subtitle}</p>
       </div>
-      <div className="text-right">
-        <span className={cn("text-xl font-bold", highlight ? "text-emerald-700" : "text-gray-900")}>
-          {formatNumber(displayValue)}
-        </span>
-        <span className={cn("text-sm ml-1", highlight ? "text-emerald-600" : "text-gray-500")}>{unit}</span>
-        {highlight && <p className="text-xs text-emerald-600 font-medium">Recommended</p>}
+      <div className="text-right flex-shrink-0">
+        <div>
+          <span className={cn("text-base sm:text-xl font-bold", highlight ? "text-brand-dark-green" : "text-brand-near-black")}>
+            {formatNumber(displayValue)}
+          </span>
+          <span className={cn("text-xs sm:text-sm ml-1", highlight ? "text-brand-dark-green/80" : "text-brand-warm-dark")}>{unit}</span>
+        </div>
+        {highlight && <p className="text-xs text-brand-dark-green font-medium mt-0.5">Recommended</p>}
       </div>
     </div>
   )
@@ -573,21 +494,21 @@ function ResultRow({
 
 function ZigzagTable({ schedule, unit }: { schedule: number[]; unit: 'kcal' | 'kJ' }) {
   return (
-    <div className="bg-gray-50 rounded-xl overflow-hidden">
-      <table className="w-full text-sm">
+    <div className="bg-brand-light-surface rounded-xl overflow-hidden">
+      <table className="w-full text-xs sm:text-sm">
         <thead>
-          <tr className="bg-gray-100">
-            <th className="text-left py-3 px-4 font-semibold text-gray-700">Day</th>
-            <th className="text-right py-3 px-4 font-semibold text-gray-700">Calories</th>
+          <tr className="bg-brand-warm-light/30">
+            <th className="text-left py-2 sm:py-3 px-3 sm:px-4 font-semibold text-brand-near-black">Day</th>
+            <th className="text-right py-2 sm:py-3 px-3 sm:px-4 font-semibold text-brand-near-black">Calories</th>
           </tr>
         </thead>
         <tbody>
           {schedule.map((cal, index) => (
-            <tr key={index} className="border-t border-gray-100">
-              <td className="py-3 px-4 text-gray-700 font-medium">{DAYS[index]}</td>
-              <td className="py-3 px-4 text-right font-bold text-gray-900">
+            <tr key={index} className="border-t border-brand-warm-light">
+              <td className="py-2 sm:py-3 px-3 sm:px-4 text-brand-warm-dark font-medium">{DAYS[index]}</td>
+              <td className="py-2 sm:py-3 px-3 sm:px-4 text-right font-bold text-brand-near-black">
                 {formatNumber(unit === 'kJ' ? kcalToKj(cal) : cal)}
-                <span className="font-normal text-gray-500 ml-1">{unit}</span>
+                <span className="font-normal text-brand-warm-dark ml-1">{unit}</span>
               </td>
             </tr>
           ))}

@@ -49,50 +49,34 @@ export function StructuredData() {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How many calories should I eat to lose weight in the UK?",
+          "name": "How many calories should I eat to lose weight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The NHS recommends a daily deficit of 600 calories for sustainable weight loss. For the average UK man, this is approx 1,900 kcal; for women, 1,400 kcal. However, individual needs vary based on activity level and body composition."
+            "text": "The NHS recommends eating about 600 calories less than your maintenance level. For most men, this is around 1,900 kcal/day, and for women about 1,400 kcal/day. Use our calculator for a personalized target."
           }
         },
         {
           "@type": "Question",
-          "name": "What is BMR (Basal Metabolic Rate)?",
+          "name": "What is BMR vs TDEE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "BMR is the number of calories your body burns at complete rest to maintain vital functions like breathing and circulation. It accounts for 60-75% of your daily calorie expenditure."
+            "text": "BMR (Basal Metabolic Rate) is calories burned at rest. TDEE (Total Daily Energy Expenditure) is BMR plus calories from activities. TDEE is what you use for weight management."
           }
         },
         {
           "@type": "Question",
-          "name": "What is TDEE (Total Daily Energy Expenditure)?",
+          "name": "Which BMR formula is best?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TDEE is your BMR plus all calories burned through daily activities, exercise, and digestion. It represents the total calories you burn each day and is the key number for weight management."
+            "text": "Mifflin-St Jeor is most accurate for the general population. Use Katch-McArdle if you know your body fat percentage."
           }
         },
         {
           "@type": "Question",
-          "name": "Which BMR formulas are included?",
+          "name": "How fast should I lose weight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our calculator includes Mifflin–St Jeor (Default and Recommended), Revised Harris–Benedict, and Katch–McArdle formulas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is 1200 calories a day enough?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "1,200 calories per day is generally considered the minimum for women and should not be sustained long-term without medical supervision. The NHS recommends a more moderate deficit of 600 calories below your maintenance level."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How quickly should I lose weight?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The NHS recommends losing 0.5kg to 1kg per week. This is achieved with a daily deficit of about 500-600 calories and is sustainable long-term."
+            "text": "The NHS recommends 0.5-1kg per week. This requires a daily deficit of about 500-600 calories."
           }
         },
         {
@@ -100,16 +84,38 @@ export function StructuredData() {
           "name": "What is zigzag calorie cycling?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zigzag cycling alternates between higher and lower calorie days while keeping your weekly average the same. It can help with diet adherence and training performance."
+            "text": "Alternating between higher and lower calorie days while keeping the weekly average the same. Can help with diet adherence."
           }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to Calculate Your Daily Calorie Needs",
+      "description": "Three simple steps to calculate your personalized calorie plan using our NHS-aligned calculator.",
+      "totalTime": "PT2M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Your Details",
+          "text": "Input your age, gender, height, and weight. You can use Stones/Pounds, Metric (kg/cm), or US units (lbs/inches).",
+          "url": "https://www.caloriecalculator.uk/#calculator"
         },
         {
-          "@type": "Question",
-          "name": "How is this different from US calorie calculators?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "This tool is specifically designed for the UK, offering input options for Stones & Pounds, defaulting to Metric, and utilizing NHS-recommended calorie deficits (600kcal) rather than generic US percentages."
-          }
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Select Activity Level",
+          "text": "Choose your activity level from sedentary to very active. This helps calculate your Total Daily Energy Expenditure (TDEE).",
+          "url": "https://www.caloriecalculator.uk/#calculator"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Get Your Results",
+          "text": "Instantly receive your BMR, TDEE, and personalized calorie targets for weight loss, maintenance, or gain based on NHS guidelines.",
+          "url": "https://www.caloriecalculator.uk/#calculator"
         }
       ]
     },

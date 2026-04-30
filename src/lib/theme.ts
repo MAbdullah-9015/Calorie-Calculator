@@ -32,6 +32,7 @@ export const themeConfig = {
     lightMint: '#e2f6d5',
     pastelGreen: '#cdffad',
     warmDark: '#454745',
+    warmLight: '#d4d6d2',
     gray: '#868685',
     lightSurface: '#e8ebe6',
     positive: '#054d28',
