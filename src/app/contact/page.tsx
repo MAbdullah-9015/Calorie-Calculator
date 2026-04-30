@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { Mail, MessageSquare, Clock, Send } from 'lucide-react'
+import ContactForm from '@/app/contact/ContactForm'
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -43,10 +44,10 @@ export default function ContactPage() {
                     For general enquiries and feedback:
                   </p>
                   <a 
-                    href="mailto:hello@caloriecalculator.uk" 
+                    href="mailto:mabdul9015@gmail.com" 
                     className="text-brand-dark-green hover:underline font-medium"
                   >
-                    hello@caloriecalculator.uk
+                    mabdul9015@gmail.com
                   </a>
                 </div>
               </div>
@@ -81,56 +82,7 @@ export default function ContactPage() {
             {/* Contact Form */}
             <div className="card p-8">
               <h2 className="font-display text-4xl md:text-5xl font-black leading-[0.9] text-brand-near-black mb-6">Send us a message</h2>
-              <form className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="label">Name</label>
-                    <input 
-                      type="text" 
-                      id="name" 
-                      className="input" 
-                      placeholder="Your name"
-                      required 
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="label">Email</label>
-                    <input 
-                      type="email" 
-                      id="email" 
-                      className="input" 
-                      placeholder="your@email.com"
-                      required 
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="subject" className="label">Subject</label>
-                  <select id="subject" className="select">
-                    <option value="">Select a topic</option>
-                    <option value="feedback">General Feedback</option>
-                    <option value="bug">Report a Bug</option>
-                    <option value="feature">Feature Request</option>
-                    <option value="question">Question</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="label">Message</label>
-                  <textarea 
-                    id="message" 
-                    className="input min-h-[150px] resize-y" 
-                    placeholder="Your message..."
-                    required
-                  ></textarea>
-                </div>
-
-                <button type="submit" className="btn-primary w-full justify-center">
-                  Send Message
-                </button>
-              </form>
+              <ContactForm />
             </div>
 
             {/* FAQ Note */}
