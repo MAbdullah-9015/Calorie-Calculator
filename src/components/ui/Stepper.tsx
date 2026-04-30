@@ -40,14 +40,13 @@ export function Stepper({ steps, currentStep, completed = false }: StepperProps)
                   )}
                 >
                   {isCompleted ? (
-                    <Check className="w-7 h-7 sm:w-8 sm:h-8 text-brand-dark-green" strokeWidth={3} />
+                    <Check className="w-7 h-7 sm:w-8 sm:h-8 text-brand-dark-green" />
                   ) : (
                     <Icon
                       className={cn(
                         'w-6 h-6 sm:w-7 sm:h-7',
                         isActive ? 'text-brand-wise-green' : 'text-brand-gray'
                       )}
-                      strokeWidth={2.5}
                     />
                   )}
                 </div>
