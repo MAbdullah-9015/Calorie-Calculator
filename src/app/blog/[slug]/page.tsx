@@ -191,6 +191,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             name="Lety Prendergast"
             title="BSc Nutrition and Food Management, Registered Associate Nutritionist (ANutr)"
             bio="Lety is a first-class graduate in Nutrition and Food Management from the University of West London with practical experience in NHS diabetes education and nutrition copywriting. She is a Registered Associate Nutritionist (ANutr, Registration: 40206) passionate about promoting public health through evidence-based nutrition strategies."
+            avatarUrl="/images/authors/lety-prendergast.png"
             credentialsUrl="https://www.linkedin.com/in/lety-prendergast-anutr-985399201/"
           />
         </div>
