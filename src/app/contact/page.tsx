@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Contact Us',
   description: 'Get in touch with CalorieCalculator.uk. We\'d love to hear your feedback, questions, or suggestions.',
   alternates: {
-    canonical: 'https://www.caloriecalculator.uk/contact/',
+    canonical: 'https://www.caloriecalculator.uk/contact',
   },
 }
 

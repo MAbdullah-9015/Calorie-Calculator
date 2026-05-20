@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'Privacy policy for CalorieCalculator.uk - how we handle your data and protect your privacy.',
   alternates: {
-    canonical: 'https://www.caloriecalculator.uk/privacy/',
+    canonical: 'https://www.caloriecalculator.uk/privacy',
   },
 }
 

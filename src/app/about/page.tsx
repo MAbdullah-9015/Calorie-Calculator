@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'About Us',
   description: 'Learn about CalorieCalculator.uk - the UK\'s most trusted free calorie calculator using NHS guidelines.',
   alternates: {
-    canonical: 'https://www.caloriecalculator.uk/about/',
+    canonical: 'https://www.caloriecalculator.uk/about',
   },
 }
 

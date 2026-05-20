@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Terms of service for using CalorieCalculator.uk - the UK\'s free calorie calculator.',
   alternates: {
-    canonical: 'https://www.caloriecalculator.uk/terms/',
+    canonical: 'https://www.caloriecalculator.uk/terms',
   },
 }
 

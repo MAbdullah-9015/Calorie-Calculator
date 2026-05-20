@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Medical Disclaimer',
   description: 'Medical disclaimer for CalorieCalculator.uk - important information about the limitations of our calorie calculator.',
   alternates: {
-    canonical: 'https://www.caloriecalculator.uk/disclaimer/',
+    canonical: 'https://www.caloriecalculator.uk/disclaimer',
   },
 }
 

@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   title: 'Nutrition & Weight Loss Blog',
   description: 'Expert articles on nutrition, weight loss, and healthy eating for UK residents. Evidence-based tips aligned with NHS guidelines.',
   alternates: {
-    canonical: 'https://www.caloriecalculator.uk/blog/',
+    canonical: 'https://www.caloriecalculator.uk/blog',
   },
   openGraph: {
     title: 'Nutrition & Weight Loss Blog | CalorieCalculator.uk',
     description: 'Expert articles on nutrition, weight loss, and healthy eating for UK residents. Evidence-based tips aligned with NHS guidelines.',
-    url: 'https://www.caloriecalculator.uk/blog/',
+    url: 'https://www.caloriecalculator.uk/blog',
     type: 'website',
   },
 }

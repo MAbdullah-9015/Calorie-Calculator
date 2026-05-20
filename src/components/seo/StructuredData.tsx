@@ -88,23 +88,16 @@ export function StructuredData() {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Calorie Calculator UK",
-      "url": "https://www.caloriecalculator.uk/",
+      "url": "https://www.caloriecalculator.uk",
       "applicationCategory": "HealthApplication",
-      "operatingSystem": "Any",
+      "operatingSystem": "Web",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "GBP"
       },
-      "description": "Free calorie calculator that calculates BMR and TDEE using NHS guidelines. Supports metric and imperial units (stones/lbs). No sign-up required.",
-      "inLanguage": "en-GB",
-      "audience": {
-        "@type": "Audience",
-        "geographicArea": {
-          "@type": "Country",
-          "name": "United Kingdom"
-        }
-      }
+      "description": "Free UK calorie calculator using NHS guidelines. Calculates BMR and TDEE in stones/pounds or metric.",
+      "inLanguage": "en-GB"
     },
     {
       "@context": "https://schema.org",
@@ -115,7 +108,7 @@ export function StructuredData() {
           "name": "How many calories should I eat to lose weight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The NHS recommends eating about 600 calories less than your maintenance level. For most men, this is around 1,900 kcal/day, and for women about 1,400 kcal/day. Use our calculator for a personalized target."
+            "text": "Most adults need a deficit of 500–600 kcal/day from their TDEE. The NHS recommends a 600 kcal daily deficit for safe weight loss of 0.5–1kg per week."
           }
         },
         {
@@ -123,7 +116,7 @@ export function StructuredData() {
           "name": "What is BMR vs TDEE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "BMR (Basal Metabolic Rate) is calories burned at rest. TDEE (Total Daily Energy Expenditure) is BMR plus calories from activities. TDEE is what you use for weight management."
+            "text": "BMR (Basal Metabolic Rate) is the calories your body burns at rest. TDEE (Total Daily Energy Expenditure) adds your activity level on top — it's your true daily calorie burn."
           }
         },
         {
@@ -131,7 +124,7 @@ export function StructuredData() {
           "name": "Which BMR formula is best?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mifflin-St Jeor is most accurate for the general population. Use Katch-McArdle if you know your body fat percentage."
+            "text": "The Mifflin-St Jeor equation is the most accurate for modern populations and is recommended by the Academy of Nutrition and Dietetics."
           }
         },
         {
@@ -139,7 +132,7 @@ export function StructuredData() {
           "name": "How fast should I lose weight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The NHS recommends 0.5-1kg per week. This requires a daily deficit of about 500-600 calories."
+            "text": "The NHS recommends losing 0.5 to 1kg (1–2 lbs) per week. Faster loss risks muscle loss and nutrient deficiencies."
           }
         },
         {
@@ -147,7 +140,7 @@ export function StructuredData() {
           "name": "What is zigzag calorie cycling?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Alternating between higher and lower calorie days while keeping the weekly average the same. Can help with diet adherence."
+            "text": "Zigzag cycling alternates between higher and lower calorie days across the week while keeping the weekly total the same, helping prevent metabolic adaptation."
           }
         }
       ]
