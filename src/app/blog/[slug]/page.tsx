@@ -5,6 +5,7 @@ import { Calendar, Clock, ArrowLeft, Tag, User, FileText } from 'lucide-react'
 import { getPostBySlug, getRelatedPosts } from '@/lib/blogService'
 import { getCategoryColor } from '@/types/blog'
 import { AuthorBio } from '@/components/blog/AuthorBio'
+import { getCanonicalUrl } from '@/lib/canonical'
 
 interface BlogPostPageProps {
   params: { slug: string }
@@ -26,12 +27,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt,
     alternates: {
-      canonical: `https://www.caloriecalculator.uk/blog/${post.slug}/`,
+      canonical: getCanonicalUrl(`/blog/${post.slug}`),
     },
     openGraph: {
       title: post.metaTitle || post.title,
       description: post.metaDescription || post.excerpt,
-      url: `https://www.caloriecalculator.uk/blog/${post.slug}/`,
+      url: getCanonicalUrl(`/blog/${post.slug}`),
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],

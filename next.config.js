@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Enforce no trailing slashes
+  trailingSlash: false,
+  
   // Enable React Strict Mode for better development
   reactStrictMode: true,
   

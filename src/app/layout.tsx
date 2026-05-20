@@ -81,9 +81,9 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://www.caloriecalculator.uk/',
+    canonical: 'https://www.caloriecalculator.uk',
     languages: {
-      'en-GB': 'https://www.caloriecalculator.uk/',
+      'en-GB': 'https://www.caloriecalculator.uk',
     },
   },
   verification: {

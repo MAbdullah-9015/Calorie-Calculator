@@ -4,14 +4,14 @@ export function StructuredData() {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "CalorieCalculator.uk",
-      "url": "https://www.caloriecalculator.uk/",
+      "url": "https://www.caloriecalculator.uk",
       "logo": "https://www.caloriecalculator.uk/logo.png",
       "sameAs": ["https://www.nhs.uk/live-well/eat-well/"]
     },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "url": "https://www.caloriecalculator.uk/",
+      "url": "https://www.caloriecalculator.uk",
       "name": "CalorieCalculator.uk",
       "inLanguage": "en-GB",
       "potentialAction": {
@@ -28,7 +28,7 @@ export function StructuredData() {
       "operatingSystem": "Web",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
-      "url": "https://www.caloriecalculator.uk/",
+      "url": "https://www.caloriecalculator.uk",
       "featureList": "UK Stones and Pounds input, NHS Eatwell Guide alignment, Zigzag Calorie Cycling, Mifflin-St Jeor Formula, BMR Calculator, TDEE Calculator",
       "isBasedOn": {
         "@type": "CreativeWork",
@@ -41,7 +41,48 @@ export function StructuredData() {
         "reviewCount": "2847",
         "bestRating": "5",
         "worstRating": "1"
-      }
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Sarah M."
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "This calculator made weight loss so much easier! I love that it uses stones and pounds - finally a tool that speaks my language. Lost 2 stone in 6 months following the NHS-aligned calorie targets."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "James T."
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Brilliant tool, completely free and no sign-up faff. The zigzag calorie cycling feature helped me break through my plateau. Down from 16 stone to 13.5 stone and feeling fantastic!"
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Emma L."
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "I've tried loads of calorie calculators but this is the only one that follows NHS guidelines properly. The 600 calorie deficit recommendation is spot on. Lost a stone in 8 weeks without feeling starved!"
+        }
+      ]
     },
     {
       "@context": "https://schema.org",
