@@ -45,6 +45,28 @@ export function StructuredData() {
     },
     {
       "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calorie Calculator UK",
+      "url": "https://www.caloriecalculator.uk/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      },
+      "description": "Free calorie calculator that calculates BMR and TDEE using NHS guidelines. Supports metric and imperial units (stones/lbs). No sign-up required.",
+      "inLanguage": "en-GB",
+      "audience": {
+        "@type": "Audience",
+        "geographicArea": {
+          "@type": "Country",
+          "name": "United Kingdom"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
         {

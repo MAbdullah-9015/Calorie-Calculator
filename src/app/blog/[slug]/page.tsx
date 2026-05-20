@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Calendar, Clock, ArrowLeft, Tag, User, FileText } from 'lucide-react'
 import { getPostBySlug, getRelatedPosts } from '@/lib/blogService'
 import { getCategoryColor } from '@/types/blog'
+import { AuthorBio } from '@/components/blog/AuthorBio'
 
 interface BlogPostPageProps {
   params: { slug: string }
@@ -184,6 +185,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             </div>
           )}
+
+          {/* Author Bio */}
+          <AuthorBio 
+            name="Lety Prendergast"
+            title="BSc Nutrition and Food Management, Registered Associate Nutritionist (ANutr)"
+            bio="Lety is a first-class graduate in Nutrition and Food Management from the University of West London with practical experience in NHS diabetes education and nutrition copywriting. She is a Registered Associate Nutritionist (ANutr, Registration: 40206) passionate about promoting public health through evidence-based nutrition strategies."
+            credentialsUrl="https://www.linkedin.com/in/lety-prendergast-anutr-985399201/"
+          />
         </div>
       </div>
 

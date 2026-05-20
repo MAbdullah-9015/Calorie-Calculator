@@ -26,7 +26,7 @@ function docToPost(doc: any): BlogPost {
     readTime: data.readTime || '5 min read',
     date: data.date || new Date().toISOString().split('T')[0],
     featuredImage: data.featuredImage || '',
-    author: data.author || 'CalorieCalculator.uk',
+    author: data.author || 'Lety Prendergast',
     tags: data.tags || [],
     isPublished: data.isPublished ?? false,
     isFeatured: data.isFeatured ?? false,
