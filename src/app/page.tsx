@@ -1,15 +1,15 @@
 import { Metadata } from 'next'
-import { Calculator } from '@/components/calculator/Calculator'
-import { HeroSection } from '@/components/home/HeroSection'
-import { FeaturesSection } from '@/components/home/FeaturesSection'
-import { HowItWorksSection } from '@/components/home/HowItWorksSection'
-import { FoodCaloriesSection } from '@/components/home/FoodCaloriesSection'
-import { ExerciseCaloriesSection } from '@/components/home/ExerciseCaloriesSection'
-import { FAQSection } from '@/components/home/FAQSection'
-import { FormulasSection } from '@/components/home/FormulasSection'
-import { NHSTipsSection } from '@/components/home/NHSTipsSection'
-import { TestimonialsSection } from '@/components/home/TestimonialsSection'
-import { CTASection } from '@/components/home/CTASection'
+import { HeroSectionNew } from '@/components/home/HeroSectionNew'
+import { TrustStrip } from '@/components/home/TrustStrip'
+import { HowItWorksCompact } from '@/components/home/HowItWorksCompact'
+import { ResultsExplanation } from '@/components/home/ResultsExplanation'
+import { FoodCaloriesCompact } from '@/components/home/FoodCaloriesCompact'
+import { ExerciseCaloriesCompact } from '@/components/home/ExerciseCaloriesCompact'
+import { TestimonialsCompact } from '@/components/home/TestimonialsCompact'
+import { FormulasAccordion } from '@/components/home/FormulasAccordion'
+import { NHSTipsCompact } from '@/components/home/NHSTipsCompact'
+import { FAQSectionCompact } from '@/components/home/FAQSectionCompact'
+import { FinalCTA } from '@/components/home/FinalCTA'
 import { StructuredData } from '@/components/seo/StructuredData'
 
 export const metadata: Metadata = {
@@ -25,25 +25,38 @@ export default function HomePage() {
     <>
       <StructuredData />
       
-      <HeroSection />
+      {/* Hero with Calculator */}
+      <HeroSectionNew />
 
-      {/* Calculator */}
-      <section className="py-14 md:py-20 bg-brand-light-surface">
-        <div className="container-custom">
-          <Calculator />
-        </div>
-      </section>
+      {/* Trust Strip */}
+      <TrustStrip />
 
-      <FeaturesSection />
-      <HowItWorksSection />
-      <FoodCaloriesSection />
+      {/* How It Works */}
+      <HowItWorksCompact />
+
+      {/* Results Explanation */}
+      <ResultsExplanation />
+
+      {/* Food Calories */}
+      <FoodCaloriesCompact />
       
-      <ExerciseCaloriesSection />
-      <TestimonialsSection />
-      <FAQSection />
-      <FormulasSection />
-      <NHSTipsSection />
-      <CTASection />
+      {/* Exercise Calories */}
+      <ExerciseCaloriesCompact />
+
+      {/* Testimonials */}
+      <TestimonialsCompact />
+
+      {/* BMR Formulas */}
+      <FormulasAccordion />
+
+      {/* NHS Tips */}
+      <NHSTipsCompact />
+
+      {/* FAQ */}
+      <FAQSectionCompact />
+
+      {/* Final CTA */}
+      <FinalCTA />
     </>
   )
 }

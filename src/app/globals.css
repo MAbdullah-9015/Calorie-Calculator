@@ -20,7 +20,7 @@
 @layer components {
   /* Card styles */
   .card {
-    @apply bg-brand-canvas rounded-card border border-brand-warm-dark/20 shadow-ring;
+    @apply bg-brand-canvas rounded-card border border-brand-warm-light shadow-sm;
   }
 
   .card-hover {
@@ -47,9 +47,9 @@
 
   /* Input styles */
   .input {
-    @apply w-full px-4 py-3.5 text-base bg-brand-canvas border border-brand-warm-dark/20 rounded-input;
+    @apply w-full px-3 py-2.5 text-sm bg-brand-canvas border border-brand-warm-light rounded-input;
     @apply transition-all duration-200 placeholder:text-brand-gray;
-    @apply focus:outline-none focus:border-brand-near-black focus:ring-1 focus:ring-brand-warm-dark/50 focus:bg-brand-canvas;
+    @apply focus:outline-none focus:border-brand-dark-green focus:ring-1 focus:ring-brand-dark-green/30 focus:bg-brand-canvas;
   }
   
   .input-error {
@@ -66,12 +66,12 @@
   
   /* Form label */
   .label {
-    @apply block text-sm font-semibold text-brand-warm-dark mb-2;
+    @apply block text-xs sm:text-sm font-semibold text-brand-warm-dark mb-1.5;
   }
 
   /* Section */
   .section {
-    @apply py-16 md:py-24;
+    @apply py-12 md:py-16;
   }
 
   /* Container */
@@ -108,6 +108,83 @@
 
   .prose li {
     @apply text-brand-warm-dark pl-2;
+  }
+
+  /* Article content styling */
+  .article-content {
+    @apply text-base;
+  }
+
+  .article-content h1 {
+    @apply text-2xl font-bold text-brand-near-black mt-8 mb-4;
+  }
+
+  .article-content h2 {
+    @apply text-xl font-bold text-brand-near-black mt-8 mb-3;
+  }
+
+  .article-content h3 {
+    @apply text-lg font-bold text-brand-near-black mt-6 mb-3;
+  }
+
+  .article-content p {
+    @apply mb-4 text-brand-warm-dark leading-relaxed;
+  }
+
+  .article-content ul {
+    @apply space-y-2 my-4 list-disc;
+  }
+
+  .article-content ol {
+    @apply space-y-2 my-4 list-decimal;
+  }
+
+  .article-content li {
+    @apply ml-5 text-brand-warm-dark leading-relaxed;
+  }
+
+  .article-content a {
+    @apply text-brand-dark-green hover:underline font-medium;
+  }
+
+  .article-content strong {
+    @apply font-semibold text-brand-near-black;
+  }
+
+  .article-content blockquote {
+    @apply border-l-4 border-brand-wise-green pl-4 py-3 my-4 bg-brand-light-mint/50 italic text-brand-warm-dark rounded-r;
+  }
+
+  .article-content code {
+    @apply bg-brand-light-mint text-brand-dark-green px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  .article-content pre {
+    @apply bg-brand-near-black text-brand-light-mint p-4 rounded-lg overflow-x-auto my-4;
+  }
+
+  .article-content pre code {
+    @apply bg-transparent text-brand-light-mint p-0;
+  }
+
+  .article-content hr {
+    @apply my-6 border-brand-warm-light;
+  }
+
+  .article-content img {
+    @apply rounded-lg my-6 w-full;
+  }
+
+  .article-content table {
+    @apply w-full my-6 border-collapse;
+  }
+
+  .article-content th {
+    @apply bg-brand-light-surface text-brand-near-black font-semibold text-left p-3 border border-brand-warm-light;
+  }
+
+  .article-content td {
+    @apply text-brand-warm-dark p-3 border border-brand-warm-light;
   }
 }
 

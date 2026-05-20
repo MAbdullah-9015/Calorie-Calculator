@@ -1,10 +1,11 @@
 import { Metadata } from 'next'
 import { Mail, MessageSquare, Clock, Send } from 'lucide-react'
 import ContactForm from '@/app/contact/ContactForm'
+import { CompactPageHero } from '@/components/layout/CompactPageComponents'
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Get in touch with CalorieCalculator.uk. We\'d love to hear your feedback, questions, or suggestions.',
+  title: 'Contact Us | CalorieCalculator.uk',
+  description: 'Get in touch with CalorieCalculator.uk. We\'d love to hear your feedback, questions, or suggestions about our calorie calculator.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk/contact',
   },
@@ -13,81 +14,69 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="page-hero">
-        <div className="container-custom text-center relative z-10">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-wise-green rounded-pill mb-6">
-            <Send className="w-10 h-10 text-brand-dark-green" />
-          </div>
-          <h1 className="font-display text-5xl md:text-7xl font-black leading-[0.85] text-brand-canvas mb-6 tracking-tight">
-            Contact Us
-          </h1>
-          <p className="text-xl md:text-2xl text-brand-light-mint max-w-3xl mx-auto leading-relaxed">
-            Have questions, feedback, or suggestions? We would love to hear from you.
-          </p>
-        </div>
-      </section>
+      <CompactPageHero
+        icon={Send}
+        title="Contact Us"
+        description="Have questions, feedback, or suggestions? We'd love to hear from you."
+      />
 
-      {/* Content */}
-      <section className="section bg-brand-canvas">
+      <section className="py-8 bg-brand-canvas">
         <div className="container-custom">
           <div className="max-w-2xl mx-auto">
-            {/* Contact Info Cards */}
-            <div className="grid gap-6 mb-12">
-              <div className="card p-6 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-6 h-6 text-brand-dark-green" />
+            {/* Contact Info */}
+            <div className="grid gap-3 mb-6">
+              <div className="card p-4 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-full bg-brand-light-mint flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-5 h-5 text-brand-dark-green" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-brand-near-black mb-1">Email</h3>
-                  <p className="text-brand-warm-dark mb-2">
+                  <h3 className="text-sm font-bold text-brand-near-black mb-1">Email</h3>
+                  <p className="text-xs text-brand-warm-dark mb-1">
                     For general enquiries and feedback:
                   </p>
                   <a 
                     href="mailto:mabdul9015@gmail.com" 
-                    className="text-brand-dark-green hover:underline font-medium"
+                    className="text-sm text-brand-dark-green hover:underline font-medium"
                   >
                     mabdul9015@gmail.com
                   </a>
                 </div>
               </div>
 
-              <div className="card p-6 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center flex-shrink-0">
-                  <MessageSquare className="w-6 h-6 text-brand-dark-green" />
+              <div className="card p-4 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-full bg-brand-light-mint flex items-center justify-center flex-shrink-0">
+                  <MessageSquare className="w-5 h-5 text-brand-dark-green" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-brand-near-black mb-1">Feedback</h3>
-                  <p className="text-brand-warm-dark">
-                    We're always looking to improve. If you have suggestions for new features 
-                    or improvements to our calculator, please let us know!
+                  <h3 className="text-sm font-bold text-brand-near-black mb-1">Feedback</h3>
+                  <p className="text-xs text-brand-warm-dark">
+                    We're always looking to improve. If you have suggestions for new features or improvements, please let us know!
                   </p>
                 </div>
               </div>
 
-              <div className="card p-6 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-pill bg-brand-light-mint flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-6 h-6 text-brand-dark-green" />
+              <div className="card p-4 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-full bg-brand-light-mint flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-5 h-5 text-brand-dark-green" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-brand-near-black mb-1">Response Time</h3>
-                  <p className="text-brand-warm-dark">
-                    We typically respond to emails within 1-2 business days. For urgent matters, 
-                    please indicate this in your subject line.
+                  <h3 className="text-sm font-bold text-brand-near-black mb-1">Response Time</h3>
+                  <p className="text-xs text-brand-warm-dark">
+                    We typically respond within 1-2 business days. For urgent matters, please indicate this in your subject line.
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Contact Form */}
-            <div className="card p-8">
-              <h2 className="font-display text-4xl md:text-5xl font-black leading-[0.9] text-brand-near-black mb-6">Send us a message</h2>
+            <div className="card p-5">
+              <h2 className="text-xl font-bold text-brand-near-black mb-4">Send us a message</h2>
               <ContactForm />
             </div>
 
             {/* FAQ Note */}
-            <div className="mt-8 text-center">
-              <p className="text-brand-warm-dark">
+            <div className="mt-6 text-center">
+              <p className="text-sm text-brand-warm-dark">
                 Looking for answers? Check out our{' '}
                 <a href="/#faq" className="text-brand-dark-green hover:underline font-medium">
                   Frequently Asked Questions

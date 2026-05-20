@@ -17,7 +17,7 @@ interface StepperProps {
 
 export function Stepper({ steps, currentStep, completed = false }: StepperProps) {
   return (
-    <div className="w-full mb-10 sm:mb-12">
+    <div className="w-full mb-6 sm:mb-8">
       <div className="flex items-center justify-center relative max-w-xl mx-auto">
         {steps.map((step, index) => {
           const Icon = step.icon
@@ -31,7 +31,7 @@ export function Stepper({ steps, currentStep, completed = false }: StepperProps)
               <div className="relative flex flex-col items-center w-full">
                 <div
                   className={cn(
-                    'w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center transition-all duration-300 border-3 relative z-10 shadow-md',
+                    'w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all duration-300 border-2 relative z-10 shadow-sm',
                     isCompleted
                       ? 'bg-brand-wise-green border-brand-wise-green scale-100'
                       : isActive
@@ -40,11 +40,11 @@ export function Stepper({ steps, currentStep, completed = false }: StepperProps)
                   )}
                 >
                   {isCompleted ? (
-                    <Check className="w-7 h-7 sm:w-8 sm:h-8 text-brand-dark-green" />
+                    <Check className="w-6 h-6 sm:w-7 sm:h-7 text-brand-dark-green" />
                   ) : (
                     <Icon
                       className={cn(
-                        'w-6 h-6 sm:w-7 sm:h-7',
+                        'w-5 h-5 sm:w-6 sm:h-6',
                         isActive ? 'text-brand-wise-green' : 'text-brand-gray'
                       )}
                     />
@@ -54,7 +54,7 @@ export function Stepper({ steps, currentStep, completed = false }: StepperProps)
                 {/* Label */}
                 <span
                   className={cn(
-                    'text-xs sm:text-sm font-bold mt-2.5 sm:mt-3 whitespace-nowrap text-center',
+                    'text-xs sm:text-sm font-semibold mt-2 sm:mt-2.5 whitespace-nowrap text-center',
                     isActive || isCompleted
                       ? 'text-brand-near-black'
                       : 'text-brand-gray'

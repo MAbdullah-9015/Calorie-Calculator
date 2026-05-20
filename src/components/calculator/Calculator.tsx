@@ -17,13 +17,13 @@ function UnitTabs({ value, onChange }: { value: UnitSystem; onChange: (v: UnitSy
   ]
 
   return (
-    <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+    <div className="grid grid-cols-3 gap-2 mb-4">
       {tabs.map((tab) => (
         <button
           key={tab.value}
           onClick={() => onChange(tab.value)}
           className={cn(
-            "py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200",
+            "py-2 px-2 sm:px-3 rounded-lg text-xs font-semibold transition-all duration-200",
             value === tab.value
               ? "bg-brand-wise-green text-brand-dark-green scale-100"
               : "bg-brand-light-surface text-brand-warm-dark hover:scale-105 active:scale-95"
@@ -64,10 +64,10 @@ export function Calculator() {
   ]
 
   return (
-    <div id="calculator" className="max-w-3xl mx-auto">
-      <div className="card p-6 sm:p-8 lg:p-12">
+    <div id="calculator" className="w-full">
+      <div className="card p-4 sm:p-5 lg:p-6">
         {/* Progress bar */}
-        <div className="h-2 bg-brand-light-surface rounded-full mb-8 sm:mb-10 overflow-hidden">
+        <div className="h-1.5 bg-brand-light-surface rounded-full mb-5 sm:mb-6 overflow-hidden">
           <motion.div
             className="h-full bg-brand-wise-green rounded-full shadow-sm"
             initial={{ width: 0 }}
@@ -87,12 +87,12 @@ export function Calculator() {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-center mb-10">
-                  <h2 className="text-3xl sm:text-4xl font-black text-brand-near-black mb-3">Basic Information</h2>
-                  <p className="text-base sm:text-lg text-brand-warm-dark">Let's start with your details</p>
+                <div className="text-center mb-5">
+                  <h2 className="text-xl sm:text-2xl font-black text-brand-near-black mb-1.5">Basic Information</h2>
+                  <p className="text-xs sm:text-sm text-brand-warm-dark">Let's start with your details</p>
                 </div>
 
-                <div className="max-w-md mx-auto space-y-8">
+                <div className="max-w-md mx-auto space-y-4">
                   <FormButtonGroup
                     label="Gender"
                     value={formData.gender}
@@ -124,12 +124,12 @@ export function Calculator() {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-center mb-10">
-                  <h2 className="text-3xl sm:text-4xl font-black text-brand-near-black mb-3">Body Measurements</h2>
-                  <p className="text-base sm:text-lg text-brand-warm-dark">Enter your height and weight</p>
+                <div className="text-center mb-5">
+                  <h2 className="text-xl sm:text-2xl font-black text-brand-near-black mb-1.5">Body Measurements</h2>
+                  <p className="text-xs sm:text-sm text-brand-warm-dark">Enter your height and weight</p>
                 </div>
 
-                <div className="max-w-md mx-auto space-y-8">
+                <div className="max-w-md mx-auto space-y-4">
                   <UnitTabs value={unitSystem} onChange={setUnitSystem} />
 
                   {unitSystem === 'metric' && (
@@ -239,12 +239,12 @@ export function Calculator() {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-center mb-10">
-                  <h2 className="text-3xl sm:text-4xl font-black text-brand-near-black mb-3">Activity & Preferences</h2>
-                  <p className="text-base sm:text-lg text-brand-warm-dark">Tell us about your lifestyle</p>
+                <div className="text-center mb-5">
+                  <h2 className="text-xl sm:text-2xl font-black text-brand-near-black mb-1.5">Activity & Preferences</h2>
+                  <p className="text-xs sm:text-sm text-brand-warm-dark">Tell us about your lifestyle</p>
                 </div>
 
-                <div className="max-w-md mx-auto space-y-8">
+                <div className="max-w-md mx-auto space-y-4">
                   <FormField label="Activity Level">
                     <select
                       className="select"
@@ -296,74 +296,74 @@ export function Calculator() {
               </motion.div>
             )}
 
-            <div className="flex gap-4 mt-12 max-w-md mx-auto">
+            <div className="flex gap-2.5 mt-6 max-w-md mx-auto">
               {currentStep > 1 && (
                 <button
                   onClick={prevStep}
-                  className="px-6 py-4 rounded-xl border-2 border-brand-warm-light text-brand-near-black text-base font-bold hover:bg-brand-light-surface hover:border-brand-warm-dark transition-all duration-200 flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-lg border-2 border-brand-warm-light text-brand-near-black text-xs sm:text-sm font-bold hover:bg-brand-light-surface hover:border-brand-warm-dark transition-all duration-200 flex items-center gap-1.5"
                 >
-                  <ChevronLeft className="w-5 h-5" />
+                  <ChevronLeft className="w-4 h-4" />
                   Back
                 </button>
               )}
               <button
                 onClick={nextStep}
-                className="flex-1 py-4 px-8 rounded-xl bg-brand-wise-green text-brand-dark-green text-base font-bold hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-brand-wise-green/20"
+                className="flex-1 py-2.5 px-5 rounded-lg bg-brand-wise-green text-brand-dark-green text-xs sm:text-sm font-bold hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-1.5 shadow-lg shadow-brand-wise-green/20"
               >
                 {currentStep === 3 ? (
                   <>
-                    <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <Zap className="w-4 h-4" />
                     Calculate Now
                   </>
                 ) : (
                   <>
                     Continue
-                    <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <ChevronRight className="w-4 h-4" />
                   </>
                 )}
               </button>
             </div>
           </div>
         ) : (
-          <div className="p-0 sm:p-4 lg:p-8">
+          <div className="p-0 sm:p-1 lg:p-2">
             {results && (
               <>
                 {/* Main Result Card */}
-                <div className="bg-brand-wise-green rounded-2xl p-6 sm:p-8 text-center mb-6 sm:mb-8">
-                  <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-brand-dark-green/20 rounded-full mb-3 sm:mb-4">
-                    <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-brand-dark-green" />
+                <div className="bg-brand-wise-green rounded-xl p-5 sm:p-6 text-center mb-4 sm:mb-5">
+                  <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-brand-dark-green/20 rounded-full mb-2 sm:mb-3">
+                    <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-brand-dark-green" />
                   </div>
-                  <p className="text-brand-dark-green text-xs sm:text-sm font-medium mb-2">Your Daily Calorie Needs</p>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark-green mb-2">
+                  <p className="text-brand-dark-green text-xs font-medium mb-1.5">Your Daily Calorie Needs</p>
+                  <div className="text-3xl sm:text-4xl font-bold text-brand-dark-green mb-1.5">
                     {formatNumber(formData.resultUnit === 'kJ' ? kcalToKj(results.tdee) : results.tdee)}
-                    <span className="text-base sm:text-xl font-normal text-brand-dark-green/80 ml-2">
+                    <span className="text-base sm:text-lg font-normal text-brand-dark-green/80 ml-1.5">
                       {formData.resultUnit === 'kJ' ? 'kJ' : 'kcal'}
                     </span>
                   </div>
-                  <p className="text-brand-dark-green/80 text-xs sm:text-sm">Total Daily Energy Expenditure (TDEE)</p>
+                  <p className="text-brand-dark-green/80 text-xs">Total Daily Energy Expenditure (TDEE)</p>
                 </div>
 
                 {/* BMR Card */}
-                <div className="bg-brand-light-surface rounded-xl p-4 sm:p-5 mb-4 sm:mb-6 flex items-center gap-3 sm:gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand-light-mint rounded-full flex items-center justify-center flex-shrink-0">
-                    <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-brand-dark-green" />
+                <div className="bg-brand-light-surface rounded-lg p-3.5 sm:p-4 mb-3.5 sm:mb-4 flex items-center gap-2.5 sm:gap-3">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-brand-light-mint rounded-full flex items-center justify-center flex-shrink-0">
+                    <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-brand-dark-green" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm text-brand-warm-dark font-medium">Basal Metabolic Rate (BMR)</p>
-                    <p className="text-xl sm:text-2xl font-bold text-brand-near-black">
+                    <p className="text-xs text-brand-warm-dark font-medium">Basal Metabolic Rate (BMR)</p>
+                    <p className="text-lg sm:text-xl font-bold text-brand-near-black">
                       {formatNumber(formData.resultUnit === 'kJ' ? kcalToKj(results.bmr) : results.bmr)}
-                      <span className="text-sm font-normal text-brand-warm-dark ml-1">{formData.resultUnit}</span>
+                      <span className="text-xs font-normal text-brand-warm-dark ml-1">{formData.resultUnit}</span>
                     </p>
                   </div>
                 </div>
 
                 {/* Goals Section */}
-                <h3 className="text-base sm:text-lg font-bold text-brand-near-black mb-3 sm:mb-4 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-brand-wise-green" />
+                <h3 className="text-sm sm:text-base font-bold text-brand-near-black mb-2.5 sm:mb-3 flex items-center gap-1.5">
+                  <Target className="w-4 h-4 text-brand-wise-green" />
                   Calorie Goals
                 </h3>
 
-                <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
+                <div className="space-y-2 mb-3.5 sm:mb-4">
                   <ResultRow
                     label="Mild Weight Loss"
                     subtitle="-250 cal/day"
@@ -404,24 +404,24 @@ export function Calculator() {
                 </div>
 
                 {/* Zigzag Section */}
-                <div className="border-2 border-brand-warm-light rounded-xl mb-4 sm:mb-6 overflow-hidden">
+                <div className="border-2 border-brand-warm-light rounded-lg mb-3.5 sm:mb-4 overflow-hidden">
                   <button
                     onClick={() => setShowZigzag(!showZigzag)}
-                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-brand-light-surface transition-colors"
+                    className="w-full flex items-center justify-between p-3.5 sm:p-4 text-left hover:bg-brand-light-surface transition-colors"
                   >
-                    <div className="flex items-center gap-2 sm:gap-3">
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" />
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-sm sm:text-base font-semibold text-brand-near-black block">Zigzag Calorie Cycling</span>
-                        <span className="text-xs sm:text-sm text-brand-warm-dark hidden sm:block">Alternate higher and lower calorie days</span>
+                        <span className="text-xs sm:text-sm font-semibold text-brand-near-black block">Zigzag Calorie Cycling</span>
+                        <span className="text-xs text-brand-warm-dark hidden sm:block">Alternate higher and lower calorie days</span>
                       </div>
                     </div>
-                    <ChevronRight className={cn("w-5 h-5 text-brand-gray transition-transform duration-200", showZigzag && "rotate-90")} />
+                    <ChevronRight className={cn("w-4 h-4 text-brand-gray transition-transform duration-200", showZigzag && "rotate-90")} />
                   </button>
                   {showZigzag && (
-                    <div className="px-4 pb-4 sm:px-5 sm:pb-5">
+                    <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4">
                       <ZigzagTable schedule={buildZigzag(results.nhsLoss, results.tdee, new Set([0, 3, 6]))} unit={formData.resultUnit} />
                     </div>
                   )}
@@ -429,9 +429,9 @@ export function Calculator() {
 
                 <button
                   onClick={reset}
-                  className="w-full py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl border-2 border-brand-warm-light text-brand-near-black text-sm sm:text-base font-semibold hover:bg-brand-light-surface transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full py-2.5 sm:py-3 px-4 rounded-lg border-2 border-brand-warm-light text-brand-near-black text-xs sm:text-sm font-semibold hover:bg-brand-light-surface transition-all duration-200 flex items-center justify-center gap-1.5"
                 >
-                  <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <RotateCcw className="w-4 h-4" />
                   Calculate Again
                 </button>
 

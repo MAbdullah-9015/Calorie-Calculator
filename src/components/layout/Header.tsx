@@ -17,22 +17,22 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-warm-light shadow-sm">
       <div className="container-custom">
-        <nav className="flex items-center justify-between h-18 py-4">
+        <nav className="flex items-center justify-between h-16 py-3">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 overflow-hidden">
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="w-9 h-9 overflow-hidden">
               <Image
                 src="/logo.png"
                 alt="CalorieCalculator.uk logo"
-                width={40}
-                height={40}
+                width={36}
+                height={36}
                 className="w-full h-full object-cover"
                 priority
               />
             </div>
-            <span className="font-bold text-gray-900 text-lg leading-tight">Calorie Calculator</span>
+            <span className="font-bold text-brand-near-black text-base leading-tight">Calorie Calculator</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -41,7 +41,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all"
+                className="px-3 py-2 text-sm font-medium text-brand-warm-dark hover:text-brand-dark-green hover:bg-brand-light-mint rounded-lg transition-all"
               >
                 {link.label}
               </Link>
@@ -50,7 +50,7 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Link href="/#calculator" className="btn-primary text-sm">
+            <Link href="/#calculator" className="btn-primary text-sm py-2 px-4">
               <Calculator className="w-4 h-4" />
               Calculate Now
             </Link>
@@ -59,7 +59,7 @@ export function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 -mr-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+            className="md:hidden p-2 -mr-2 text-brand-warm-dark hover:text-brand-near-black hover:bg-brand-light-surface rounded-lg transition-colors"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -69,14 +69,14 @@ export function Header() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden border-t border-gray-200 bg-white shadow-lg">
-          <div className="container-custom py-4 space-y-1">
+        <div className="md:hidden border-t border-brand-warm-light bg-white shadow-lg">
+          <div className="container-custom py-3 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-4 py-3 text-gray-700 font-medium hover:text-emerald-600 hover:bg-emerald-50 rounded-xl transition-colors"
+                className="block px-4 py-2.5 text-brand-warm-dark font-medium hover:text-brand-dark-green hover:bg-brand-light-mint rounded-lg transition-colors"
               >
                 {link.label}
               </Link>
