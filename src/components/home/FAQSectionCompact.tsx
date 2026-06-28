@@ -43,29 +43,29 @@ export function FAQSectionCompact() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
-    <section className="py-8 md:py-10 bg-brand-canvas">
+    <section id="faq" className="py-8 md:py-10 bg-cursor-canvas">
       <div className="container-custom">
-        <h2 className="text-2xl md:text-3xl font-bold text-brand-near-black mb-2 text-center">
+        <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-2 text-center tracking-display-lg">
           Frequently Asked Questions
         </h2>
-        <p className="text-sm text-brand-warm-dark mb-6 text-center">Common questions about calorie calculation and weight management</p>
+        <p className="text-sm text-cursor-body mb-6 text-center">Common questions about calorie calculation and weight management</p>
 
         <div className="max-w-3xl mx-auto space-y-2">
           {faqs.map((faq, index) => (
-            <div key={index} className="border border-brand-warm-light rounded-lg overflow-hidden bg-brand-canvas">
+            <div key={index} className="border border-cursor-hairline rounded-lg overflow-hidden bg-cursor-surface-card">
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-4 text-left hover:bg-brand-light-surface/50 transition-colors"
+                className="w-full flex items-center justify-between p-4 text-left hover:bg-cursor-canvas-soft transition-colors"
               >
-                <span className="font-medium text-brand-near-black text-sm pr-4">{faq.question}</span>
+                <span className="font-medium text-cursor-ink text-sm pr-4">{faq.question}</span>
                 <ChevronDown className={cn(
-                  "w-5 h-5 text-brand-gray transition-transform flex-shrink-0",
+                  "w-5 h-5 text-cursor-muted transition-transform flex-shrink-0",
                   openIndex === index && "rotate-180"
                 )} />
               </button>
               {openIndex === index && (
-                <div className="px-4 pb-4 border-t border-brand-warm-light bg-brand-light-surface/30">
-                  <p className="text-sm text-brand-warm-dark mt-3">{faq.answer}</p>
+                <div className="px-4 pb-4 border-t border-cursor-hairline bg-cursor-canvas-soft">
+                  <p className="text-sm text-cursor-body mt-3 leading-relaxed">{faq.answer}</p>
                 </div>
               )}
             </div>

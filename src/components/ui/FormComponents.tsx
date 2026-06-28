@@ -32,8 +32,8 @@ export function FormInput({
 }: FormInputProps) {
   return (
     <div className="space-y-1.5">
-      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-near-black">
-        {Icon && <Icon className="w-3.5 h-3.5 text-brand-dark-green" />}
+      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cursor-ink">
+        {Icon && <Icon className="w-3.5 h-3.5 text-cursor-primary" />}
         {label}
       </label>
       <div className="relative group">
@@ -45,28 +45,28 @@ export function FormInput({
           min={min}
           max={max}
           className={cn(
-            'w-full px-3 py-2.5 text-sm font-semibold bg-white border-2 rounded-lg',
-            'transition-all duration-200 placeholder:text-brand-gray/60 placeholder:font-normal',
+            'w-full px-3 py-2.5 text-sm bg-cursor-surface-card border rounded-md',
+            'transition-colors duration-200 placeholder:text-cursor-muted-soft',
             'focus:outline-none focus:ring-0',
-            error 
-              ? 'border-brand-danger focus:border-brand-danger bg-red-50/50' 
-              : 'border-brand-warm-light focus:border-brand-dark-green focus:bg-brand-light-mint/30',
-            'hover:border-brand-warm-dark/50',
+            error
+              ? 'border-cursor-error focus:border-cursor-error'
+              : 'border-cursor-hairline focus:border-cursor-hairline-strong',
+            'hover:border-cursor-hairline-strong',
             suffix && 'pr-14'
           )}
         />
         {suffix && (
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-warm-dark bg-brand-light-surface px-1.5 py-0.5 rounded">
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-cursor-muted bg-cursor-surface-strong px-1.5 py-0.5 rounded-xs">
             {suffix}
           </span>
         )}
       </div>
       {helpText && !error && (
-        <p className="text-xs text-brand-warm-dark">{helpText}</p>
+        <p className="text-xs text-cursor-muted">{helpText}</p>
       )}
       {error && (
-        <p className="text-sm text-brand-danger flex items-center gap-2 font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-danger animate-pulse"></span>
+        <p className="text-sm text-cursor-error flex items-center gap-2 font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-cursor-error"></span>
           {error}
         </p>
       )}
@@ -93,8 +93,8 @@ export function FormSelect({
 }: FormSelectProps) {
   return (
     <div className="space-y-1.5">
-      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-near-black">
-        {Icon && <Icon className="w-3.5 h-3.5 text-brand-dark-green" />}
+      <label className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cursor-ink">
+        {Icon && <Icon className="w-3.5 h-3.5 text-cursor-primary" />}
         {label}
       </label>
       <div className="relative">
@@ -102,13 +102,13 @@ export function FormSelect({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className={cn(
-            'w-full px-3 py-2.5 text-sm font-semibold bg-white border-2 rounded-lg appearance-none cursor-pointer',
-            'transition-all duration-200',
+            'w-full px-3 py-2.5 text-sm bg-cursor-surface-card border rounded-md appearance-none cursor-pointer',
+            'transition-colors duration-200',
             'focus:outline-none focus:ring-0',
-            error 
-              ? 'border-brand-danger focus:border-brand-danger' 
-              : 'border-brand-warm-light focus:border-brand-dark-green focus:bg-brand-light-mint/30',
-            'hover:border-brand-warm-dark/50',
+            error
+              ? 'border-cursor-error focus:border-cursor-error'
+              : 'border-cursor-hairline focus:border-cursor-hairline-strong',
+            'hover:border-cursor-hairline-strong',
             'pr-10'
           )}
         >
@@ -120,14 +120,14 @@ export function FormSelect({
           ))}
         </select>
         <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-          <svg className="w-4 h-4 text-brand-warm-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-cursor-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </div>
       </div>
       {error && (
-        <p className="text-sm text-brand-danger flex items-center gap-2 font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-danger animate-pulse"></span>
+        <p className="text-sm text-cursor-error flex items-center gap-2 font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-cursor-error"></span>
           {error}
         </p>
       )}
@@ -150,7 +150,7 @@ export function FormButtonGroup({
 }: FormButtonGroupProps) {
   return (
     <div className="space-y-2">
-      <label className="block text-xs sm:text-sm font-semibold text-brand-near-black">{label}</label>
+      <label className="block text-xs sm:text-sm font-medium text-cursor-ink">{label}</label>
       <div className={cn(
         'grid gap-2',
         options.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
@@ -161,10 +161,10 @@ export function FormButtonGroup({
             type="button"
             onClick={() => onChange(option.value)}
             className={cn(
-              'relative px-3 py-3 rounded-lg font-semibold transition-all duration-200 flex flex-row items-center justify-center gap-1.5 border-2',
+              'relative px-3 py-3 rounded-md font-medium transition-all duration-200 flex flex-row items-center justify-center gap-1.5 border',
               value === option.value
-                ? 'bg-brand-dark-green/10 text-brand-near-black border-brand-dark-green shadow-md'
-                : 'bg-white text-brand-warm-dark border-brand-warm-light hover:border-brand-dark-green/30 hover:bg-brand-light-surface'
+                ? 'bg-cursor-surface-card text-cursor-ink border-cursor-primary'
+                : 'bg-cursor-surface-card text-cursor-body border-cursor-hairline hover:border-cursor-hairline-strong'
             )}
           >
             {option.icon && (
@@ -175,7 +175,7 @@ export function FormButtonGroup({
               <span className="text-xs opacity-70">{option.description}</span>
             )}
             {value === option.value && (
-              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-brand-dark-green rounded-full"></span>
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-cursor-primary rounded-full"></span>
             )}
           </button>
         ))}
@@ -192,17 +192,17 @@ interface UnitTabsProps {
 
 export function UnitTabs({ value, onChange, options }: UnitTabsProps) {
   return (
-    <div className="bg-brand-light-surface p-1.5 rounded-xl">
+    <div className="bg-cursor-surface-strong p-1 rounded-md">
       <div className="grid grid-cols-3 gap-1">
         {options.map((option) => (
           <button
             key={option.value}
             onClick={() => onChange(option.value)}
             className={cn(
-              "py-3 px-4 rounded-lg text-sm font-semibold transition-all duration-200",
+              "py-2.5 px-4 rounded-sm text-sm font-medium transition-colors duration-200",
               value === option.value
-                ? "bg-white text-brand-dark-green shadow-sm"
-                : "text-brand-warm-dark hover:text-brand-near-black"
+                ? "bg-cursor-surface-card text-cursor-ink"
+                : "text-cursor-muted hover:text-cursor-ink"
             )}
           >
             {option.label}
@@ -225,14 +225,14 @@ export function FormSection({ title, description, icon: Icon, children }: FormSe
     <div className="space-y-6">
       <div className="flex items-center gap-3">
         {Icon && (
-          <div className="w-10 h-10 rounded-full bg-brand-light-mint flex items-center justify-center">
-            <Icon className="w-5 h-5 text-brand-dark-green" />
+          <div className="w-10 h-10 rounded-lg bg-cursor-surface-strong flex items-center justify-center">
+            <Icon className="w-5 h-5 text-cursor-ink" />
           </div>
         )}
         <div>
-          <h3 className="text-lg font-bold text-brand-near-black">{title}</h3>
+          <h3 className="text-lg font-medium text-cursor-ink">{title}</h3>
           {description && (
-            <p className="text-sm text-brand-warm-dark">{description}</p>
+            <p className="text-sm text-cursor-muted">{description}</p>
           )}
         </div>
       </div>
@@ -252,11 +252,11 @@ interface FormFieldProps {
 export function FormField({ label, error, children }: FormFieldProps) {
   return (
     <div className="space-y-2 mb-4">
-      <label className="block text-sm font-semibold text-brand-near-black">{label}</label>
+      <label className="block text-sm font-medium text-cursor-ink">{label}</label>
       {children}
       {error && (
-        <p className="text-sm text-brand-danger flex items-center gap-2 font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-danger animate-pulse"></span>
+        <p className="text-sm text-cursor-error flex items-center gap-2 font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-cursor-error"></span>
           {error}
         </p>
       )}

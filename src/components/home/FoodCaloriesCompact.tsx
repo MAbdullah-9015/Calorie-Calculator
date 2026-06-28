@@ -13,29 +13,29 @@ const foods = [
 
 export function FoodCaloriesCompact() {
   return (
-    <section className="py-8 md:py-10 bg-brand-canvas">
+    <section className="py-8 md:py-10 bg-cursor-canvas">
       <div className="container-custom">
-        <h2 className="text-2xl md:text-3xl font-bold text-brand-near-black mb-2 text-center">
+        <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-2 text-center tracking-display-lg">
           Common Food Calories
         </h2>
-        <p className="text-sm text-brand-warm-dark mb-6 text-center">Quick reference for everyday UK foods</p>
+        <p className="text-sm text-cursor-body mb-6 text-center">Quick reference for everyday UK foods</p>
 
         <div className="max-w-3xl mx-auto">
-          <div className="bg-brand-canvas rounded-lg overflow-hidden border border-brand-warm-light">
+          <div className="bg-cursor-surface-card rounded-lg overflow-hidden border border-cursor-hairline">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-brand-light-surface">
-                  <th className="text-left py-3 px-4 font-semibold text-brand-near-black">Food</th>
-                  <th className="text-right py-3 px-4 font-semibold text-brand-near-black">Calories</th>
-                  <th className="text-right py-3 px-4 font-semibold text-brand-near-black">Per</th>
+                <tr className="bg-cursor-surface-strong">
+                  <th className="text-left py-3 px-4 font-semibold text-cursor-ink">Food</th>
+                  <th className="text-right py-3 px-4 font-semibold text-cursor-ink">Calories</th>
+                  <th className="text-right py-3 px-4 font-semibold text-cursor-ink">Per</th>
                 </tr>
               </thead>
               <tbody>
                 {foods.map((food, index) => (
-                  <tr key={index} className="border-t border-brand-warm-light hover:bg-brand-light-surface/50 transition-colors">
-                    <td className="py-2.5 px-4 text-brand-near-black">{food.name}</td>
-                    <td className="py-2.5 px-4 text-right font-semibold text-brand-dark-green">{food.calories} kcal</td>
-                    <td className="py-2.5 px-4 text-right text-brand-warm-dark text-xs">{food.unit}</td>
+                  <tr key={index} className="border-t border-cursor-hairline hover:bg-cursor-canvas-soft transition-colors">
+                    <td className="py-2.5 px-4 text-cursor-ink">{food.name}</td>
+                    <td className="py-2.5 px-4 text-right font-medium text-cursor-primary">{food.calories} kcal</td>
+                    <td className="py-2.5 px-4 text-right text-cursor-muted text-xs">{food.unit}</td>
                   </tr>
                 ))}
               </tbody>

@@ -31,33 +31,33 @@ export function Stepper({ steps, currentStep, completed = false }: StepperProps)
               <div className="relative flex flex-col items-center w-full">
                 <div
                   className={cn(
-                    'w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all duration-300 border-2 relative z-10 shadow-sm',
+                    'w-12 h-12 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center transition-all duration-300 border relative z-10',
                     isCompleted
-                      ? 'bg-brand-wise-green border-brand-wise-green scale-100'
+                      ? 'bg-cursor-primary border-cursor-primary'
                       : isActive
-                      ? 'bg-white border-brand-wise-green scale-110 shadow-lg shadow-brand-wise-green/30'
-                      : 'bg-white border-brand-warm-light scale-100'
+                      ? 'bg-cursor-surface-card border-cursor-primary'
+                      : 'bg-cursor-surface-card border-cursor-hairline'
                   )}
                 >
                   {isCompleted ? (
-                    <Check className="w-6 h-6 sm:w-7 sm:h-7 text-brand-dark-green" />
+                    <Check className="w-6 h-6 sm:w-7 sm:h-7 text-cursor-on-primary" />
                   ) : (
                     <Icon
                       className={cn(
                         'w-5 h-5 sm:w-6 sm:h-6',
-                        isActive ? 'text-brand-wise-green' : 'text-brand-gray'
+                        isActive ? 'text-cursor-primary' : 'text-cursor-muted'
                       )}
                     />
                   )}
                 </div>
-                
+
                 {/* Label */}
                 <span
                   className={cn(
-                    'text-xs sm:text-sm font-semibold mt-2 sm:mt-2.5 whitespace-nowrap text-center',
+                    'text-xs sm:text-sm font-medium mt-2 sm:mt-2.5 whitespace-nowrap text-center',
                     isActive || isCompleted
-                      ? 'text-brand-near-black'
-                      : 'text-brand-gray'
+                      ? 'text-cursor-ink'
+                      : 'text-cursor-muted'
                   )}
                 >
                   {step.label}
@@ -66,11 +66,11 @@ export function Stepper({ steps, currentStep, completed = false }: StepperProps)
 
               {/* Connector line */}
               {!isLast && (
-                <div className="flex-1 h-1 mx-2 sm:mx-3 relative" style={{ top: '-20px' }}>
-                  <div className="absolute inset-0 bg-brand-warm-light rounded-full"></div>
+                <div className="flex-1 h-0.5 mx-2 sm:mx-3 relative" style={{ top: '-20px' }}>
+                  <div className="absolute inset-0 bg-cursor-hairline rounded-full"></div>
                   <div
                     className={cn(
-                      'absolute inset-0 bg-brand-wise-green transition-all duration-500 rounded-full',
+                      'absolute inset-0 bg-cursor-primary transition-all duration-500 rounded-full',
                       isCompleted ? 'w-full' : 'w-0'
                     )}
                   ></div>

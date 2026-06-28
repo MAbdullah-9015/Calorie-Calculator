@@ -13,25 +13,25 @@ const tips = [
 
 export function NHSTipsCompact() {
   return (
-    <section className="py-8 md:py-10 bg-brand-light-surface">
+    <section className="py-8 md:py-10 bg-cursor-canvas-soft">
       <div className="container-custom">
-        <h2 className="text-2xl md:text-3xl font-bold text-brand-near-black mb-2 text-center">
+        <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-2 text-center tracking-display-lg">
           NHS Healthy Eating Tips
         </h2>
-        <p className="text-sm text-brand-warm-dark mb-6 text-center">Evidence-based guidance for healthy weight management</p>
+        <p className="text-sm text-cursor-body mb-6 text-center">Evidence-based guidance for healthy weight management</p>
 
         <div className="max-w-3xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {tips.map((tip, index) => (
-              <div key={index} className="flex items-start gap-2 p-3 rounded-lg bg-brand-canvas border border-brand-warm-light">
-                <div className="w-5 h-5 rounded-full bg-brand-light-mint flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3 text-brand-dark-green" />
+              <div key={index} className="flex items-start gap-2 p-3 rounded-lg bg-cursor-surface-card border border-cursor-hairline">
+                <div className="w-5 h-5 rounded-full bg-cursor-surface-strong flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Check className="w-3 h-3 text-cursor-success" />
                 </div>
-                <span className="text-sm text-brand-warm-dark">{tip}</span>
+                <span className="text-sm text-cursor-body">{tip}</span>
               </div>
             ))}
           </div>
-          <p className="text-xs text-brand-gray text-center mt-4">
+          <p className="text-xs text-cursor-muted text-center mt-4">
             Source: NHS Eatwell Guide
           </p>
         </div>

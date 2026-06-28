@@ -32,42 +32,42 @@ export function FormulasAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className="py-8 md:py-10 bg-brand-canvas">
+    <section className="py-8 md:py-10 bg-cursor-canvas">
       <div className="container-custom">
-        <h2 className="text-2xl md:text-3xl font-bold text-brand-near-black mb-2 text-center">
+        <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-2 text-center tracking-display-lg">
           BMR Formulas Explained
         </h2>
-        <p className="text-sm text-brand-warm-dark mb-6 text-center">Choose the right formula for your calculation</p>
+        <p className="text-sm text-cursor-body mb-6 text-center">Choose the right formula for your calculation</p>
 
         <div className="max-w-3xl mx-auto space-y-3">
           {formulas.map((formula, index) => (
-            <div key={index} className="border border-brand-warm-light rounded-lg overflow-hidden bg-brand-canvas">
+            <div key={index} className="border border-cursor-hairline rounded-lg overflow-hidden bg-cursor-surface-card">
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-4 text-left hover:bg-brand-light-surface/50 transition-colors"
+                className="w-full flex items-center justify-between p-4 text-left hover:bg-cursor-canvas-soft transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-semibold text-brand-near-black">{formula.name}</span>
-                  <span className="text-xs px-2 py-0.5 rounded-pill bg-brand-light-mint text-brand-dark-green font-medium">
+                  <span className="font-medium text-cursor-ink">{formula.name}</span>
+                  <span className="badge-primary">
                     {formula.badge}
                   </span>
                 </div>
                 <ChevronDown className={cn(
-                  "w-5 h-5 text-brand-gray transition-transform",
+                  "w-5 h-5 text-cursor-muted transition-transform",
                   openIndex === index && "rotate-180"
                 )} />
               </button>
               {openIndex === index && (
-                <div className="px-4 pb-4 border-t border-brand-warm-light bg-brand-light-surface/30">
-                  <p className="text-sm text-brand-warm-dark mb-3 mt-3">{formula.description}</p>
+                <div className="px-4 pb-4 border-t border-cursor-hairline bg-cursor-canvas-soft">
+                  <p className="text-sm text-cursor-body mb-3 mt-3">{formula.description}</p>
                   <div className="space-y-2">
-                    <div className="bg-brand-canvas p-3 rounded-lg border border-brand-warm-light">
-                      <p className="text-xs text-brand-warm-dark mb-1 font-medium">Men:</p>
-                      <code className="text-xs text-brand-dark-green">{formula.formulaMen}</code>
+                    <div className="bg-cursor-surface-card p-3 rounded-md border border-cursor-hairline">
+                      <p className="text-xs text-cursor-muted mb-1 font-medium">Men:</p>
+                      <code className="text-[13px] font-mono text-cursor-ink">{formula.formulaMen}</code>
                     </div>
-                    <div className="bg-brand-canvas p-3 rounded-lg border border-brand-warm-light">
-                      <p className="text-xs text-brand-warm-dark mb-1 font-medium">Women:</p>
-                      <code className="text-xs text-brand-dark-green">{formula.formulaWomen}</code>
+                    <div className="bg-cursor-surface-card p-3 rounded-md border border-cursor-hairline">
+                      <p className="text-xs text-cursor-muted mb-1 font-medium">Women:</p>
+                      <code className="text-[13px] font-mono text-cursor-ink">{formula.formulaWomen}</code>
                     </div>
                   </div>
                 </div>

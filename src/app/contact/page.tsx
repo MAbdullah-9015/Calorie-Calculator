@@ -20,23 +20,23 @@ export default function ContactPage() {
         description="Have questions, feedback, or suggestions? We'd love to hear from you."
       />
 
-      <section className="py-8 bg-brand-canvas">
+      <section className="py-8 md:py-10 bg-cursor-canvas">
         <div className="container-custom">
           <div className="max-w-2xl mx-auto">
             {/* Contact Info */}
             <div className="grid gap-3 mb-6">
               <div className="card p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-brand-light-mint flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 text-brand-dark-green" />
+                <div className="w-10 h-10 rounded-lg bg-cursor-surface-strong flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-5 h-5 text-cursor-ink" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-brand-near-black mb-1">Email</h3>
-                  <p className="text-xs text-brand-warm-dark mb-1">
+                  <h3 className="text-sm font-medium text-cursor-ink mb-1">Email</h3>
+                  <p className="text-xs text-cursor-body mb-1">
                     For general enquiries and feedback:
                   </p>
-                  <a 
-                    href="mailto:mabdul9015@gmail.com" 
-                    className="text-sm text-brand-dark-green hover:underline font-medium"
+                  <a
+                    href="mailto:mabdul9015@gmail.com"
+                    className="text-sm text-cursor-primary hover:underline font-medium"
                   >
                     mabdul9015@gmail.com
                   </a>
@@ -44,24 +44,24 @@ export default function ContactPage() {
               </div>
 
               <div className="card p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-brand-light-mint flex items-center justify-center flex-shrink-0">
-                  <MessageSquare className="w-5 h-5 text-brand-dark-green" />
+                <div className="w-10 h-10 rounded-lg bg-cursor-surface-strong flex items-center justify-center flex-shrink-0">
+                  <MessageSquare className="w-5 h-5 text-cursor-ink" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-brand-near-black mb-1">Feedback</h3>
-                  <p className="text-xs text-brand-warm-dark">
-                    We're always looking to improve. If you have suggestions for new features or improvements, please let us know!
+                  <h3 className="text-sm font-medium text-cursor-ink mb-1">Feedback</h3>
+                  <p className="text-xs text-cursor-body">
+                    We&apos;re always looking to improve. If you have suggestions for new features or improvements, please let us know!
                   </p>
                 </div>
               </div>
 
               <div className="card p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-brand-light-mint flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-5 h-5 text-brand-dark-green" />
+                <div className="w-10 h-10 rounded-lg bg-cursor-surface-strong flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-5 h-5 text-cursor-ink" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-brand-near-black mb-1">Response Time</h3>
-                  <p className="text-xs text-brand-warm-dark">
+                  <h3 className="text-sm font-medium text-cursor-ink mb-1">Response Time</h3>
+                  <p className="text-xs text-cursor-body">
                     We typically respond within 1-2 business days. For urgent matters, please indicate this in your subject line.
                   </p>
                 </div>
@@ -69,16 +69,16 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="card p-5">
-              <h2 className="text-xl font-bold text-brand-near-black mb-4">Send us a message</h2>
+            <div className="card p-6">
+              <h2 className="text-xl font-medium text-cursor-ink mb-4">Send us a message</h2>
               <ContactForm />
             </div>
 
             {/* FAQ Note */}
             <div className="mt-6 text-center">
-              <p className="text-sm text-brand-warm-dark">
+              <p className="text-sm text-cursor-body">
                 Looking for answers? Check out our{' '}
-                <a href="/#faq" className="text-brand-dark-green hover:underline font-medium">
+                <a href="/#faq" className="text-cursor-primary hover:underline font-medium">
                   Frequently Asked Questions
                 </a>
               </p>

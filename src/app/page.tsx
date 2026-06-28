@@ -3,6 +3,7 @@ import { HeroSectionNew } from '@/components/home/HeroSectionNew'
 import { TrustStrip } from '@/components/home/TrustStrip'
 import { HowItWorksCompact } from '@/components/home/HowItWorksCompact'
 import { ResultsExplanation } from '@/components/home/ResultsExplanation'
+import { CalorieGuideSection } from '@/components/home/CalorieGuideSection'
 import { FoodCaloriesCompact } from '@/components/home/FoodCaloriesCompact'
 import { ExerciseCaloriesCompact } from '@/components/home/ExerciseCaloriesCompact'
 import { TestimonialsCompact } from '@/components/home/TestimonialsCompact'
@@ -13,8 +14,8 @@ import { FinalCTA } from '@/components/home/FinalCTA'
 import { StructuredData } from '@/components/seo/StructuredData'
 
 export const metadata: Metadata = {
-  title: 'Calorie Calculator UK — Free NHS Aligned BMR & TDEE Tool 2026',
-  description: 'Free UK calorie calculator using NHS guidelines. Calculate your daily calorie needs, BMR, TDEE for weight loss. Supports Stones/Pounds, Metric. Trusted by thousands.',
+  title: 'Calorie Calculator UK — Free TDEE & BMR Calculator | NHS Aligned 2026',
+  description: 'Free TDEE calculator UK with NHS-aligned calorie targets. Calculate your BMR, daily calories for weight loss, and calorie deficit. Supports stones and pounds. Used by 2,000+ UK users monthly.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk',
   },
@@ -36,6 +37,9 @@ export default function HomePage() {
 
       {/* Results Explanation */}
       <ResultsExplanation />
+
+      {/* Comprehensive Calorie Guide */}
+      <CalorieGuideSection />
 
       {/* Food Calories */}
       <FoodCaloriesCompact />

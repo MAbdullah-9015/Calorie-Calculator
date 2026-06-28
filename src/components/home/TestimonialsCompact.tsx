@@ -36,13 +36,13 @@ export function TestimonialsCompact() {
   }
 
   return (
-    <section className="py-8 md:py-10 bg-brand-canvas">
+    <section className="py-8 md:py-10 bg-cursor-canvas">
       <div className="container-custom">
         <div className="text-center mb-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-brand-near-black mb-2">
+          <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-2 tracking-display-lg">
             Trusted by Thousands of UK Users
           </h2>
-          <p className="text-sm text-brand-warm-dark">
+          <p className="text-sm text-cursor-body">
             Real results from real people using our free calorie calculator
           </p>
         </div>
@@ -58,17 +58,17 @@ export function TestimonialsCompact() {
         <div className="md:hidden max-w-lg mx-auto mb-4">
           <div className="relative">
             <TestimonialCard testimonial={testimonials[currentIndex]} />
-            
+
             {/* Navigation buttons */}
             <div className="flex items-center justify-center gap-3 mt-4">
               <button
                 onClick={prevTestimonial}
-                className="w-8 h-8 rounded-full bg-brand-light-surface border border-brand-warm-light flex items-center justify-center hover:bg-brand-light-mint transition-colors"
+                className="w-8 h-8 rounded-md bg-cursor-surface-card border border-cursor-hairline flex items-center justify-center hover:border-cursor-hairline-strong transition-colors"
                 aria-label="Previous testimonial"
               >
-                <ChevronLeft className="w-4 h-4 text-brand-near-black" />
+                <ChevronLeft className="w-4 h-4 text-cursor-ink" />
               </button>
-              
+
               {/* Dots */}
               <div className="flex gap-1.5">
                 {testimonials.map((_, index) => (
@@ -77,40 +77,30 @@ export function TestimonialsCompact() {
                     onClick={() => setCurrentIndex(index)}
                     className={`w-2 h-2 rounded-full transition-all ${
                       index === currentIndex
-                        ? 'bg-brand-dark-green w-6'
-                        : 'bg-brand-warm-light'
+                        ? 'bg-cursor-primary w-6'
+                        : 'bg-cursor-hairline'
                     }`}
                     aria-label={`Go to testimonial ${index + 1}`}
                   />
                 ))}
               </div>
-              
+
               <button
                 onClick={nextTestimonial}
-                className="w-8 h-8 rounded-full bg-brand-light-surface border border-brand-warm-light flex items-center justify-center hover:bg-brand-light-mint transition-colors"
+                className="w-8 h-8 rounded-md bg-cursor-surface-card border border-cursor-hairline flex items-center justify-center hover:border-cursor-hairline-strong transition-colors"
                 aria-label="Next testimonial"
               >
-                <ChevronRight className="w-4 h-4 text-brand-near-black" />
+                <ChevronRight className="w-4 h-4 text-cursor-ink" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Rating summary */}
+        {/* Attribution */}
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-light-mint rounded-pill">
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-3.5 h-3.5 fill-brand-dark-green text-brand-dark-green"
-                />
-              ))}
-            </div>
-            <span className="text-xs font-semibold text-brand-dark-green">
-              4.9/5 from 2,847 reviews
-            </span>
-          </div>
+          <p className="text-xs text-cursor-muted">
+            User feedback shared with permission. Results vary by individual.
+          </p>
         </div>
       </div>
     </section>
@@ -120,26 +110,26 @@ export function TestimonialsCompact() {
 function TestimonialCard({ testimonial }: { testimonial: typeof testimonials[0] }) {
   return (
     <div className="card p-4 relative">
-      <Quote className="absolute top-3 right-3 w-6 h-6 text-brand-wise-green/20" />
-      
+      <Quote className="absolute top-3 right-3 w-6 h-6 text-cursor-hairline" />
+
       <div className="flex gap-0.5 mb-2.5">
         {[...Array(testimonial.rating)].map((_, i) => (
           <Star
             key={i}
-            className="w-4 h-4 fill-brand-dark-green text-brand-dark-green"
+            className="w-4 h-4 fill-cursor-primary text-cursor-primary"
           />
         ))}
       </div>
 
-      <p className="text-sm text-brand-warm-dark mb-3 leading-relaxed">
-        "{testimonial.text}"
+      <p className="text-sm text-cursor-body mb-3 leading-relaxed">
+        &ldquo;{testimonial.text}&rdquo;
       </p>
 
-      <div className="pt-3 border-t border-brand-warm-light">
-        <p className="text-sm font-semibold text-brand-near-black">
+      <div className="pt-3 border-t border-cursor-hairline">
+        <p className="text-sm font-medium text-cursor-ink">
           {testimonial.name}
         </p>
-        <p className="text-xs text-brand-gray">
+        <p className="text-xs text-cursor-muted">
           {testimonial.location}
         </p>
       </div>

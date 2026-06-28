@@ -23,10 +23,10 @@ function UnitTabs({ value, onChange }: { value: UnitSystem; onChange: (v: UnitSy
           key={tab.value}
           onClick={() => onChange(tab.value)}
           className={cn(
-            "py-2 px-2 sm:px-3 rounded-lg text-xs font-semibold transition-all duration-200",
+            "py-2 px-2 sm:px-3 rounded-md text-xs font-medium transition-all duration-200",
             value === tab.value
-              ? "bg-brand-wise-green text-brand-dark-green scale-100"
-              : "bg-brand-light-surface text-brand-warm-dark hover:scale-105 active:scale-95"
+              ? "bg-cursor-primary text-cursor-on-primary"
+              : "bg-cursor-surface-strong text-cursor-body hover:text-cursor-ink"
           )}
         >
           {tab.label}
@@ -35,10 +35,6 @@ function UnitTabs({ value, onChange }: { value: UnitSystem; onChange: (v: UnitSy
     </div>
   )
 }
-
-
-
-
 
 export function Calculator() {
   const {
@@ -67,9 +63,9 @@ export function Calculator() {
     <div id="calculator" className="w-full">
       <div className="card p-4 sm:p-5 lg:p-6">
         {/* Progress bar */}
-        <div className="h-1.5 bg-brand-light-surface rounded-full mb-5 sm:mb-6 overflow-hidden">
+        <div className="h-1 bg-cursor-surface-strong rounded-full mb-5 sm:mb-6 overflow-hidden">
           <motion.div
-            className="h-full bg-brand-wise-green rounded-full shadow-sm"
+            className="h-full bg-cursor-primary rounded-full"
             initial={{ width: 0 }}
             animate={{ width: `${showResults ? 100 : (currentStep / 3) * 100}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -88,8 +84,8 @@ export function Calculator() {
                 transition={{ duration: 0.3 }}
               >
                 <div className="text-center mb-5">
-                  <h2 className="text-xl sm:text-2xl font-black text-brand-near-black mb-1.5">Basic Information</h2>
-                  <p className="text-xs sm:text-sm text-brand-warm-dark">Let's start with your details</p>
+                  <h2 className="text-xl sm:text-2xl font-normal text-cursor-ink mb-1.5 tracking-display-md">Basic Information</h2>
+                  <p className="text-xs sm:text-sm text-cursor-muted">Let&apos;s start with your details</p>
                 </div>
 
                 <div className="max-w-md mx-auto space-y-4">
@@ -125,8 +121,8 @@ export function Calculator() {
                 transition={{ duration: 0.3 }}
               >
                 <div className="text-center mb-5">
-                  <h2 className="text-xl sm:text-2xl font-black text-brand-near-black mb-1.5">Body Measurements</h2>
-                  <p className="text-xs sm:text-sm text-brand-warm-dark">Enter your height and weight</p>
+                  <h2 className="text-xl sm:text-2xl font-normal text-cursor-ink mb-1.5 tracking-display-md">Body Measurements</h2>
+                  <p className="text-xs sm:text-sm text-cursor-muted">Enter your height and weight</p>
                 </div>
 
                 <div className="max-w-md mx-auto space-y-4">
@@ -240,8 +236,8 @@ export function Calculator() {
                 transition={{ duration: 0.3 }}
               >
                 <div className="text-center mb-5">
-                  <h2 className="text-xl sm:text-2xl font-black text-brand-near-black mb-1.5">Activity & Preferences</h2>
-                  <p className="text-xs sm:text-sm text-brand-warm-dark">Tell us about your lifestyle</p>
+                  <h2 className="text-xl sm:text-2xl font-normal text-cursor-ink mb-1.5 tracking-display-md">Activity & Preferences</h2>
+                  <p className="text-xs sm:text-sm text-cursor-muted">Tell us about your lifestyle</p>
                 </div>
 
                 <div className="max-w-md mx-auto space-y-4">
@@ -300,7 +296,7 @@ export function Calculator() {
               {currentStep > 1 && (
                 <button
                   onClick={prevStep}
-                  className="px-4 py-2.5 rounded-lg border-2 border-brand-warm-light text-brand-near-black text-xs sm:text-sm font-bold hover:bg-brand-light-surface hover:border-brand-warm-dark transition-all duration-200 flex items-center gap-1.5"
+                  className="btn-secondary text-xs sm:text-sm"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   Back
@@ -308,7 +304,7 @@ export function Calculator() {
               )}
               <button
                 onClick={nextStep}
-                className="flex-1 py-2.5 px-5 rounded-lg bg-brand-wise-green text-brand-dark-green text-xs sm:text-sm font-bold hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-1.5 shadow-lg shadow-brand-wise-green/20"
+                className="flex-1 btn-primary text-xs sm:text-sm"
               >
                 {currentStep === 3 ? (
                   <>
@@ -329,37 +325,37 @@ export function Calculator() {
             {results && (
               <>
                 {/* Main Result Card */}
-                <div className="bg-brand-wise-green rounded-xl p-5 sm:p-6 text-center mb-4 sm:mb-5">
-                  <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-brand-dark-green/20 rounded-full mb-2 sm:mb-3">
-                    <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-brand-dark-green" />
+                <div className="bg-cursor-ink rounded-lg p-5 sm:p-6 text-center mb-4 sm:mb-5">
+                  <div className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-cursor-on-primary/10 rounded-lg mb-2 sm:mb-3">
+                    <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-cursor-primary" />
                   </div>
-                  <p className="text-brand-dark-green text-xs font-medium mb-1.5">Your Daily Calorie Needs</p>
-                  <div className="text-3xl sm:text-4xl font-bold text-brand-dark-green mb-1.5">
+                  <p className="text-cursor-muted-soft text-xs font-medium mb-1.5">Your Daily Calorie Needs</p>
+                  <div className="text-3xl sm:text-4xl font-normal text-cursor-on-primary mb-1.5 tracking-display-lg">
                     {formatNumber(formData.resultUnit === 'kJ' ? kcalToKj(results.tdee) : results.tdee)}
-                    <span className="text-base sm:text-lg font-normal text-brand-dark-green/80 ml-1.5">
+                    <span className="text-base sm:text-lg text-cursor-muted-soft ml-1.5">
                       {formData.resultUnit === 'kJ' ? 'kJ' : 'kcal'}
                     </span>
                   </div>
-                  <p className="text-brand-dark-green/80 text-xs">Total Daily Energy Expenditure (TDEE)</p>
+                  <p className="text-cursor-muted-soft text-xs">Total Daily Energy Expenditure (TDEE)</p>
                 </div>
 
                 {/* BMR Card */}
-                <div className="bg-brand-light-surface rounded-lg p-3.5 sm:p-4 mb-3.5 sm:mb-4 flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-brand-light-mint rounded-full flex items-center justify-center flex-shrink-0">
-                    <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-brand-dark-green" />
+                <div className="bg-cursor-surface-card rounded-lg p-3.5 sm:p-4 mb-3.5 sm:mb-4 flex items-center gap-2.5 sm:gap-3 border border-cursor-hairline">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-cursor-surface-strong rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-cursor-ink" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs text-brand-warm-dark font-medium">Basal Metabolic Rate (BMR)</p>
-                    <p className="text-lg sm:text-xl font-bold text-brand-near-black">
+                    <p className="text-xs text-cursor-muted font-medium">Basal Metabolic Rate (BMR)</p>
+                    <p className="text-lg sm:text-xl font-normal text-cursor-ink tracking-display-sm">
                       {formatNumber(formData.resultUnit === 'kJ' ? kcalToKj(results.bmr) : results.bmr)}
-                      <span className="text-xs font-normal text-brand-warm-dark ml-1">{formData.resultUnit}</span>
+                      <span className="text-xs font-normal text-cursor-muted ml-1">{formData.resultUnit}</span>
                     </p>
                   </div>
                 </div>
 
                 {/* Goals Section */}
-                <h3 className="text-sm sm:text-base font-bold text-brand-near-black mb-2.5 sm:mb-3 flex items-center gap-1.5">
-                  <Target className="w-4 h-4 text-brand-wise-green" />
+                <h3 className="text-sm sm:text-base font-medium text-cursor-ink mb-2.5 sm:mb-3 flex items-center gap-1.5">
+                  <Target className="w-4 h-4 text-cursor-primary" />
                   Calorie Goals
                 </h3>
 
@@ -370,8 +366,8 @@ export function Calculator() {
                     value={results.mildLoss}
                     unit={formData.resultUnit}
                     icon={TrendingDown}
-                    iconColor="text-blue-500"
-                    bgColor="bg-blue-50"
+                    iconColor="text-cursor-timeline-read"
+                    bgColor="bg-cursor-canvas-soft"
                   />
                   <ResultRow
                     label="NHS Recommended"
@@ -379,8 +375,8 @@ export function Calculator() {
                     value={results.nhsLoss}
                     unit={formData.resultUnit}
                     icon={Target}
-                    iconColor="text-brand-dark-green"
-                    bgColor="bg-brand-light-mint"
+                    iconColor="text-cursor-primary"
+                    bgColor="bg-cursor-canvas-soft"
                     highlight
                   />
                   <ResultRow
@@ -389,8 +385,8 @@ export function Calculator() {
                     value={results.extremeLoss}
                     unit={formData.resultUnit}
                     icon={TrendingDown}
-                    iconColor="text-red-500"
-                    bgColor="bg-red-50"
+                    iconColor="text-cursor-error"
+                    bgColor="bg-cursor-canvas-soft"
                   />
                   <ResultRow
                     label="Mild Weight Gain"
@@ -398,27 +394,27 @@ export function Calculator() {
                     value={results.mildGain}
                     unit={formData.resultUnit}
                     icon={TrendingUp}
-                    iconColor="text-purple-500"
-                    bgColor="bg-purple-50"
+                    iconColor="text-cursor-timeline-edit"
+                    bgColor="bg-cursor-canvas-soft"
                   />
                 </div>
 
                 {/* Zigzag Section */}
-                <div className="border-2 border-brand-warm-light rounded-lg mb-3.5 sm:mb-4 overflow-hidden">
+                <div className="border border-cursor-hairline rounded-lg mb-3.5 sm:mb-4 overflow-hidden">
                   <button
                     onClick={() => setShowZigzag(!showZigzag)}
-                    className="w-full flex items-center justify-between p-3.5 sm:p-4 text-left hover:bg-brand-light-surface transition-colors"
+                    className="w-full flex items-center justify-between p-3.5 sm:p-4 text-left hover:bg-cursor-canvas-soft transition-colors"
                   >
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600" />
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 bg-cursor-surface-strong rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cursor-timeline-done" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-xs sm:text-sm font-semibold text-brand-near-black block">Zigzag Calorie Cycling</span>
-                        <span className="text-xs text-brand-warm-dark hidden sm:block">Alternate higher and lower calorie days</span>
+                        <span className="text-xs sm:text-sm font-medium text-cursor-ink block">Zigzag Calorie Cycling</span>
+                        <span className="text-xs text-cursor-muted hidden sm:block">Alternate higher and lower calorie days</span>
                       </div>
                     </div>
-                    <ChevronRight className={cn("w-4 h-4 text-brand-gray transition-transform duration-200", showZigzag && "rotate-90")} />
+                    <ChevronRight className={cn("w-4 h-4 text-cursor-muted transition-transform duration-200", showZigzag && "rotate-90")} />
                   </button>
                   {showZigzag && (
                     <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4">
@@ -429,7 +425,7 @@ export function Calculator() {
 
                 <button
                   onClick={reset}
-                  className="w-full py-2.5 sm:py-3 px-4 rounded-lg border-2 border-brand-warm-light text-brand-near-black text-xs sm:text-sm font-semibold hover:bg-brand-light-surface transition-all duration-200 flex items-center justify-center gap-1.5"
+                  className="w-full btn-secondary justify-center text-xs sm:text-sm"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Calculate Again
@@ -469,24 +465,24 @@ function ResultRow({
   const displayValue = unit === 'kJ' ? kcalToKj(value) : value
   return (
     <div className={cn(
-      "flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all",
-      highlight ? "bg-brand-light-mint border-2 border-brand-wise-green" : bgColor
+      "flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg transition-all border",
+      highlight ? "bg-cursor-surface-card border-cursor-primary" : `${bgColor} border-cursor-hairline`
     )}>
-      <div className={cn("w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0", highlight ? "bg-brand-wise-green/30" : "bg-white/80")}>
-        <Icon className={cn("w-4 h-4 sm:w-5 sm:h-5", highlight ? "text-brand-dark-green" : iconColor)} />
+      <div className={cn("w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0", highlight ? "bg-cursor-primary/10" : "bg-cursor-surface-strong")}>
+        <Icon className={cn("w-4 h-4 sm:w-5 sm:h-5", highlight ? "text-cursor-primary" : iconColor)} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className={cn("text-sm sm:text-base font-semibold", highlight ? "text-brand-dark-green" : "text-brand-near-black")}>{label}</p>
-        <p className={cn("text-xs sm:text-sm", highlight ? "text-brand-dark-green/80" : "text-brand-warm-dark")}>{subtitle}</p>
+        <p className={cn("text-sm sm:text-base font-medium", highlight ? "text-cursor-ink" : "text-cursor-ink")}>{label}</p>
+        <p className={cn("text-xs sm:text-sm", highlight ? "text-cursor-body" : "text-cursor-muted")}>{subtitle}</p>
       </div>
       <div className="text-right flex-shrink-0">
         <div>
-          <span className={cn("text-base sm:text-xl font-bold", highlight ? "text-brand-dark-green" : "text-brand-near-black")}>
+          <span className={cn("text-base sm:text-xl font-normal tracking-display-sm", highlight ? "text-cursor-primary" : "text-cursor-ink")}>
             {formatNumber(displayValue)}
           </span>
-          <span className={cn("text-xs sm:text-sm ml-1", highlight ? "text-brand-dark-green/80" : "text-brand-warm-dark")}>{unit}</span>
+          <span className={cn("text-xs sm:text-sm ml-1", highlight ? "text-cursor-body" : "text-cursor-muted")}>{unit}</span>
         </div>
-        {highlight && <p className="text-xs text-brand-dark-green font-medium mt-0.5">Recommended</p>}
+        {highlight && <p className="text-xs text-cursor-primary font-medium mt-0.5">Recommended</p>}
       </div>
     </div>
   )
@@ -494,21 +490,21 @@ function ResultRow({
 
 function ZigzagTable({ schedule, unit }: { schedule: number[]; unit: 'kcal' | 'kJ' }) {
   return (
-    <div className="bg-brand-light-surface rounded-xl overflow-hidden">
+    <div className="bg-cursor-surface-card rounded-lg overflow-hidden border border-cursor-hairline">
       <table className="w-full text-xs sm:text-sm">
         <thead>
-          <tr className="bg-brand-warm-light/30">
-            <th className="text-left py-2 sm:py-3 px-3 sm:px-4 font-semibold text-brand-near-black">Day</th>
-            <th className="text-right py-2 sm:py-3 px-3 sm:px-4 font-semibold text-brand-near-black">Calories</th>
+          <tr className="bg-cursor-surface-strong">
+            <th className="text-left py-2 sm:py-3 px-3 sm:px-4 font-semibold text-cursor-ink">Day</th>
+            <th className="text-right py-2 sm:py-3 px-3 sm:px-4 font-semibold text-cursor-ink">Calories</th>
           </tr>
         </thead>
         <tbody>
           {schedule.map((cal, index) => (
-            <tr key={index} className="border-t border-brand-warm-light">
-              <td className="py-2 sm:py-3 px-3 sm:px-4 text-brand-warm-dark font-medium">{DAYS[index]}</td>
-              <td className="py-2 sm:py-3 px-3 sm:px-4 text-right font-bold text-brand-near-black">
+            <tr key={index} className="border-t border-cursor-hairline">
+              <td className="py-2 sm:py-3 px-3 sm:px-4 text-cursor-body font-medium">{DAYS[index]}</td>
+              <td className="py-2 sm:py-3 px-3 sm:px-4 text-right font-normal text-cursor-ink">
                 {formatNumber(unit === 'kJ' ? kcalToKj(cal) : cal)}
-                <span className="font-normal text-brand-warm-dark ml-1">{unit}</span>
+                <span className="text-cursor-muted ml-1">{unit}</span>
               </td>
             </tr>
           ))}

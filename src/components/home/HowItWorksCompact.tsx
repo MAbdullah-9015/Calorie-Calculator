@@ -6,21 +6,21 @@ export function HowItWorksCompact() {
   ]
 
   return (
-    <section className="py-8 md:py-10 bg-brand-canvas">
+    <section className="py-8 md:py-10 bg-cursor-canvas">
       <div className="container-custom">
-        <h2 className="text-2xl md:text-3xl font-bold text-brand-near-black mb-6 text-center">
+        <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-6 text-center tracking-display-lg">
           How It Works
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
           {steps.map((step, index) => (
-            <div key={index} className="flex items-start gap-3 p-4 rounded-lg bg-brand-light-surface">
-              <div className="w-8 h-8 rounded-full bg-brand-wise-green text-brand-dark-green font-bold text-sm flex items-center justify-center flex-shrink-0">
+            <div key={index} className="flex items-start gap-3 p-4 rounded-lg bg-cursor-surface-card border border-cursor-hairline">
+              <div className="w-8 h-8 rounded-md bg-cursor-primary text-cursor-on-primary font-medium text-sm flex items-center justify-center flex-shrink-0">
                 {step.num}
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-brand-near-black mb-1">{step.title}</h3>
-                <p className="text-xs text-brand-warm-dark">{step.desc}</p>
+                <h3 className="text-sm font-medium text-cursor-ink mb-1">{step.title}</h3>
+                <p className="text-xs text-cursor-muted">{step.desc}</p>
               </div>
             </div>
           ))}

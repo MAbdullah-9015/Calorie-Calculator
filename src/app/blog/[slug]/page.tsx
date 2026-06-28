@@ -68,8 +68,8 @@ function renderMarkdown(content: string): string {
   html = html.replace(/<p class="mb-4 text-brand-warm-dark leading-relaxed"><\/p>/g, '')
   
   // Wrap lists in ul/ol tags
-  html = html.replace(/(<li class="ml-5 mb-2 text-brand-warm-dark leading-relaxed">.*?<\/li>)+/gs, '<ul class="space-y-2 my-4">$&</ul>')
-  html = html.replace(/(<li class="ml-5 mb-2 list-decimal text-brand-warm-dark leading-relaxed">.*?<\/li>)+/gs, '<ol class="space-y-2 my-4 list-decimal">$&</ol>')
+  html = html.replace(/(<li class="ml-5 mb-2 text-brand-warm-dark leading-relaxed">[\s\S]*?<\/li>)+/g, '<ul class="space-y-2 my-4">$&</ul>')
+  html = html.replace(/(<li class="ml-5 mb-2 list-decimal text-brand-warm-dark leading-relaxed">[\s\S]*?<\/li>)+/g, '<ol class="space-y-2 my-4 list-decimal">$&</ol>')
   
   return html
 }
