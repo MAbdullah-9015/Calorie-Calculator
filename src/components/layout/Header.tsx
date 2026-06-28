@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { useState } from 'react'
 import { Menu, X, Calculator } from 'lucide-react'
 
@@ -21,18 +20,9 @@ export function Header() {
       <div className="container-custom">
         <nav className="flex items-center justify-between h-16 py-3">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 overflow-hidden">
-              <Image
-                src="/logo.png"
-                alt="CalorieCalculator.uk logo"
-                width={36}
-                height={36}
-                className="w-full h-full object-cover"
-                priority
-              />
-            </div>
-            <span className="font-medium text-cursor-ink text-base leading-tight">Calorie Calculator</span>
+          <Link href="/" className="flex items-center gap-0.5 group">
+            <span className="font-display text-xl font-bold tracking-tight text-cursor-ink">Calorie</span>
+            <span className="font-display text-xl font-bold tracking-tight text-cursor-primary">Calculator</span>
           </Link>
 
           {/* Desktop Navigation */}

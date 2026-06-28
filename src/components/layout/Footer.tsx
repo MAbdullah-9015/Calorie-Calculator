@@ -27,8 +27,9 @@ export function Footer() {
       <div className="container-custom py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="text-cursor-ink font-medium text-lg">
-              CalorieCalculator<span className="text-cursor-muted">.uk</span>
+            <Link href="/" className="flex items-center gap-0.5">
+              <span className="font-display text-lg font-bold tracking-tight text-cursor-ink">Calorie</span>
+              <span className="font-display text-lg font-bold tracking-tight text-cursor-primary">Calculator</span>
             </Link>
             <p className="text-sm mt-3 text-cursor-body">
               Free UK calorie calculator using NHS guidelines.

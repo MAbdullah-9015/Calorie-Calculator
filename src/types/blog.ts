@@ -32,19 +32,19 @@ export type BlogCategory =
   | 'Reviews'
 
 export const BLOG_CATEGORIES: { value: BlogCategory; label: string; color: string }[] = [
-  { value: 'Education', label: 'Education', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Weight Loss', label: 'Weight Loss', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Shopping', label: 'Shopping', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Recipes', label: 'Recipes', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Nutrition', label: 'Nutrition', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Exercise', label: 'Exercise', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Diet Plans', label: 'Diet Plans', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Psychology', label: 'Psychology', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Health', label: 'Health', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Meal Planning', label: 'Meal Planning', color: 'bg-brand-light-mint text-brand-dark-green' },
-  { value: 'Reviews', label: 'Reviews', color: 'bg-brand-light-mint text-brand-dark-green' },
+  { value: 'Education', label: 'Education', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Weight Loss', label: 'Weight Loss', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Shopping', label: 'Shopping', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Recipes', label: 'Recipes', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Nutrition', label: 'Nutrition', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Exercise', label: 'Exercise', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Diet Plans', label: 'Diet Plans', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Psychology', label: 'Psychology', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Health', label: 'Health', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Meal Planning', label: 'Meal Planning', color: 'bg-cursor-surface-strong text-cursor-ink' },
+  { value: 'Reviews', label: 'Reviews', color: 'bg-cursor-surface-strong text-cursor-ink' },
 ]
 
 export function getCategoryColor(category: BlogCategory): string {
-  return BLOG_CATEGORIES.find(c => c.value === category)?.color || 'bg-brand-light-mint text-brand-dark-green'
+  return BLOG_CATEGORIES.find(c => c.value === category)?.color || 'bg-cursor-surface-strong text-cursor-ink'
 }

@@ -44,7 +44,7 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
 
   const filteredPosts = useMemo(() => {
     let posts = [...initialPosts]
-    
+
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase()
       posts = posts.filter(post =>
@@ -53,11 +53,11 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
         post.tags.some(tag => tag.toLowerCase().includes(query))
       )
     }
-    
+
     if (selectedCategory !== 'All') {
       posts = posts.filter(post => post.category === selectedCategory)
     }
-    
+
     return posts
   }, [initialPosts, searchQuery, selectedCategory])
 
@@ -68,21 +68,21 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
   return (
     <>
       {/* Hero */}
-      <section className="py-8 md:py-10 bg-brand-canvas">
+      <section className="py-8 md:py-10 bg-cursor-canvas border-b border-cursor-hairline">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-brand-near-black mb-3">
-              Calorie & Nutrition Blog
+            <h1 className="text-3xl md:text-4xl font-normal text-cursor-ink mb-3 tracking-display-lg">
+              Nutrition & Weight Loss Blog
             </h1>
-            <p className="text-sm md:text-base text-brand-warm-dark mb-4">
+            <p className="text-sm md:text-base text-cursor-body mb-4">
               Simple, practical guides on calories, weight loss, nutrition, BMR, TDEE, and healthy eating for UK users.
             </p>
-            
+
             {/* Trust badges */}
             <div className="flex flex-wrap justify-center gap-2 mb-6">
               {trustBadges.map((badge, index) => (
-                <div key={index} className="flex items-center gap-1.5 text-xs text-brand-warm-dark bg-brand-light-surface px-2 py-1 rounded-pill">
-                  <Check className="w-3 h-3 text-brand-dark-green" />
+                <div key={index} className="flex items-center gap-1.5 text-xs text-cursor-body bg-cursor-surface-strong px-2 py-1 rounded-pill">
+                  <Check className="w-3 h-3 text-cursor-success" />
                   {badge}
                 </div>
               ))}
@@ -90,20 +90,20 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
 
             {/* Search */}
             <div className="relative max-w-xl mx-auto">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-gray" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cursor-muted" />
               <input
                 type="text"
-                placeholder="Search calorie guides…"
+                placeholder="Search calorie guides..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-10 py-2.5 text-sm rounded-lg border border-brand-warm-light bg-white focus:outline-none focus:border-brand-dark-green focus:ring-1 focus:ring-brand-dark-green/30"
+                className="input pl-10 pr-10"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 hover:bg-brand-light-surface rounded-full transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 hover:bg-cursor-surface-strong rounded-full transition-colors"
                 >
-                  <X className="w-4 h-4 text-brand-gray" />
+                  <X className="w-4 h-4 text-cursor-muted" />
                 </button>
               )}
             </div>
@@ -112,7 +112,7 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
       </section>
 
       {/* Categories */}
-      <section className="py-4 bg-brand-light-surface border-y border-brand-warm-light">
+      <section className="py-4 bg-cursor-canvas-soft border-b border-cursor-hairline">
         <div className="container-custom">
           <div className="flex flex-wrap justify-center gap-2">
             {availableCategories.map(cat => (
@@ -121,8 +121,8 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
                 onClick={() => setSelectedCategory(cat as any)}
                 className={`px-3 py-1.5 rounded-pill text-xs font-semibold transition-all ${
                   selectedCategory === cat
-                    ? 'bg-brand-wise-green text-brand-dark-green'
-                    : 'bg-white text-brand-warm-dark hover:bg-brand-light-mint'
+                    ? 'bg-cursor-primary text-cursor-on-primary'
+                    : 'bg-cursor-surface-card text-cursor-body border border-cursor-hairline hover:border-cursor-hairline-strong'
                 }`}
               >
                 {cat}
@@ -134,13 +134,13 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
 
       {/* Featured Article */}
       {featuredPost && !searchQuery && selectedCategory === 'All' && (
-        <section className="py-8 bg-brand-canvas">
+        <section className="py-8 bg-cursor-canvas">
           <div className="container-custom">
-            <h2 className="text-xl font-bold text-brand-near-black mb-4">Featured Guide</h2>
+            <h2 className="text-xl font-medium text-cursor-ink mb-4">Featured Guide</h2>
             <Link href={`/blog/${featuredPost.slug}`} className="group">
-              <div className="card hover:border-brand-wise-green transition-all overflow-hidden">
+              <div className="card card-hover overflow-hidden">
                 <div className="md:flex">
-                  <div className="md:w-2/5 relative h-48 md:h-auto bg-gradient-to-br from-brand-dark-green to-brand-near-black flex items-center justify-center">
+                  <div className="md:w-2/5 relative h-48 md:h-auto bg-cursor-ink flex items-center justify-center">
                     {featuredPost.featuredImage && !featuredPost.featuredImage.includes('/images/blog/') ? (
                       <Image
                         src={featuredPost.featuredImage}
@@ -156,13 +156,13 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
                     <span className={`inline-block px-2 py-0.5 rounded-pill text-xs font-semibold mb-2 ${getCategoryColor(featuredPost.category)}`}>
                       {featuredPost.category}
                     </span>
-                    <h3 className="text-xl font-bold text-brand-near-black mb-2 group-hover:text-brand-dark-green transition-colors">
+                    <h3 className="text-xl font-medium text-cursor-ink mb-2 group-hover:text-cursor-primary transition-colors">
                       {featuredPost.title}
                     </h3>
-                    <p className="text-sm text-brand-warm-dark mb-3 line-clamp-2">
+                    <p className="text-sm text-cursor-body mb-3 line-clamp-2">
                       {featuredPost.excerpt}
                     </p>
-                    <div className="flex items-center gap-4 text-xs text-brand-gray mb-3">
+                    <div className="flex items-center gap-4 text-xs text-cursor-muted mb-3">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
                         {featuredPost.readTime}
@@ -172,7 +172,7 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
                         {new Date(featuredPost.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-brand-dark-green font-semibold text-sm group-hover:gap-2 transition-all">
+                    <span className="inline-flex items-center gap-1.5 text-cursor-primary font-medium text-sm group-hover:gap-2 transition-all">
                       Read guide
                       <ArrowRight className="w-4 h-4" />
                     </span>
@@ -185,13 +185,13 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
       )}
 
       {/* Blog Grid */}
-      <section className="py-8 bg-brand-light-surface">
+      <section className="py-8 bg-cursor-canvas-soft">
         <div className="container-custom">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-xl font-bold text-brand-near-black">
+            <h2 className="text-xl font-medium text-cursor-ink">
               {searchQuery || selectedCategory !== 'All' ? 'Results' : 'All Guides'}
             </h2>
-            <p className="text-sm text-brand-warm-dark">
+            <p className="text-sm text-cursor-body">
               {filteredPosts.length} article{filteredPosts.length !== 1 ? 's' : ''}
             </p>
           </div>
@@ -199,8 +199,8 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
           {filteredPosts.length === 0 ? (
             <div className="text-center py-12 card">
               <div className="text-5xl mb-3">🔍</div>
-              <h3 className="text-lg font-bold text-brand-near-black mb-2">No articles found</h3>
-              <p className="text-sm text-brand-warm-dark mb-4">
+              <h3 className="text-lg font-medium text-cursor-ink mb-2">No articles found</h3>
+              <p className="text-sm text-cursor-body mb-4">
                 Try another category or search term.
               </p>
               <button
@@ -208,7 +208,7 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
                   setSearchQuery('')
                   setSelectedCategory('All')
                 }}
-                className="text-sm text-brand-dark-green font-semibold hover:underline"
+                className="text-sm text-cursor-primary font-medium hover:underline"
               >
                 Clear filters
               </button>
@@ -217,8 +217,8 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredPosts.map(post => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
-                  <article className="card hover:border-brand-wise-green transition-all overflow-hidden h-full flex flex-col">
-                    <div className="relative h-40 bg-gradient-to-br from-brand-dark-green to-brand-near-black flex items-center justify-center">
+                  <article className="card card-hover overflow-hidden h-full flex flex-col">
+                    <div className="relative h-40 bg-cursor-ink flex items-center justify-center">
                       {post.featuredImage && !post.featuredImage.includes('/images/blog/') ? (
                         <Image
                           src={post.featuredImage}
@@ -236,18 +236,18 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
                       </div>
                     </div>
                     <div className="p-4 flex-1 flex flex-col">
-                      <h3 className="text-base font-bold text-brand-near-black mb-2 group-hover:text-brand-dark-green transition-colors line-clamp-2">
+                      <h3 className="text-base font-medium text-cursor-ink mb-2 group-hover:text-cursor-primary transition-colors line-clamp-2">
                         {post.title}
                       </h3>
-                      <p className="text-xs text-brand-warm-dark mb-3 line-clamp-2 flex-1">
+                      <p className="text-xs text-cursor-body mb-3 line-clamp-2 flex-1">
                         {post.excerpt}
                       </p>
-                      <div className="flex items-center justify-between text-xs text-brand-gray">
+                      <div className="flex items-center justify-between text-xs text-cursor-muted">
                         <span className="flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           {post.readTime}
                         </span>
-                        <span className="text-brand-dark-green font-semibold group-hover:underline">
+                        <span className="text-cursor-primary font-medium group-hover:underline">
                           Read more →
                         </span>
                       </div>
@@ -261,18 +261,18 @@ export default function BlogListCompact({ initialPosts }: BlogListCompactProps) 
       </section>
 
       {/* CTA */}
-      <section className="py-8 bg-brand-canvas">
+      <section className="py-8 bg-cursor-canvas">
         <div className="container-custom">
-          <div className="card p-6 text-center bg-brand-light-mint border-brand-wise-green">
-            <h2 className="text-xl font-bold text-brand-near-black mb-2">
+          <div className="card p-6 text-center">
+            <h2 className="text-xl font-normal text-cursor-ink mb-2 tracking-display-md">
               Calculate your daily calories
             </h2>
-            <p className="text-sm text-brand-warm-dark mb-4 max-w-xl mx-auto">
+            <p className="text-sm text-cursor-body mb-4 max-w-xl mx-auto">
               Use our free UK calorie calculator to find your maintenance, weight loss, or muscle gain calories.
             </p>
             <Link
               href="/#calculator"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-wise-green text-brand-dark-green text-sm font-semibold rounded-pill hover:scale-105 active:scale-95 transition-all shadow-md shadow-brand-wise-green/20"
+              className="btn-primary inline-flex items-center gap-1.5"
             >
               Open calculator
               <ArrowRight className="w-4 h-4" />

@@ -10,11 +10,11 @@ interface ArticleHeaderProps {
 
 export function ArticleHeader({ post }: ArticleHeaderProps) {
   return (
-    <header className="py-6 md:py-8 bg-brand-canvas border-b border-brand-warm-light">
+    <header className="py-6 md:py-8 bg-cursor-canvas border-b border-cursor-hairline">
       <div className="container-custom">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-brand-warm-dark hover:text-brand-dark-green transition-colors mb-4"
+          className="inline-flex items-center gap-1.5 text-sm text-cursor-body hover:text-cursor-primary transition-colors mb-4"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Blog
@@ -25,15 +25,15 @@ export function ArticleHeader({ post }: ArticleHeaderProps) {
             {post.category}
           </span>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-brand-near-black mb-3 leading-tight">
+          <h1 className="text-3xl md:text-4xl font-normal text-cursor-ink mb-3 leading-tight tracking-display-lg">
             {post.title}
           </h1>
 
-          <p className="text-base text-brand-warm-dark mb-4 leading-relaxed">
+          <p className="text-base text-cursor-body mb-4 leading-relaxed">
             {post.excerpt}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs text-brand-gray">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-cursor-muted">
             <div className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />
               <span>{post.author}</span>
@@ -68,7 +68,7 @@ export function FeaturedImage({ src, alt }: FeaturedImageProps) {
   return (
     <div className="container-custom py-6">
       <div className="max-w-3xl mx-auto">
-        <div className="relative h-64 md:h-80 rounded-lg overflow-hidden border border-brand-warm-light">
+        <div className="relative h-64 md:h-80 rounded-lg overflow-hidden border border-cursor-hairline">
           <Image
             src={src}
             alt={alt}
@@ -89,7 +89,7 @@ export function ArticleContent({ content }: ArticleContentProps) {
   return (
     <div className="container-custom py-6">
       <div className="max-w-3xl mx-auto">
-        <div 
+        <div
           className="article-content"
           dangerouslySetInnerHTML={{ __html: content }}
         />
@@ -106,14 +106,14 @@ export function ArticleTags({ tags }: ArticleTagsProps) {
   if (!tags || tags.length === 0) return null
 
   return (
-    <div className="container-custom py-6 border-t border-brand-warm-light">
+    <div className="container-custom py-6 border-t border-cursor-hairline">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center gap-2 flex-wrap">
-          <Tag className="w-4 h-4 text-brand-gray" />
+          <Tag className="w-4 h-4 text-cursor-muted" />
           {tags.map(tag => (
             <span
               key={tag}
-              className="px-2 py-0.5 bg-brand-light-mint text-brand-dark-green rounded-pill text-xs font-medium"
+              className="px-2 py-0.5 bg-cursor-surface-strong text-cursor-ink rounded-pill text-xs font-medium"
             >
               {tag}
             </span>
@@ -126,21 +126,21 @@ export function ArticleTags({ tags }: ArticleTagsProps) {
 
 export function InlineCalculatorCTA() {
   return (
-    <div className="my-8 p-5 bg-brand-light-mint border border-brand-wise-green rounded-lg">
+    <div className="my-8 p-5 bg-cursor-canvas-soft border border-cursor-hairline rounded-lg">
       <div className="flex items-start gap-3">
-        <div className="w-10 h-10 bg-brand-wise-green rounded-full flex items-center justify-center flex-shrink-0">
-          <Calculator className="w-5 h-5 text-brand-dark-green" />
+        <div className="w-10 h-10 bg-cursor-surface-strong rounded-lg flex items-center justify-center flex-shrink-0">
+          <Calculator className="w-5 h-5 text-cursor-primary" />
         </div>
         <div className="flex-1">
-          <h3 className="text-base font-bold text-brand-near-black mb-1">
+          <h3 className="text-base font-medium text-cursor-ink mb-1">
             Need your exact calorie target?
           </h3>
-          <p className="text-sm text-brand-warm-dark mb-3">
+          <p className="text-sm text-cursor-body mb-3">
             Use our free UK calorie calculator to estimate your maintenance, weight loss, or muscle gain calories.
           </p>
           <Link
             href="/#calculator"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-wise-green text-brand-dark-green text-xs font-semibold rounded-pill hover:scale-105 active:scale-95 transition-all"
+            className="btn-primary text-xs inline-flex"
           >
             Calculate calories
           </Link>
@@ -158,26 +158,26 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
   if (!posts || posts.length === 0) return null
 
   return (
-    <section className="py-8 bg-brand-light-surface">
+    <section className="py-8 bg-cursor-canvas-soft">
       <div className="container-custom">
-        <h2 className="text-xl font-bold text-brand-near-black mb-5">Related Articles</h2>
+        <h2 className="text-xl font-medium text-cursor-ink mb-5">Related Articles</h2>
         <div className="grid md:grid-cols-3 gap-4">
           {posts.map(post => (
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
-              className="card hover:border-brand-wise-green transition-all p-4"
+              className="card card-hover p-4"
             >
               <span className={`inline-block px-2 py-0.5 rounded-pill text-xs font-semibold mb-2 ${getCategoryColor(post.category)}`}>
                 {post.category}
               </span>
-              <h3 className="text-sm font-bold text-brand-near-black mb-2 line-clamp-2 hover:text-brand-dark-green transition-colors">
+              <h3 className="text-sm font-medium text-cursor-ink mb-2 line-clamp-2 hover:text-cursor-primary transition-colors">
                 {post.title}
               </h3>
-              <p className="text-xs text-brand-warm-dark line-clamp-2 mb-2">
+              <p className="text-xs text-cursor-body line-clamp-2 mb-2">
                 {post.excerpt}
               </p>
-              <div className="flex items-center gap-1 text-xs text-brand-gray">
+              <div className="flex items-center gap-1 text-xs text-cursor-muted">
                 <Clock className="w-3 h-3" />
                 {post.readTime}
               </div>
@@ -191,17 +191,17 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
 
 export function FinalBlogCTA() {
   return (
-    <section className="py-8 bg-brand-near-black text-brand-canvas">
+    <section className="py-8 bg-cursor-ink">
       <div className="container-custom text-center">
-        <h2 className="text-2xl md:text-3xl font-bold mb-2">
+        <h2 className="text-2xl md:text-3xl font-normal text-white mb-2 tracking-display-lg">
           Calculate Your Daily Calories Now
         </h2>
-        <p className="text-sm text-brand-light-mint mb-4 max-w-xl mx-auto">
+        <p className="text-sm text-cursor-muted-soft mb-4 max-w-xl mx-auto">
           Get your personalized calorie target in seconds. Free, accurate, and NHS-aligned.
         </p>
         <Link
           href="/#calculator"
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-wise-green text-brand-dark-green text-sm font-semibold rounded-pill hover:scale-105 active:scale-95 transition-all shadow-md shadow-brand-wise-green/20"
+          className="btn-primary inline-flex items-center gap-1.5"
         >
           <Calculator className="w-4 h-4" />
           Start Calculator
