@@ -20,9 +20,14 @@ export function Header() {
       <div className="container-custom">
         <nav className="flex items-center justify-between h-16 py-3">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-0.5 group">
-            <span className="font-display text-xl font-bold tracking-tight text-cursor-ink">Calorie</span>
-            <span className="font-display text-xl font-bold tracking-tight text-cursor-primary">Calculator</span>
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <span className="w-9 h-9 rounded-full bg-cursor-primary text-cursor-on-primary flex items-center justify-center font-display font-semibold text-lg leading-none">
+              C
+            </span>
+            <span className="font-display text-[21px] font-semibold tracking-tight text-cursor-ink leading-none">
+              Calorie<span className="text-cursor-primary">Calculator</span>
+              <span className="ml-0.5 text-cursor-muted font-sans font-medium text-sm">.uk</span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}

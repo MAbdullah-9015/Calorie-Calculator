@@ -83,8 +83,33 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const relatedPosts = await getRelatedPosts(params.slug, 3)
 
+  const blogPostJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.metaTitle || post.title,
+    description: post.metaDescription || post.excerpt,
+    image: post.featuredImage ? [post.featuredImage] : [],
+    datePublished: post.createdAt || post.date,
+    dateModified: post.updatedAt || post.date,
+    author: { '@type': 'Person', name: post.author },
+    publisher: {
+      '@type': 'Organization',
+      name: 'CalorieCalculator.uk',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.caloriecalculator.uk/icon-512.png',
+      },
+    },
+    mainEntityOfPage: getCanonicalUrl(`/blog/${post.slug}`),
+    keywords: post.tags ? post.tags.join(', ') : undefined,
+  }
+
   return (
     <article className="min-h-screen bg-cursor-canvas">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostJsonLd) }}
+      />
       <ArticleHeader post={post} />
 
       {post.featuredImage && (

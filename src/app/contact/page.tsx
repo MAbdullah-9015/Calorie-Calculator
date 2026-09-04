@@ -1,10 +1,10 @@
 import { Metadata } from 'next'
-import { Mail, MessageSquare, Clock, Send } from 'lucide-react'
+import { MessageSquare, Clock, Send } from 'lucide-react'
 import ContactForm from '@/app/contact/ContactForm'
 import { CompactPageHero } from '@/components/layout/CompactPageComponents'
 
 export const metadata: Metadata = {
-  title: 'Contact Us | CalorieCalculator.uk',
+  title: 'Contact Us',
   description: 'Get in touch with CalorieCalculator.uk. We\'d love to hear your feedback, questions, or suggestions about our calorie calculator.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk/contact',
@@ -27,19 +27,13 @@ export default function ContactPage() {
             <div className="grid gap-3 mb-6">
               <div className="card p-4 flex items-start gap-3">
                 <div className="w-10 h-10 rounded-lg bg-cursor-surface-strong flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 text-cursor-ink" />
+                  <MessageSquare className="w-5 h-5 text-cursor-ink" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-medium text-cursor-ink mb-1">Email</h3>
-                  <p className="text-xs text-cursor-body mb-1">
-                    For general enquiries and feedback:
+                  <h3 className="text-sm font-medium text-cursor-ink mb-1">Contact form</h3>
+                  <p className="text-xs text-cursor-body">
+                    Use the form below to send us a message about feedback, feature ideas, or support.
                   </p>
-                  <a
-                    href="mailto:mabdul9015@gmail.com"
-                    className="text-sm text-cursor-primary hover:underline font-medium"
-                  >
-                    mabdul9015@gmail.com
-                  </a>
                 </div>
               </div>
 

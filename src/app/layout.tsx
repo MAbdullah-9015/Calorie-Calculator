@@ -1,15 +1,23 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Fraunces, Source_Sans_3, JetBrains_Mono } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { themeConfig } from '@/lib/theme'
 
-const inter = Inter({
+const display = Fraunces({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-display',
+  weight: ['400', '500', '600', '700'],
+})
+
+const sans = Source_Sans_3({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+  weight: ['400', '500', '600', '700'],
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -21,7 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.caloriecalculator.uk'),
   title: {
-    default: 'Calorie Calculator UK — Free NHS Aligned BMR & TDEE Tool 2026',
+    default: 'Calorie Calculator UK — Free NHS Aligned BMR & TDEE Tool',
     template: '%s | CalorieCalculator.uk'
   },
   description: 'Free UK calorie calculator using NHS guidelines. Calculate your daily calorie needs, BMR, TDEE for weight loss. Supports Stones/Pounds, Metric. Trusted by thousands of UK users.',
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
     description: 'Calculate your calorie deficit using UK standards (Stones/Lbs) and NHS guidelines. Free, accurate, and trusted.',
     images: [
       {
-        url: '/og-image.png',
+        url: 'https://www.caloriecalculator.uk/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Calorie Calculator UK - Free BMR & TDEE Calculator',
@@ -68,7 +76,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Calorie Calculator UK — NHS Aligned Tool',
     description: 'TDEE, BMR, and NHS weight loss targets in one UK‑friendly calculator.',
-    images: ['/og-image.png'],
+    images: ['https://www.caloriecalculator.uk/og-image.png'],
   },
   icons: {
     icon: '/favicon.png',
@@ -93,7 +101,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: 'google-site-verification=3g8k7j0v1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2g3h4i5j6k7l8m9n0o1p2q3r4s5t6u7v8w9x0y1z2',
+    google: '3g8k7j0v1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2g3h4i5j6k7l8m9n0o1p2q3r4s5t6u7v8w9x0y1z2',
   },
   category: 'health',
 }
@@ -111,7 +119,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en-GB" className={`${display.variable} ${sans.variable} ${jetbrainsMono.variable}`}>
       <head>
         <meta name="google-adsense-account" content="ca-pub-5200419136298358" />
         <Script
@@ -133,8 +141,14 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="font-sans">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900"
+        >
+          Skip to main content
+        </a>
         <Header />
-        <main className="min-h-screen">
+        <main id="main-content" className="min-h-screen">
           {children}
         </main>
         <Footer />

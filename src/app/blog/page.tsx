@@ -4,7 +4,7 @@ import { getPublishedPosts } from '@/lib/blogService'
 import type { BlogPost } from '@/types/blog'
 
 export const metadata: Metadata = {
-  title: 'Calorie & Nutrition Blog | CalorieCalculator.uk',
+  title: 'Calorie & Nutrition Blog',
   description: 'Simple, practical guides on calories, weight loss, nutrition, BMR, TDEE, and healthy eating for UK users. Evidence-informed and beginner friendly.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk/blog',

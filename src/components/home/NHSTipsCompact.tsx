@@ -15,8 +15,8 @@ export function NHSTipsCompact() {
   return (
     <section className="py-8 md:py-10 bg-cursor-canvas-soft">
       <div className="container-custom">
-        <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-2 text-center tracking-display-lg">
-          NHS Healthy Eating Tips
+        <h2 className="font-display text-2xl md:text-3xl font-medium text-cursor-ink mb-2 text-center tracking-display-lg">
+          NHS healthy eating tips
         </h2>
         <p className="text-sm text-cursor-body mb-6 text-center">Evidence-based guidance for healthy weight management</p>
 

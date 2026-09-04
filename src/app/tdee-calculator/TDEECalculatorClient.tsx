@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Calculator, TrendingUp, TrendingDown, Minus, User, Zap, Target } from 'lucide-react'
-import { calculateBMR, BMRParams, formatNumber, ACTIVITY_LEVELS } from '@/lib/utils'
+import { calculateBMR, BMRParams, formatNumber, ACTIVITY_LEVELS, MIN_CALORIES_MALE, MIN_CALORIES_FEMALE } from '@/lib/utils'
 import { FormInput, FormButtonGroup, FormSelect } from '@/components/ui/FormComponents'
 import { motion } from 'framer-motion'
 
@@ -113,14 +113,15 @@ export function TDEECalculatorClient() {
 
     const bmr = calculateBMR(params, 'mifflin')
     const tdee = Math.round(bmr * activityLevel)
-    
+    const minCalories = gender === 'male' ? MIN_CALORIES_MALE : MIN_CALORIES_FEMALE
+
     setResults({
       bmr: Math.round(bmr),
       tdee,
       maintenance: tdee,
-      mildLoss: Math.max(1200, Math.round(tdee - 250)),
-      moderateLoss: Math.max(1200, Math.round(tdee - 600)),
-      extremeLoss: Math.max(1200, Math.round(tdee - 1000)),
+      mildLoss: Math.max(minCalories, Math.round(tdee - 250)),
+      moderateLoss: Math.max(minCalories, Math.round(tdee - 600)),
+      extremeLoss: Math.max(minCalories, Math.round(tdee - 1000)),
       mildGain: Math.round(tdee + 250),
       moderateGain: Math.round(tdee + 500),
     })

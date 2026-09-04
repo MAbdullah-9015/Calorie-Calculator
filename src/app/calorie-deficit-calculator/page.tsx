@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Calculator, ArrowRight, Scale } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Calorie Deficit Calculator UK — NHS-Aligned Weight Loss Tool 2026',
+  title: 'Calorie Deficit Calculator UK — NHS-Aligned Weight Loss Tool',
   description: 'Calculate your calorie deficit for safe weight loss using NHS guidelines. Free UK calculator showing maintenance calories, daily intake targets, and estimated time to reach your goal.',
   keywords: [
     'calorie deficit calculator UK',

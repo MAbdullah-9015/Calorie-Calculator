@@ -3,7 +3,7 @@ import { Shield } from 'lucide-react'
 import { CompactPageHero } from '@/components/layout/CompactPageComponents'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | CalorieCalculator.uk',
+  title: 'Privacy Policy',
   description: 'Privacy policy for CalorieCalculator.uk - how we handle your data and protect your privacy when using our calorie calculator.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk/privacy',

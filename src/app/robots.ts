@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/_next/', '/admin/'],
+        allow: ['/', '/_next/static/'],
+        disallow: ['/api/', '/admin/'],
       },
     ],
     sitemap: 'https://www.caloriecalculator.uk/sitemap.xml',

@@ -3,7 +3,7 @@ import { FileText } from 'lucide-react'
 import { CompactPageHero } from '@/components/layout/CompactPageComponents'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | CalorieCalculator.uk',
+  title: 'Terms of Service',
   description: 'Terms of service for using CalorieCalculator.uk - the UK\'s free calorie calculator for weight loss, maintenance, and muscle gain.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk/terms',

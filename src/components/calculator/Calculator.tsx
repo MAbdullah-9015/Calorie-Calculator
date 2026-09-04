@@ -60,7 +60,7 @@ export function Calculator() {
   ]
 
   return (
-    <div id="calculator" className="w-full">
+    <div className="w-full">
       <div className="card p-4 sm:p-5 lg:p-6">
         {/* Progress bar */}
         <div className="h-1 bg-cursor-surface-strong rounded-full mb-5 sm:mb-6 overflow-hidden">

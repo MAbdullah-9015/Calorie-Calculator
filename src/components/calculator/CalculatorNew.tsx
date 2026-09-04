@@ -62,7 +62,7 @@ export function Calculator() {
   ]
 
   return (
-    <div id="calculator" className="w-full">
+    <div className="w-full">
       <div className="max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

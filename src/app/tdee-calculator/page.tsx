@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Activity, Calculator, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'TDEE Calculator UK — Total Daily Energy Expenditure Tool 2026',
+  title: 'TDEE Calculator UK — Free Total Daily Energy Expenditure Tool',
   description: 'Calculate your Total Daily Energy Expenditure (TDEE) with our free UK calculator. Get accurate calorie targets for weight loss, maintenance, and muscle gain based on your activity level.',
   keywords: [
     'TDEE calculator UK',

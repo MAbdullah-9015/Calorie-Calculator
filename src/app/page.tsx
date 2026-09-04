@@ -14,8 +14,10 @@ import { FinalCTA } from '@/components/home/FinalCTA'
 import { StructuredData } from '@/components/seo/StructuredData'
 
 export const metadata: Metadata = {
-  title: 'Calorie Calculator UK — Free TDEE & BMR Calculator | NHS Aligned 2026',
-  description: 'Free TDEE calculator UK with NHS-aligned calorie targets. Calculate your BMR, daily calories for weight loss, and calorie deficit. Supports stones and pounds. Used by 2,000+ UK users monthly.',
+  title: {
+    absolute: 'Free Calorie Calculator UK — TDEE, BMR & Calorie Deficit | NHS Aligned',
+  },
+  description: 'Free calorie calculator for the UK. Work out your daily calories, TDEE, BMR and calorie deficit for weight loss or maintenance using NHS-aligned guidance. Supports stones and pounds.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk',
   },

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { Calculator, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Free BMR Calculator UK — Basal Metabolic Rate Tool 2026',
+  title: 'Free BMR Calculator UK — Basal Metabolic Rate Tool',
   description: 'Calculate your Basal Metabolic Rate (BMR) with our free UK calculator. Discover how many calories your body burns at rest using the Mifflin-St Jeor formula. Supports Stones/Pounds.',
   keywords: [
     'BMR calculator UK',

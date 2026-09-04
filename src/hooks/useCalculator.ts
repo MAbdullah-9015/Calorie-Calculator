@@ -152,7 +152,7 @@ export function useCalculator() {
         return false
       }
 
-      const calculatedResults = calculateResults(bmr, formData.activityLevel)
+      const calculatedResults = calculateResults(bmr, formData.activityLevel, formData.gender)
       setResults(calculatedResults)
       setShowResults(true)
       return true

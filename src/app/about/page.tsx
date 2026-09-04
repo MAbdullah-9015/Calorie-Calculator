@@ -4,7 +4,7 @@ import { Heart, Shield, Users, Target, Info, Check, BookOpen, Award } from 'luci
 import { CompactPageHero, CompactCTASection } from '@/components/layout/CompactPageComponents'
 
 export const metadata: Metadata = {
-  title: 'About Us | CalorieCalculator.uk',
+  title: 'About Us',
   description: 'Learn about CalorieCalculator.uk - the UK\'s trusted free calorie calculator using NHS guidelines. Built by nutrition professionals for accurate BMR, TDEE, and weight loss calculations.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk/about',

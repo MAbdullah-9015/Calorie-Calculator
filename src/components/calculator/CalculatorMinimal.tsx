@@ -69,7 +69,7 @@ export function Calculator() {
   const [showZigzag, setShowZigzag] = useState(false)
 
   return (
-    <div id="calculator" className="w-full">
+    <div className="w-full">
       <div className="bg-white rounded-lg border border-brand-warm-light shadow-sm p-3 sm:p-4">
         {!showResults ? (
           <div>

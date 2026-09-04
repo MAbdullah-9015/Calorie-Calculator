@@ -8,6 +8,10 @@ export function cn(...inputs: ClassValue[]) {
 // NHS recommended deficit
 export const NHS_DEFICIT = 600
 
+// Minimum safe daily calorie intake by gender (do not recommend below these)
+export const MIN_CALORIES_FEMALE = 1200
+export const MIN_CALORIES_MALE = 1500
+
 // Calories per kg of body weight
 export const CALORIES_PER_KG = 7700
 
@@ -130,15 +134,16 @@ export interface CalculationResults {
   moderateGain: number
 }
 
-export const calculateResults = (bmr: number, activityLevel: number): CalculationResults => {
+export const calculateResults = (bmr: number, activityLevel: number, gender: 'male' | 'female' = 'female'): CalculationResults => {
   const tdee = Math.round(bmr * activityLevel)
-  
+  const minCalories = gender === 'male' ? MIN_CALORIES_MALE : MIN_CALORIES_FEMALE
+
   return {
     bmr: Math.round(bmr),
     tdee,
-    mildLoss: Math.max(1200, Math.round(tdee - 250)),
-    nhsLoss: Math.max(1200, Math.round(tdee - NHS_DEFICIT)),
-    extremeLoss: Math.max(1200, Math.round(tdee - 1000)),
+    mildLoss: Math.max(minCalories, Math.round(tdee - 250)),
+    nhsLoss: Math.max(minCalories, Math.round(tdee - NHS_DEFICIT)),
+    extremeLoss: Math.max(minCalories, Math.round(tdee - 1000)),
     mildGain: Math.round(tdee + 250),
     moderateGain: Math.round(tdee + 500),
   }

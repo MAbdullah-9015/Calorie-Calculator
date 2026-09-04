@@ -3,7 +3,7 @@ import { AlertTriangle } from 'lucide-react'
 import { CompactPageHero } from '@/components/layout/CompactPageComponents'
 
 export const metadata: Metadata = {
-  title: 'Medical Disclaimer | CalorieCalculator.uk',
+  title: 'Medical Disclaimer',
   description: 'Medical disclaimer for CalorieCalculator.uk - important information about the limitations of our calorie calculator and health estimates.',
   alternates: {
     canonical: 'https://www.caloriecalculator.uk/disclaimer',

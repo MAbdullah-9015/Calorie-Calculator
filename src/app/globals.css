@@ -15,12 +15,20 @@
   body {
     @apply bg-cursor-canvas text-cursor-body antialiased min-h-screen font-normal;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
 }
 
 @layer components {
-  /* Card styles — hairline only, no shadows */
+  /* Card styles — warm hairline with a soft, subtle shadow */
   .card {
     @apply bg-cursor-surface-card rounded-lg border border-cursor-hairline;
+    box-shadow: 0 1px 2px rgba(43, 39, 34, 0.04), 0 6px 16px rgba(43, 39, 34, 0.05);
   }
 
   .card-hover {
@@ -93,11 +101,11 @@
 
   /* Prose for blog */
   .prose h2 {
-    @apply text-2xl font-normal text-cursor-ink mt-10 mb-4 tracking-display-lg;
+    @apply text-2xl font-medium text-cursor-ink mt-10 mb-4 tracking-display-lg;
   }
 
   .prose h3 {
-    @apply text-xl font-normal text-cursor-ink mt-8 mb-3 tracking-display-md;
+    @apply text-xl font-medium text-cursor-ink mt-8 mb-3 tracking-display-md;
   }
 
   .prose p {
@@ -118,11 +126,11 @@
   }
 
   .article-content h1 {
-    @apply text-2xl font-normal text-cursor-ink mt-8 mb-4 tracking-display-lg;
+    @apply text-2xl font-medium text-cursor-ink mt-8 mb-4 tracking-display-lg;
   }
 
   .article-content h2 {
-    @apply text-xl font-normal text-cursor-ink mt-8 mb-3 tracking-display-md;
+    @apply text-xl font-medium text-cursor-ink mt-8 mb-3 tracking-display-md;
   }
 
   .article-content h3 {
@@ -224,5 +232,6 @@ input[type="number"] {
 
 /* Badge */
 .badge-primary {
-  @apply inline-flex items-center px-[10px] py-1 rounded-pill text-[11px] font-semibold uppercase tracking-[0.88px] bg-cursor-surface-strong text-cursor-ink;
+  @apply inline-flex items-center px-3 py-1 rounded-pill text-sm font-medium bg-cursor-surface-strong text-cursor-ink;
+  font-family: var(--font-display);
 }

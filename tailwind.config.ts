@@ -10,9 +10,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: [...themeConfig.font.sansStack],
-        display: [...themeConfig.font.displayStack],
-        mono: [...themeConfig.font.monoStack],
+        sans: ['var(--font-sans)', ...themeConfig.font.sansStack],
+        display: ['var(--font-display)', ...themeConfig.font.displayStack],
+        serif: ['var(--font-display)', ...themeConfig.font.displayStack],
+        mono: ['var(--font-mono)', ...themeConfig.font.monoStack],
       },
       colors: {
         cursor: {
@@ -42,11 +43,13 @@ const config: Config = {
         brand: {
           'near-black': themeConfig.colors.ink,
           'warm-dark': themeConfig.colors.body,
-          'dark-green': '#1f8a65',
-          'wise-green': '#1f8a65',
-          'light-mint': '#e8f5f0',
+          'dark-green': themeConfig.colors.ink,
+          'wise-green': themeConfig.colors.primary,
+          'light-mint': '#f4ede0',
           'light-surface': themeConfig.colors.canvasSoft,
           canvas: themeConfig.colors.canvas,
+          gray: themeConfig.colors.muted,
+          danger: themeConfig.colors.semanticError,
         },
       },
       borderRadius: {
@@ -56,13 +59,14 @@ const config: Config = {
         md: themeConfig.radius.md,
         lg: themeConfig.radius.lg,
         xl: themeConfig.radius.xl,
+        card: themeConfig.radius.lg,
         pill: themeConfig.radius.pill,
       },
       letterSpacing: {
-        'display-mega': '-2.16px',
-        'display-lg': '-0.72px',
-        'display-md': '-0.325px',
-        'display-sm': '-0.11px',
+        'display-mega': '-0.4px',
+        'display-lg': '-0.2px',
+        'display-md': '-0.1px',
+        'display-sm': '0px',
       },
     },
   },

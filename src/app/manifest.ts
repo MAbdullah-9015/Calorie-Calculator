@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Free UK calorie calculator using NHS guidelines. Calculate your daily calorie needs, BMR, TDEE for weight loss.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#f8fafc',
-    theme_color: '#6366f1',
+    background_color: '#f7f7f4',
+    theme_color: '#f54e00',
     orientation: 'portrait-primary',
     icons: [
       {

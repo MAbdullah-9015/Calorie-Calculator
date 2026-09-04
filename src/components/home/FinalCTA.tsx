@@ -5,8 +5,8 @@ export function FinalCTA() {
   return (
     <section className="py-20 md:py-24 bg-cursor-canvas">
       <div className="container-custom text-center">
-        <h2 className="text-3xl md:text-4xl font-normal text-cursor-ink mb-3 tracking-display-lg">
-          Calculate Your Daily Calories Now
+        <h2 className="font-display text-3xl md:text-4xl font-medium text-cursor-ink mb-3 tracking-display-lg">
+          Calculate your daily calories now
         </h2>
         <p className="text-cursor-body mb-8 max-w-xl mx-auto">
           Get your personalized calorie target in seconds. Free, accurate, and NHS-aligned.

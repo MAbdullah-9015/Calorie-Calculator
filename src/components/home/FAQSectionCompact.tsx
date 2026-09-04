@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     question: 'Is it safe to eat 1200 calories a day?',
-    answer: 'The NHS advises against going below 1,400 kcal/day for women and 1,900 kcal/day for men without medical supervision. Very low calorie diets can lead to nutrient deficiencies and muscle loss. Always aim for a moderate, sustainable deficit of 500-600 calories per day.',
+    answer: 'The NHS advises against going below 1,200 kcal/day for women and 1,500 kcal/day for men without medical supervision. Very low calorie diets can lead to nutrient deficiencies and muscle loss. Always aim for a moderate, sustainable deficit of 500-600 calories per day.',
   },
   {
     question: 'How do I use stones and pounds in the calculator?',
@@ -45,8 +45,8 @@ export function FAQSectionCompact() {
   return (
     <section id="faq" className="py-8 md:py-10 bg-cursor-canvas">
       <div className="container-custom">
-        <h2 className="text-2xl md:text-3xl font-normal text-cursor-ink mb-2 text-center tracking-display-lg">
-          Frequently Asked Questions
+        <h2 className="font-display text-2xl md:text-3xl font-medium text-cursor-ink mb-2 text-center tracking-display-lg">
+          Frequently asked questions
         </h2>
         <p className="text-sm text-cursor-body mb-6 text-center">Common questions about calorie calculation and weight management</p>
 
